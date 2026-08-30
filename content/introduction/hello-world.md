@@ -120,9 +120,9 @@ Metode ini lebih panjang tetapi lebih eksplisit dan aman. Untuk program nyata, g
 
 ## Ringkasan
 
-| Metode | Fungsi yang dipakai | Output | Cocok untuk |
-|--------|---------------------|--------|-------------|
-| 1      | `std.debug.print`   | stderr | Debugging, belajar |
-| 2      | `std.Io.File.stdout` + `writeStreamingAll` | stdout | Aplikasi nyata |
+| Metode | Fungsi yang dipakai                        | Output | Cocok untuk        |
+| ------ | ------------------------------------------ | ------ | ------------------ |
+| 1      | `std.debug.print`                          | stderr | Debugging, belajar |
+| 2      | `std.Io.File.stdout` + `writeStreamingAll` | stdout | Aplikasi nyata     |
 
 Untuk sementara, kita bisa terus memakai Metode 1 karena praktis. Namun, ada baiknya memahami Metode 2 sejak awal agar terbiasa dengan pola yang benar.
