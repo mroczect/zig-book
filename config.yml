@@ -7,7 +7,7 @@ site:
   navbar:
     - label: "Home"
       url: "index.html"
-      
+
 build:
   content_dir: "content"
   output_dir: "dist"

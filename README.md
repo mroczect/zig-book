@@ -13,7 +13,7 @@ nah jadi menurutku stategi terbaik dalam belajar bahasa pemprograman adlah,, mem
 
 ### 2. Mudah di pahami sama semua orang
 
-dokumentasi ini di tulis oleh gua sendiri,, jadi perkenalkan nama ku,, [*Muhammad Riduwan Khafidi*](https://mroczect.biz.id),, jadi dokumentasi yang baik itu bsia di mengerti sama semua orang terutama `gen z`
+dokumentasi ini di tulis oleh gua sendiri,, jadi perkenalkan nama ku,, [_Muhammad Riduwan Khafidi_](https://mroczect.biz.id),, jadi dokumentasi yang baik itu bsia di mengerti sama semua orang terutama `gen z`
 
 oke next kita lanjut
 
