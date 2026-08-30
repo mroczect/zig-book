@@ -1,77 +1,58 @@
----
-title: Zig Book
-desc: Dokumentasi Zig 0.16.0 dalam Bahasa Indonesia
----
+# Zig Book
 
-nah jadi gua lagi belajar zig juga, nah jadi di dokumentasi kali ini gua ada beberapa tujuan
+Dokumentasi Zig 0.16.0 dalam Bahasa Indonesia ringkas, jelas, dan mudah dipahami.
 
-## Tujuan Di Buat Nya Dokumentasi ini
-
-### 1. Sebagai tempat untuk catatan ku dalam belajar zig.
-
-nah jadi menurutku stategi terbaik dalam belajar bahasa pemprograman adlah,, membaca suatu bab sampai mengerti,, trus menuangkan semua yang ada di pikiran ke dalam sebuah code,, jadi tujuannya biar gua ngak cuman bisa baca doang,, tapi juga bisa ngetik codenya,, biar ngak cuman copy paste sama ia trus.
-
-### 2. Mudah di pahami sama semua orang
-
-dokumentasi ini di tulis oleh gua sendiri,, jadi perkenalkan nama ku,, [_Muhammad Riduwan Khafidi_](https://mroczect.biz.id),, jadi dokumentasi yang baik itu bsia di mengerti sama semua orang terutama `gen z`
-
-oke next kita lanjut
+Dokumentasi ini dibuat sebagai catatan belajar pribadi dan dibagikan agar siapa punterutama generasi Zbisa memahami bahasa pemrograman Zig dengan lebih cepat tanpa harus bergelut dengan dokumentasi resmi berbahasa Inggris.
 
 ---
 
-## Daftar Pembelajaran
+## Tujuan
 
-berikut ini itu daftar materi materi yang akan bisa kalian liat sendiri.
+1. **Sebagai Catatan Belajar**  
+   Strategi terbaik belajar bahasa pemrograman adalah dengan menulis ulang apa yang telah dipahami ke dalam kode. Dokumentasi ini adalah wujud dari proses tersebut.
+
+2. **Mudah Dipahami Semua Orang**  
+   Ditulis oleh [Muhammad Riduwan Khafidi](https://mroczect.biz.id), dengan bahasa santai dan penjelasan yang membumi.
 
 ---
 
-## Kontribusi & Qna
+## Menjalankan Proyek
 
-buat kalian yang mungkin ingin berkontribusi atau ada yang mau saranin,, atau ada kritik,, atau apapun itu yang bisa di apakan bisa di sampaikan dnegan buat pr, atau buat issue atau email aku di [mroczect@proton.me](mailto:mroczect@proton.me)
+Proyek ini adalah **static site generator** yang dibangun dengan [librawssg](https://github.com/mroczect/librawssg) (Rust). Untuk membangun situs secara lokal:
 
-kalin juga bsia contribusi dengan
+### Prasyarat
+
+- [Rust](https://rustup.rs/) (edisi 2024)
+
+### Langkah
 
 ```sh
+# Clone repositori
 git clone https://github.com/mroczect/zig-book.git
 cd zig-book
+
+# Jalankan build
+cargo run
 ```
 
-kalau udah adah buat perubahan,, buat branch baru,, commit,, push branch,, buat pr merge selesai.
+Situs akan dihasilkan di folder `dist/`. Buka `dist/index.html` di browser untuk melihat hasilnya.
 
-```sh
-export BRANCH="fix/typo-in-index"
-git checkout -b $BRANCH
-git add .
-git commit -m "docs(fix): fix typo in conten/index/44:50 - 44-54"
-git push origin $BRANCH
-```
+---
+
+## Kontribusi
+
+Kontribusi sangat diterima! Baik berupa perbaikan typo, penambahan materi, maupun saran.
+
+1. Fork dan clone repo
+2. Buat branch baru (`git checkout -b fitur-keren`)
+3. Commit perubahan (`git commit -m 'Menambahkan fitur keren'`)
+4. Push ke branch (`git push origin fitur-keren`)
+5. Buat Pull Request
+
+Atau kirim email ke [mroczect@proton.me](mailto:mroczect@proton.me) untuk diskusi lebih lanjut.
 
 ---
 
 ## Lisensi
 
-project ini di lisensikan di bawah license MIT
-
-```txt
-MIT License
-
-Copyright (c) 2026 mroczect
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
+Proyek ini dilisensikan di bawah [MIT License](LICENSE). Silakan gunakan, modifikasi, dan sebarkan sesuai ketentuan yang berlaku.

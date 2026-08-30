@@ -4,43 +4,39 @@ desc: Perkenalan Sama Zig
 zig-version: 0.16.0
 ---
 
-# Zig
+# Apa Itu Zig?
 
-Nah jadi di bab ini kita bakal ngebahas apa itu zig
+Zig adalah bahasa pemrograman sistem yang dirancang agar **tangguh**, **optimal**, **mudah dipahami**, dan **menyenangkan untuk dipakai**. Bahasa ini cocok untuk membuat berbagai macam perangkat lunak, mulai dari aplikasi kecil hingga sistem operasi.
 
-oke jadi zig itu adalah kayak bahasa pemprograman yang di buat dengan sangat tangguh atau stabil,, aman,, mudah di jelaskan,, dan enak untuk di buat apa apa aja,, nah jadi zig ini dia ada bayak
+Tapi Zig bukan sekadar bahasa pemrograman biasa. Zig hadir sebagai **ekosistem lengkap** yang mencakup:
 
-- dia bisa jadi bahasa pemprograman
-- dia ada toolchaind
-- ada build tools
-- ada pacckage manager
-- ada lsp (language serve)
-- dan lain lain
+- **Bahasa pemrograman** – sintaks sederhana dan eksplisit.
+- **Toolchain** – kompiler yang cepat dan ringan.
+- **Build system** – cara mudah untuk mengelola proyek.
+- **Package manager** – untuk mengatur dependensi.
+- **Language Server (LSP)** – dukungan editor yang cerdas.
+- **Dan masih banyak lagi.**
 
-jadi intinya dia ini udah cukup lengkap lah ecosystemnya
+Dengan kata lain, begitu kamu menginstal Zig, kamu sudah punya semua yang dibutuhkan untuk mulai coding tanpa perlu repot memasang banyak alat terpisah.
 
-‍
+---
 
-## 4 Pilar bahasa Zig
+## Empat Pilar Zig
 
-nah jadi ini adalah fondasi mindset pilar belajar zig
+Zig dibangun di atas empat prinsip utama yang menjadi fondasi cara berpikir dalam menulis kode. Kalau kamu paham empat pilar ini, kamu akan lebih mudah memahami mengapa Zig didesain seperti sekarang.
 
-### Robust
+### 1. Robust (Tangguh)
 
-nah ini aritnya adalah program zig di buat agar tangguh atau ngak gampanag cras waktu di jalankan (runtime),, nah beda kayak bahasa sebelah yang seklai cras berhenti
+Program yang ditulis dengan Zig dirancang agar **tidak mudah crash** saat dijalankan. Berbeda dengan bahasa lain yang bisa tiba-tiba berhenti karena kesalahan kecil, Zig mendorong kita untuk menangani error dengan jelas sejak awal. Hasilnya, program lebih stabil dan dapat diandalkan.
 
-### Optimal
+### 2. Optimal (Efisien)
 
-Kita membuat code juga dengan cara terbaik biar hasil build kita itu sempurna,, jadi program dan developer harsu memperhitungkan segala kemungkinana pada saat program di buat
+Zig mengajak kita untuk menulis kode dengan cara terbaik. Kita sebagai developer harus mempertimbangkan setiap kemungkinan saat program dibuat, sehingga hasil akhirnya benar-benar efisien—baik dari segi kecepatan maupun penggunaan memori.
 
-### Reusable
+### 3. Reusable (Dapat Dipakai Ulang)
 
-nah jadi zig itu kalau kita nulsi code enaknay dia bisa di compile ke banayk target makanya dia ini itu crosscompile,, trsu juga dia natif c kali enak kali wai  
-jadi code yang di buat bia di gunakan dnegan enak di tepat lain
+Kode Zig mudah dikompilasi ke banyak target (cross‑compilation). Artinya, program yang sama bisa dijalankan di berbagai platform tanpa perubahan besar. Zig juga kompatibel dengan pustaka C, sehingga kita bisa memanfaatkan kode yang sudah ada.
 
-### Maintainable
+### 4. Maintainable (Mudah Dirawat)
 
-nah jadi code zig itu sbnernya susahna pada saat development nya susa klaua pada saat nulisnya kalau bagian rawatnya gampang,, karna compiler nya itu gacor kali wak  
-ngak ada yang di tutup tutupin lah pokoknya di zig semuanay tranparan jadi apa yang kita mau buat kita atur sendir lah
-
-ya jadi mungkin segini dulu lah ya.
+Meskipun menulis Zig mungkin terasa lebih ketat, justru di situlah letak kenyamanannya. Kompiler Zig sangat vokal—dia akan memberitahu setiap kesalahan dengan jelas, tanpa ada yang ditutup‑tutupi. Semua transparan, sehingga kode mudah dirawat dalam jangka panjang.

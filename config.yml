@@ -15,6 +15,12 @@ site:
       children:
         - label: "Installation"
           url: "introduction/installation.html"
+        - label: "Comment"
+          url: "introduction/comment.html"
+        - label: "Identifiers"
+          url: "introduction/identifiers.html"
+        - label: "Hello World"
+          url: "introduction/hello-world"
 build:
   content_dir: "content"
   output_dir: "dist"
