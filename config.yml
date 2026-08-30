@@ -6,7 +6,7 @@ site:
   author: "mroczect <mroczect@proton.me>"
   navbar:
     - label: "Home"
-      url: "/index.html"
+      url: "index.html"
       
 build:
   content_dir: "content"
