@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>{{ page_title }} – {{ site.site_name }}</title>
+    <meta name="description" content="{{ page_desc }}">
+
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTMgMTQwIj48ZyBmaWxsPSIjRjdBNDFEIj48Zz48cG9seWdvbiBwb2ludHM9IjQ2LDIyIDI4LDQ0IDE5LDMwIi8+PHBvbHlnb24gcG9pbnRzPSI0NiwyMiAzMywzMyAyOCw0NCAyMiw0NCAyMiw5NSAzMSw5NSAyMCwxMDAgMTIsMTE3IDAsMTE3IDAsMjIiIHNoYXBlLXJlbmRlcmluZz0iY3Jpc3BFZGdlcyIvPjxwb2x5Z29uIHBvaW50cz0iMzEsOTUgMTIsMTE3IDQsMTA2Ii8+PC9nPjxnPjxwb2x5Z29uIHBvaW50cz0iNTYsMjIgNjIsMzYgMzcsNDQiLz48cG9seWdvbiBwb2ludHM9IjU2LDIyIDExMSwyMiAxMTEsNDQgMzcsNDQgNTYsMzIiIHNoYXBlLXJlbmRlcmluZz0iY3Jpc3BFZGdlcyIvPjxwb2x5Z29uIHBvaW50cz0iMTE2LDk1IDk3LDExNyA5MCwxMDQiLz48cG9seWdvbiBwb2ludHM9IjExNiw5NSAxMDAsMTA0IDk3LDExNyA0MiwxMTcgNDIsOTUiIHNoYXBlLXJlbmRlcmluZz0iY3Jpc3BFZGdlcyIvPjxwb2x5Z29uIHBvaW50cz0iMTUwLDAgNTIsMTE3IDMsMTQwIDEwMSwyMiIvPjwvZz48Zz48cG9seWdvbiBwb2ludHM9IjE0MSwyMiAxNDAsNDAgMTIyLDQ1Ii8+PHBvbHlnb24gcG9pbnRzPSIxNTMsMjIgMTUzLDExNyAxMDYsMTE3IDEyMCwxMDUgMTI1LDk1IDEzMSw5NSAxMzEsNDUgMTIyLDQ1IDEzMiwzNiAxNDEsMjIiIHNoYXBlLXJlbmRlcmluZz0iY3Jpc3BFZGdlcyIvPjxwb2x5Z29uIHBvaW50cz0iMTI1LDk1IDEzMCwxMTAgMTA2LDExNyIvPjwvZz48L2c+PC9zdmc+">
+
+    <link rel="stylesheet" href="{{ base_path }}styles.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/styles/atom-one-light.min.css" media="(prefers-color-scheme: light)">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/styles/atom-one-dark.min.css" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+    <header>
+        <a href="{{ base_path }}index.html" class="brand">
+            <span class="brand-mark">⚡</span> {{ site.site_name }}
+        </a>
+        <nav class="main-nav">
+            <ul>
+                {% for item in site.navbar %}
+                <li><a href="{{ item.url }}">{{ item.label }}</a></li>
+                {% endfor %}
+            </ul>
+        </nav>
+        <button class="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+    </header>
+
+    <div class="layout">
+        {% if site.sidebar %}
+        <aside class="sidebar" id="sidebar">
+            <nav class="sidebar-nav">
+                <h3 class="sidebar-title">Contents</h3>
+                <ul class="sidebar-list">
+                    {% for item in site.sidebar %}
+                    <li>
+                        <a href="{{ base_path }}{{ item.url }}"
+                           class="{% if page_url == item.url %}active{% endif %}">
+                            {{ item.label }}
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% if site.repo_url %}
+                <div class="repo-link">
+                    <a href="{{ site.repo_url }}" target="_blank">View source</a>
+                </div>
+                {% endif %}
+            </nav>
+        </aside>
+        {% endif %}
+
+        <main class="content" id="contents-wrapper">
+            <article class="page">
+                <h1 class="page-title">{{ page_title }}</h1>
+                {% if page_desc %}
+                <p class="page-desc">{{ page_desc }}</p>
+                {% endif %}
+                <div class="page-body">
+                    {{ page_content | safe }}
+                </div>
+            </article>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>
+            Built with <a href="https://github.com/mroczect/librawssg">librawssg</a>
+            &middot; Licensed under
+            {% if site.license %}{{ site.license }}{% else %}MIT{% endif %}
+        </p>
+    </footer>
+
+    <script src="{{ base_path }}scripts.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/highlight.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/languages/zig.min.js"></script>
+    <script>
+        hljs.highlightAll();
+    </script>
+</body>
+</html>

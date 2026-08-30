@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>Zig Book – Zig Book</title>
+    <meta name="description" content="Dokumentasi Zig 0.16.0 dalam Bahasa Indonesia – ringkas, jelas, dan cepat dipahami">
+
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTMgMTQwIj48ZyBmaWxsPSIjRjdBNDFEIj48Zz48cG9seWdvbiBwb2ludHM9IjQ2LDIyIDI4LDQ0IDE5LDMwIi8+PHBvbHlnb24gcG9pbnRzPSI0NiwyMiAzMywzMyAyOCw0NCAyMiw0NCAyMiw5NSAzMSw5NSAyMCwxMDAgMTIsMTE3IDAsMTE3IDAsMjIiIHNoYXBlLXJlbmRlcmluZz0iY3Jpc3BFZGdlcyIvPjxwb2x5Z29uIHBvaW50cz0iMzEsOTUgMTIsMTE3IDQsMTA2Ii8+PC9nPjxnPjxwb2x5Z29uIHBvaW50cz0iNTYsMjIgNjIsMzYgMzcsNDQiLz48cG9seWdvbiBwb2ludHM9IjU2LDIyIDExMSwyMiAxMTEsNDQgMzcsNDQgNTYsMzIiIHNoYXBlLXJlbmRlcmluZz0iY3Jpc3BFZGdlcyIvPjxwb2x5Z29uIHBvaW50cz0iMTE2LDk1IDk3LDExNyA5MCwxMDQiLz48cG9seWdvbiBwb2ludHM9IjExNiw5NSAxMDAsMTA0IDk3LDExNyA0MiwxMTcgNDIsOTUiIHNoYXBlLXJlbmRlcmluZz0iY3Jpc3BFZGdlcyIvPjxwb2x5Z29uIHBvaW50cz0iMTUwLDAgNTIsMTE3IDMsMTQwIDEwMSwyMiIvPjwvZz48Zz48cG9seWdvbiBwb2ludHM9IjE0MSwyMiAxNDAsNDAgMTIyLDQ1Ii8+PHBvbHlnb24gcG9pbnRzPSIxNTMsMjIgMTUzLDExNyAxMDYsMTE3IDEyMCwxMDUgMTI1LDk1IDEzMSw5NSAxMzEsNDUgMTIyLDQ1IDEzMiwzNiAxNDEsMjIiIHNoYXBlLXJlbmRlcmluZz0iY3Jpc3BFZGdlcyIvPjxwb2x5Z29uIHBvaW50cz0iMTI1LDk1IDEzMCwxMTAgMTA2LDExNyIvPjwvZz48L2c+PC9zdmc+">
+
+    <link rel="stylesheet" href="./styles.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/styles/atom-one-light.min.css" media="(prefers-color-scheme: light)">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/styles/atom-one-dark.min.css" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+    <header>
+        <a href="./index.html" class="brand">
+            <span class="brand-mark">⚡</span> Zig Book
+        </a>
+        <nav class="main-nav">
+            <ul>
+                
+                <li><a href="/index.html">Home</a></li>
+                
+            </ul>
+        </nav>
+        <button class="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+    </header>
+
+    <div class="layout">
+        
+
+        <main class="content" id="contents-wrapper">
+            <article class="page">
+                <h1 class="page-title">Zig Book</h1>
+                
+                <p class="page-desc">Dokumentasi Zig 0.16.0 dalam Bahasa Indonesia – ringkas, jelas, dan cepat dipahami</p>
+                
+                <div class="page-body">
+                    <p><strong>Zig Book</strong> adalah tempat belajar bahasa pemrograman Zig versi 0.16.0 dalam Bahasa Indonesia.<br />
+Materi disusun dari dokumentasi resmi <a href="https://ziglang.org/documentation/0.16.0/">ziglang.org</a>, tetapi dirangkum dan dijelaskan ulang agar lebih mudah dipahami oleh pemula maupun yang sudah berpengalaman.</p>
+<p><strong>Fokus pada kecepatan pemahaman</strong> – Setiap topik dijelaskan dengan bahasa yang sederhana dan contoh langsung, tanpa bertele-tele.</p>
+<p><strong>Tetap setia pada sumber resmi</strong> – Semua konsep mengacu pada dokumentasi resmi Zig, tetapi disajikan dengan gaya yang lebih santai dan praktis.</p>
+<hr />
+<h2>Mengapa Zig Book?</h2>
+<ul>
+<li><strong>Bahasa Indonesia</strong> – Tidak perlu berjuang dengan istilah teknis bahasa Inggris.</li>
+<li><strong>Ringkas dan padat</strong> – Hanya materi penting yang kamu butuhkan untuk mulai menulis Zig.</li>
+<li><strong>Contoh nyata</strong> – Setiap konsep disertai potongan kode yang bisa langsung dicoba.</li>
+<li><strong>Versi terbaru</strong> – Selalu mengikuti Zig 0.16.0.</li>
+</ul>
+<hr />
+<h2>Contoh singkat</h2>
+<pre><code class="language-c">const std = @import("std");
+
+pub fn main() !void {
+    std.debug.print("Halo, Zig!\n", .{});
+}
+</code></pre>
+<p>Simpan kode di atas sebagai <code>main.zig</code>, lalu jalankan:</p>
+<pre><code class="language-bash">zig run main.zig
+</code></pre>
+<p>Output:</p>
+<pre><code>Halo, Zig!
+</code></pre>
+<hr />
+<h2>Mulai belajar</h2>
+<ul>
+<li><a href="installation.html">Instalasi</a> – Cara memasang Zig di sistemmu</li>
+<li><a href="basics.html">Dasar-dasar</a> – Variabel, tipe data, dan kontrol alur</li>
+<li><a href="functions.html">Fungsi</a> – Mendefinisikan dan memanggil fungsi</li>
+<li><a href="structs-enums.html">Struct &amp; Enum</a> – Tipe data kustom</li>
+<li><a href="memory.html">Memory &amp; Pointer</a> – Alokasi dan pointer dengan aman</li>
+<li><a href="advanced.html">Lebih lanjut</a> – Topik lanjutan seperti comptime dan error handling</li>
+</ul>
+<blockquote>
+<p>Halaman-halaman di atas sedang dalam pengembangan. Tetaplah pantau!</p>
+</blockquote>
+<hr />
+<h2>Kontribusi</h2>
+<p>Zig Book adalah proyek terbuka. Jika kamu menemukan kesalahan atau ingin menambahkan materi, silakan kunjungi <a href="https://github.com/username/zig-book">repositori kami</a>.</p>
+<p>Selamat belajar Zig! ⚡</p>
+
+                </div>
+            </article>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>
+            Built with <a href="https://github.com/mroczect/librawssg">librawssg</a>
+            &middot; Licensed under
+            MIT
+        </p>
+    </footer>
+
+    <script src="./scripts.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/highlight.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/languages/zig.min.js"></script>
+    <script>
+        hljs.highlightAll();
+    </script>
+</body>
+</html>
