@@ -1,6 +1,9 @@
 site:
   site_name: "Zig Book"
   license: "MIT"
+  language: "id"
+  base_url: "https://mroczect.biz.id/zig-book"
+  author: "mroczect <mroczect@proton.me>"
   navbar:
     - label: "Home"
       url: "/index.html"
