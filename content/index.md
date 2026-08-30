@@ -1,6 +1,7 @@
 ---
 title: Zig Book
 desc: Dokumentasi Zig 0.16.0 dalam Bahasa Indonesia
+zig-version: 0.16.0
 ---
 
 nah jadi gua lagi belajar zig juga, nah jadi di dokumentasi kali ini gua ada beberapa tujuan

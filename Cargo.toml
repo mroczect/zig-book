@@ -5,4 +5,4 @@ edition = "2024"
 
 [dependencies]
 anyhow = "1.0.104"
-librawssg = { version = "0.5.0", features = ["tera", "pulldown", "serve"] }
+librawssg = { git = "https://github.com/mroczect/librawssg", branch = "master", features = ["tera", "pulldown", "serve"] }

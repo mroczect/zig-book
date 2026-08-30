@@ -7,7 +7,14 @@ site:
   navbar:
     - label: "Home"
       url: "index.html"
-
+  sidebar:
+    - label: "Home"
+      url: "index.html"
+    - label: "Introduction"
+      url: "introduction/index.html"
+      children:
+        - label: "Installation"
+          url: "introduction/installation.html"
 build:
   content_dir: "content"
   output_dir: "dist"
@@ -23,5 +30,9 @@ content_types:
 generators:
   rss:
     enabled: false
+    path: "rss.xml"
+    template: "rss.xml"
   sitemap:
     enabled: false
+    path: "sitemap.xml"
+    template: "sitemap.xml"
