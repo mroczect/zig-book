@@ -1,7 +1,7 @@
 .zig-cache/
 zig-out/
 *.o
-
+dics/
 
 # Added by cargo
 
