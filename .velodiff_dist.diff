@@ -1,0 +1,3290 @@
+diff --git a/config.yml b/config.yml
+index 1ce3e15..c38bee2 100644
+--- a/config.yml
++++ b/config.yml
+@@ -8,32 +8,63 @@ site:
+   navbar:
+     - label: "Home"
+       url: "index.html"
+-    - label: "Introduction"
+-      url: "introduction/index.html"
+-    - label: "Fundamental"
+-      url: "fundamental/index.html"
++    - label: "Dokumentasi 0.16.0"
++      url: "0.16.0/index.html"
+ 
+   sidebar:
+     - label: "Home"
+       url: "index.html"
+ 
+-    - label: "Introduction"
+-      url: "introduction/index.html"
++    - label: "Dokumentasi 0.16.0"
++      url: "0.16.0/index.html"
+       children:
+-        - label: "Installation"
+-          url: "introduction/installation.html"
+-        - label: "Comment"
+-          url: "introduction/comment.html"
+-        - label: "Identifiers"
+-          url: "introduction/identifiers.html"
+-        - label: "Hello World"
+-          url: "introduction/hello-world.html"
+-
+-    - label: "Fundamental"
+-      url: "fundamental/index.html"
+-      children:
+-        - label: "Variables"
+-          url: "fundamental/variable.html"
++        - label: "Introduction"
++          url: "0.16.0/introduction/index.html"
++          children:
++            - label: "Installation"
++              url: "0.16.0/introduction/installation.html"
++            - label: "Comment"
++              url: "0.16.0/introduction/comment.html"
++            - label: "Identifiers"
++              url: "0.16.0/introduction/identifiers.html"
++            - label: "Hello World"
++              url: "0.16.0/introduction/hello-world.html"
++
++        - label: "Fundamental"
++          url: "0.16.0/fundamental/index.html"
++          children:
++            - label: "Block"
++              url: "0.16.0/fundamental/block.html"
++            - label: "Opaque"
++              url: "0.16.0/fundamental/opaque.html"
++            - label: "Pointer"
++              url: "0.16.0/fundamental/pointer.html"
++            - label: "Testing"
++              url: "0.16.0/fundamental/testing.html"
++            - label: "Union"
++              url: "0.16.0/fundamental/union.html"
++            - label: "Variable"
++              url: "0.16.0/fundamental/variable.html"
++
++        - label: "Type Data"
++          url: "0.16.0/typedata/index.html"
++          children:
++            - label: "Array"
++              url: "0.16.0/typedata/array.html"
++            - label: "Enum"
++              url: "0.16.0/typedata/enum.html"
++            - label: "Float"
++              url: "0.16.0/typedata/float.html"
++            - label: "Integer"
++              url: "0.16.0/typedata/integer.html"
++            - label: "Slice"
++              url: "0.16.0/typedata/slice.html"
++            - label: "String"
++              url: "0.16.0/typedata/string.html"
++            - label: "Struct"
++              url: "0.16.0/typedata/struct.html"
++            - label: "Vector"
++              url: "0.16.0/typedata/vector.html"
+ 
+ build:
+   content_dir: "content"
+diff --git a/content/fundamental/index.md b/content/fundamental/index.md
+deleted file mode 100644
+index 6771067..0000000
+--- a/content/fundamental/index.md
++++ /dev/null
+@@ -1,34 +0,0 @@
+----
+-title: Fundamental Zig
+-desc: Dasar-dasar bahasa Zig yang wajib dipahami
+-zig-version: 0.16.0
+----
+-
+-# Fundamental Zig
+-
+-Selamat datang di bagian **Fundamental**! Di sini kita akan membahas konsep-konsep inti bahasa Zig yang menjadi pondasi untuk menulis program apa pun.
+-
+-Sebelum melangkah lebih jauh, pastikan kamu sudah membaca [Pendahuluan](../introduction/index.html) dan [Instalasi](../introduction/installation.html) agar lingkungan belajarmu siap.
+-
+----
+-
+-## Apa yang Akan Dipelajari?
+-
+-Bagian ini mencakup topik-topik dasar seperti variabel, tipe data, kontrol alur, fungsi, dan lain-lain. Setiap topik dijelaskan dengan bahasa santai dan contoh kode yang bisa langsung kamu jalankan.
+-
+-Saat ini, materi yang tersedia:
+-
+-- [Variables](variable.html) – Cara mendeklarasikan `const` dan `var`, scope, threadlocal, comptime, dan lain-lain.
+-
+----
+-
+-## Cara Belajar yang Disarankan
+-
+-1. Baca setiap bab secara perlahan.
+-2. Jangan hanya membaca – **ketik ulang** kode yang ada.
+-3. Coba ubah sedikit kode untuk melihat efeknya.
+-4. Jika bingung, jangan ragu untuk bertanya atau mencari referensi tambahan.
+-
+----
+-
+-Sekarang, mari mulai dengan [Variables](variable.html)!
+diff --git a/content/fundamental/variable.md b/content/fundamental/variable.md
+deleted file mode 100644
+index de86b3f..0000000
+--- a/content/fundamental/variable.md
++++ /dev/null
+@@ -1,279 +0,0 @@
+----
+-title: Variables di Zig
+-desc: Memahami variabel, const, var, dan cakupannya di Zig
+-zig-version: 0.16.0
+----
+-
+-# Variables di Zig
+-
+-Variabel adalah unit penyimpanan memori yang memiliki nama, tipe, nilai, dan cakupan (scope). Dalam Zig, ada dua kata kunci utama untuk mendeklarasikan variabel: `const` dan `var`.
+-
+-**Ringkasan Cepat:**
+-
+-- Gunakan `const` untuk nilai yang tidak berubah, `var` untuk nilai yang dapat diubah.
+-- Variabel **tidak boleh** men-_shadow_ identifier dari scope luar.
+-- `extern`/`@extern` dan `export`/`@export` untuk linkage antar objek.
+-- Variabel tingkat kontainer berumur statis, urutannya bebas, dan nilainya dianalisis _lazy_.
+-- `threadlocal` membuat setiap thread memiliki salinan variabel sendiri.
+-- Variabel `comptime` nilainya diketahui saat kompilasi, operasinya dievaluasi saat analisis semantik.
+-
+----
+-
+-## Prinsip Dasar
+-
+-**Variabel** adalah cara kita menyimpan data sementara selama program berjalan. Di Zig, setiap variabel memiliki tipe, nilai, dan cakupan. Dua deklarasi utama adalah:
+-
+-- `const` – variabel **immutable**, nilainya tidak bisa diubah setelah diinisialisasi.
+-- `var` – variabel **mutable**, nilainya bisa diubah.
+-
+-Zig sangat menyarankan penggunaan `const` daripada `var` ketika memungkinkan, karena:
+-
+-- Kode lebih mudah dibaca karena kita tahu nilainya tidak akan berubah.
+-- Kompiler dapat melakukan lebih banyak optimasi.
+-- Mencegah perubahan tak disengaja.
+-
+-Selain itu, Zig memiliki aturan ketat: **variabel tidak boleh men-_shadow_** (menutupi) identifier dari scope luar. Ini berbeda dengan banyak bahasa lain, dan bertujuan untuk menghindari kebingungan.
+-
+----
+-
+-## Deklarasi `const` vs `var`
+-
+-Berikut sintaks dasar:
+-
+-```c
+-const std = @import("std");
+-
+-pub fn main() void {
+-    const imut: u8 = 42;   // immutable, tipe eksplisit
+-    var mut: u8 = 0;       // mutable, tipe eksplisit
+-    const infer = "halo";  // tipe diinfer dari nilai
+-
+-    mut += 1;              // OK
+-    // imut = 43;          // ERROR: cannot assign to constant
+-
+-    std.debug.print("imut={d}, mut={d}, infer={s}\n", .{ imut, mut, infer });
+-}
+-```
+-
+-- `const imut` tidak bisa diubah setelah diberi nilai 42.
+-- `var mut` bisa diubah, misalnya dengan `mut += 1`.
+-- `const infer` tidak menyebut tipe; kompiler akan menginfer bahwa `"halo"` adalah string.
+-
+-> **Tips:** Jika nilai tidak perlu diubah, gunakan `const`. Tipe bisa diinfer oleh kompiler.
+-
+----
+-
+-## Container Level Variables
+-
+-Variabel tingkat kontainer dideklarasikan di dalam struktur kontainer seperti `struct`, `union`, `enum`, atau `opaque`. Karakteristiknya:
+-
+-- Memiliki **static lifetime** — hidup selama program berjalan.
+-- **Order-independent** — deklarasi tidak harus berurutan; kompiler menganalisis secara _lazy_.
+-- Nilai inisialisasi **secara implisit `comptime`**.
+-- Jika `const`, nilainya _comptime-known_; jika `var`, nilainya _runtime-known_.
+-
+-Contoh sederhana:
+-
+-```c
+-var y: i32 = add(10, x);   // x belum dideklarasikan? tidak masalah karena order-independent
+-const x: i32 = add(12, 34);
+-
+-test "container level variables" {
+-    try std.testing.expectEqual(46, x);
+-    try std.testing.expectEqual(56, y);
+-}
+-
+-fn add(a: i32, b: i32) i32 {
+-    return a + b;
+-}
+-```
+-
+-Jalankan dengan `zig test file.zig`, maka hasilnya akan menunjukkan semua test lulus.
+-
+-Variabel tingkat kontainer juga bisa berada di dalam `struct`:
+-
+-```c
+-const std = @import("std");
+-
+-test "namespaced container level variable" {
+-    try std.testing.expectEqual(1235, foo());
+-    try std.testing.expectEqual(1236, foo());
+-}
+-
+-const S = struct {
+-    var x: i32 = 1234;
+-};
+-
+-fn foo() i32 {
+-    S.x += 1;
+-    return S.x;
+-}
+-```
+-
+-Di sini `S.x` adalah variabel statis yang nilainya bertambah setiap `foo()` dipanggil.
+-
+----
+-
+-## Static Local Variables
+-
+-Zig tidak memiliki kata kunci `static` untuk variabel lokal, tetapi kita bisa menirunya dengan mendefinisikan kontainer di dalam fungsi. Variabel di dalam kontainer tersebut akan memiliki _static lifetime_.
+-
+-```c
+-const std = @import("std");
+-
+-test "static local variable" {
+-    try std.testing.expectEqual(1235, foo());
+-    try std.testing.expectEqual(1236, foo());
+-}
+-
+-fn foo() i32 {
+-    const S = struct {
+-        var x: i32 = 1234;
+-    };
+-    S.x += 1;
+-    return S.x;
+-}
+-```
+-
+-Meskipun `S` adalah struct lokal, `S.x` tetap hidup antar pemanggilan fungsi.
+-
+----
+-
+-## Thread Local Variables
+-
+-Dengan kata kunci `threadlocal`, setiap thread mendapatkan salinan variabelnya sendiri. Ini berguna untuk data yang tidak boleh dibagi antar thread.
+-
+-```c
+-const std = @import("std");
+-const assert = std.debug.assert;
+-
+-threadlocal var x: i32 = 1234;
+-
+-test "thread local storage" {
+-    const thread1 = try std.Thread.spawn(.{}, testTls, .{});
+-    const thread2 = try std.Thread.spawn(.{}, testTls, .{});
+-    testTls();
+-    thread1.join();
+-    thread2.join();
+-}
+-
+-fn testTls() void {
+-    assert(x == 1234);
+-    x += 1;
+-    assert(x == 1235);
+-}
+-```
+-
+-> **Peringatan:**
+->
+-> - Pada _single-threaded builds_, semua variabel thread-local diperlakukan sebagai variabel tingkat kontainer biasa.
+-> - Variabel thread-local **tidak boleh** dideklarasikan dengan `const`.
+-
+----
+-
+-## Local Variables
+-
+-Variabel lokal muncul di dalam fungsi, blok `comptime`, atau blok `@cImport`. Aturan penting:
+-
+-- Jika dideklarasikan `const`, nilainya tidak akan berubah setelah inisialisasi.
+-- Jika nilai inisialisasi suatu `const` adalah _comptime-known_, maka variabel tersebut juga _comptime-known_.
+-
+-Contoh:
+-
+-```c
+-const std = @import("std");
+-
+-pub fn main() void {
+-    const x: i32 = 10;
+-    var y: i32 = 20;
+-    y += x;
+-    std.debug.print("y = {d}\n", .{y}); // 30
+-}
+-```
+-
+----
+-
+-## Comptime Variables
+-
+-Variabel lokal dapat ditandai `comptime`. Konsekuensinya:
+-
+-- Nilai variabel selalu _comptime-known_.
+-- Semua pembacaan dan penulisan terjadi **saat analisis semantik**, bukan saat runtime.
+-- Semua variabel yang dideklarasikan di dalam ekspresi `comptime` otomatis menjadi variabel `comptime`.
+-
+-```c
+-const std = @import("std");
+-
+-test "comptime vars" {
+-    var x: i32 = 1;
+-    comptime var y: i32 = 1;
+-
+-    x += 1;
+-    y += 1;
+-
+-    try std.testing.expectEqual(2, x);
+-    try std.testing.expectEqual(2, y);
+-
+-    if (y != 2) {
+-        // Tidak akan pernah dieksekusi karena y comptime-known,
+-        // kompiler akan menolak jika kondisi tidak terpenuhi.
+-        @compileError("wrong y value");
+-    }
+-}
+-```
+-
+-> **Penting:** Variabel `comptime` sangat berguna untuk metaprogramming, evaluasi konstanta, dan optimasi.
+-
+----
+-
+-## Extern dan Export (Linkage)
+-
+-Untuk berinteraksi dengan kode eksternal (misalnya library C), Zig menyediakan:
+-
+-- `extern` atau `@extern` — menautkan terhadap variabel yang diekspor dari objek lain.
+-- `export` atau `@export` — membuat variabel tersedia bagi objek lain saat waktu taut (link time).
+-
+-Dalam kedua kasus, **tipe variabel harus kompatibel ABI C**.
+-
+-Contoh:
+-
+-```c
+-const std = @import("std");
+-
+-extern var errno: c_int;
+-
+-pub fn main() void {
+-    std.debug.print("errno = {d}\n", .{errno});
+-}
+-```
+-
+-Biasanya `extern` digunakan bersama `@cImport` untuk memanggil variabel dari header C.
+-
+----
+-
+-## Rangkuman
+-
+-1. Gunakan `const` untuk nilai immutable, `var` untuk mutable.
+-2. Variabel tidak boleh men-_shadow_ identifier dari scope luar.
+-3. Variabel tingkat kontainer berumur statis, urutannya bebas, dan nilai inisialisasi bersifat `comptime`.
+-4. Variabel lokal statis dapat dibuat dengan menempatkan kontainer di dalam fungsi.
+-5. `threadlocal` membuat variabel memiliki salinan terpisah per thread; tidak boleh `const`.
+-6. Variabel lokal `const` yang nilai inisialisasinya _comptime-known_ menjadi _comptime-known_.
+-7. Kualifikasi `comptime` memaksa variabel dievaluasi saat kompilasi.
+-8. `extern` dan `export` digunakan untuk linkage antar objek; tipe harus ABI C.
+-
+----
+-
+-## Glosarium
+-
+-- **Variabel** – Unit penyimpanan memori yang memiliki nama, tipe, dan nilai.
+-- **`const`** – Deklarasi variabel immutable; nilainya tidak dapat diubah setelah inisialisasi.
+-- **`var`** – Deklarasi variabel mutable; nilainya dapat diubah.
+-- **Scope** – Cakupan atau wilayah di mana sebuah identifier dapat diakses.
+-- **Shadowing** – Mendeklarasikan identifier dengan nama yang sama dengan identifier di scope luar, menutupinya.
+-- **Container Level Variable** – Variabel yang dideklarasikan di dalam kontainer dan memiliki static lifetime.
+-- **Static Lifetime** – Masa hidup variabel yang berlangsung selama program berjalan.
+-- **Thread-local** – Variabel yang memiliki salinan terpisah untuk setiap thread.
+-- **Comptime** – Waktu kompilasi; evaluasi dilakukan oleh kompiler, bukan saat runtime.
+-- **Linkage** – Proses menghubungkan simbol antar objek saat linking.
+-- **ABI C** – Antarmuka biner aplikasi yang kompatibel dengan C.
+diff --git a/content/index.md b/content/index.md
+index 3f5860f..4fbad5c 100644
+--- a/content/index.md
++++ b/content/index.md
+@@ -1,66 +1,39 @@
+ ---
+ title: Zig Book
+-desc: Dokumentasi Zig 0.16.0 dalam Bahasa Indonesia
+-zig-version: 0.16.0
++desc: Dokumentasi Zig dalam Bahasa Indonesia  pilih versi
+ ---
+ 
+ # Zig Book
+ 
+-Halo! Selamat datang di **Zig Book**, tempat belajar bahasa pemrograman Zig versi 0.16.0 dengan bahasa Indonesia yang santai dan mudah dipahami.
++Selamat datang di **Zig Book** tempat belajar bahasa pemrograman Zig dengan bahasa Indonesia yang santai dan mudah dipahami.
+ 
+-Dokumentasi ini saya tulis sendiri sebagai catatan belajar pribadi, dan saya bagikan agar orang lain bisa belajar Zig dengan lebih cepat tanpa harus pusing membaca dokumentasi resmi yang berbahasa Inggris.
++Dokumentasi ini ditulis oleh [Muhammad Riduwan Khafidi](https://mroczect.biz.id) sebagai catatan belajar pribadi, dan dibagikan agar siapa pun bisa memahami Zig dengan lebih cepat.
+ 
+ ---
+ 
+-## Tujuan Dokumentasi Ini
+-
+-### 1. Sebagai Catatan Belajar
+-
+-Menurut saya, strategi terbaik untuk belajar bahasa pemrograman adalah:
++## Versi yang Tersedia
+ 
+-1. Baca satu bab sampai benar‑benar paham.
+-2. Tulis ulang semua yang ada di pikiran ke dalam kode.
+-3. Jangan hanya copy‑paste; coba ketik sendiri.
++Saat ini dokumentasi tersedia untuk versi berikut:
+ 
+-Dengan cara itu, saya tidak hanya bisa membaca, tetapi juga benar‑benar bisa menulis kode Zig.
++- [Zig 0.16.0](0.16.0/index.html) **versi stabil terbaru**
+ 
+-### 2. Mudah Dipahami Semua Orang
+-
+-Dokumentasi ini ditulis oleh saya, [Muhammad Riduwan Khafidi](https://mroczect.biz.id). Tujuannya agar siapa pun—terutama generasi Z—bisa mengerti Zig tanpa merasa terintimidasi.
++> Versi lain akan ditambahkan seiring perkembangan Zig.
+ 
+ ---
+ 
+-## Kontribusi & Tanya Jawab
+-
+-Punya saran, kritik, atau ingin berkontribusi? Silakan:
+-
+-- Buat **issue** di [GitHub repository](https://github.com/mroczect/zig-book)
+-- Kirim **pull request** untuk perbaikan atau penambahan materi
+-- Email saya di [mroczect@proton.me](mailto:mroczect@proton.me)
+-
+-### Langkah Berkontribusi
+-
+-```sh
+-# 1. Clone repository
+-git clone https://github.com/mroczect/zig-book.git
+-cd zig-book
++## Tujuan Dokumentasi Ini
+ 
+-# 2. Buat branch baru
+-export BRANCH="fix/typo-in-index"
+-git checkout -b $BRANCH
++1. **Sebagai catatan belajar** strategi terbaik belajar bahasa pemrograman adalah dengan menulis ulang apa yang telah dipahami ke dalam kode.
++2. **Mudah dipahami semua orang** terutama generasi Z, tanpa merasa terintimidasi.
+ 
+-# 3. Lakukan perubahan, lalu commit
+-git add .
+-git commit -m "docs(fix): perbaiki typo di index"
++---
+ 
+-# 4. Push branch ke GitHub
+-git push origin $BRANCH
++## Kontribusi
+ 
+-# 5. Buat Pull Request dari branch tersebut
+-```
++Punya saran, kritik, atau ingin berkontribusi? Silakan buat **issue** atau **pull request** di [repositori GitHub](https://github.com/mroczect/zig-book), atau email ke [mroczect@proton.me](mailto:mroczect@proton.me).
+ 
+ ---
+ 
+ ## Lisensi
+ 
+-Proyek ini dilisensikan di bawah [MIT License](https://opensource.org/licenses/MIT). Artinya, kamu bebas menggunakan, memodifikasi, dan mendistribusikan ulang, asalkan menyertakan pemberitahuan lisensi asli.
++Proyek ini dilisensikan di bawah [MIT License](https://opensource.org/licenses/MIT).
+diff --git a/content/introduction/comment.md b/content/introduction/comment.md
+deleted file mode 100644
+index 06ac995..0000000
+--- a/content/introduction/comment.md
++++ /dev/null
+@@ -1,69 +0,0 @@
+----
+-title: Comments
+-desc: Memahami komentar di Zig
+-zig-version: 0.16.0
+----
+-
+-# Comments di Zig
+-
+-Di Zig, komentar adalah bagian kode yang diabaikan oleh compiler. Zig menyediakan tiga jenis komentar: **komentar baris**, **doc comment**, dan **doc comment dalam (inner doc comment)**.
+-
+----
+-
+-## 1. Komentar Biasa (`//`)
+-
+-Komentar ini digunakan untuk catatan pribadi atau menonaktifkan sementara sebagian kode. Kompiler akan mengabaikan semua teks setelah `//` hingga akhir baris.
+-
+-```c
+-// Ini komentar satu baris
+-var a: u8 = 1; // bisa juga di akhir baris kode
+-// a = 2; // baris ini tidak dieksekusi
+-```
+-
+----
+-
+-## 2. Doc Comment (`///`)
+-
+-Doc comment digunakan untuk menulis dokumentasi yang nantinya bisa dihasilkan menjadi HTML oleh Zig. Biasanya diletakkan tepat sebelum deklarasi (struct, fungsi, variabel, dll.).
+-
+-```c
+-/// Struktur untuk menyimpan timestamp dengan presisi nanodetik.
+-const Timestamp = struct {
+-    /// Detik sejak Unix epoch.
+-    seconds: i64,
+-    /// Nanodetik setelah detik.
+-    nanos: u32,
+-
+-    /// Mengembalikan `Timestamp` yang merepresentasikan Unix epoch
+-    /// (1 Januari 1970 00:00:00 UTC).
+-    pub fn unixEpoch() Timestamp {
+-        return Timestamp{
+-            .seconds = 0,
+-            .nanos = 0,
+-        };
+-    }
+-};
+-```
+-
+----
+-
+-## 3. Doc Comment Dalam (`//!`)
+-
+-Jenis ini jarang digunakan, tetapi berguna untuk memberikan dokumentasi pada level file atau container (misalnya modul). Biasanya diletakkan di bagian atas file.
+-
+-```c
+-//! Modul ini berisi utilitas untuk pengolahan waktu.
+-
+-const std = @import("std");
+-// ...
+-```
+-
+----
+-
+-## Kesimpulan
+-
+-- Gunakan `//` untuk catatan internal atau menonaktifkan kode.
+-- Gunakan `///` untuk dokumentasi publik yang akan muncul di dokumen otomatis.
+-- Gunakan `//!` untuk dokumentasi level file/modul.
+-
+-Dengan memahami perbedaan ketiganya, kamu bisa menulis kode Zig yang lebih rapi dan mudah dipahami, baik oleh manusia maupun oleh alat dokumentasi.
+diff --git a/content/introduction/hello-world.md b/content/introduction/hello-world.md
+deleted file mode 100644
+index 747a0bc..0000000
+--- a/content/introduction/hello-world.md
++++ /dev/null
+@@ -1,128 +0,0 @@
+----
+-title: Hello World
+-desc: Program pertama untuk menampilkan teks ke terminal
+-zig-version: 0.16.0
+----
+-
+-# Hello World
+-
+-Tujuan pertama kita sederhana: **menampilkan sesuatu ke terminal**. Dalam bab ini, kita akan menulis program Zig pertama yang mencetak teks `Hello World` ke layar.
+-
+-Ada dua metode utama untuk melakukan ini, dan keduanya akan kita bahas dengan detail.
+-
+----
+-
+-## Metode 1: Menggunakan `std.debug.print`
+-
+-Ini adalah cara paling cepat untuk menampilkan data ke terminal. Cocok untuk belajar dan debugging karena langsung menggunakan mekanisme sederhana.
+-
+-### Kode
+-
+-```c
+-const std = @import("std");
+-
+-pub fn main() void {
+-    std.debug.print("{s}\n", .{"Hello World"});
+-}
+-```
+-
+-Simpan kode di atas sebagai `main.zig`, lalu jalankan:
+-
+-```sh
+-zig run main.zig
+-```
+-
+-Output yang muncul:
+-
+-```
+-Hello World
+-```
+-
+-### Penjelasan Kode
+-
+-Mari kita baca baris per baris.
+-
+-#### 1. `const std = @import("std");`
+-
+-Baris ini memuat pustaka standar Zig (`std`) dan memberinya nama lokal `std`.
+-
+-- **`const`** – kata kunci untuk mendeklarasikan variabel yang nilainya tidak dapat diubah.
+-- **`std`** – nama variabel (alias) yang kita pilih.
+-- **`@import("std")`** – fungsi bawaan Zig untuk mengimpor modul. `"std"` adalah pustaka standar yang disediakan Zig.
+-
+-Analoginya: bayangkan Zig memberi kita sebuah kotak ajaib berisi banyak alat. Kotak itu kita beri label `std`. Setiap kali kita butuh alat, kita tinggal buka kotak `std`.
+-
+-#### 2. `pub fn main() void { ... }`
+-
+-Ini adalah **fungsi utama** program.
+-
+-- **`pub`** – membuat fungsi ini bisa dipanggil dari luar file (dalam hal ini oleh sistem operasi).
+-- **`fn main()`** – mendefinisikan fungsi bernama `main`. Ini adalah titik masuk program; Zig akan menjalankan kode di dalamnya pertama kali.
+-- **`void`** – tipe kembalian fungsi. `void` berarti fungsi tidak mengembalikan nilai apa pun. (Jika terjadi error, error tersebut tidak akan diteruskan ke pemanggil; program bisa berhenti diam-diam atau panic.)
+-
+-#### 3. `std.debug.print("{s}\n", .{"Hello World"});`
+-
+-Ini adalah pemanggilan untuk mencetak teks.
+-
+-- **`std.debug.print`** – mengambil fungsi `print` dari modul `debug` di dalam pustaka standar. Fungsi ini sebenarnya menulis ke **stderr**, bukan stdout. Untuk belajar, ini tidak masalah; tetapi untuk aplikasi nyata, kita sebaiknya menggunakan metode kedua.
+-- **`"{s}\n"`** – format string. `{s}` adalah placeholder untuk string, dan `\n` adalah karakter baris baru.
+-- **`.{"Hello World"}`** – **tuple** yang berisi argumen yang akan dimasukkan ke placeholder. Di sini kita memasukkan string `"Hello World"`.
+-
+-Jadi, `print` menerima dua parameter: format string dan tuple argumen. Kita harus memastikan jumlah placeholder sesuai dengan jumlah argumen.
+-
+-Catatan: `print` juga memiliki varian tanpa placeholder:
+-
+-```c
+-std.debug.print("Hello World\n", .{});
+-```
+-
+-Sama-sama mencetak `Hello World` diikuti baris baru.
+-
+----
+-
+-## Metode 2: Menggunakan `std.Io.File.stdout` (stdout asli)
+-
+-Metode ini lebih "benar" untuk program yang akan didistribusikan, karena menulis ke **stdout** (output standar) sesuai harapan terminal. Ini juga menggunakan antarmuka I/O yang lebih modern di Zig 0.16.0.
+-
+-### Kode
+-
+-```c
+-const std = @import("std");
+-
+-pub fn main(init: std.process.Init) !void {
+-    const stdout = std.Io.File.stdout();
+-    try stdout.writeStreamingAll(init.io, "Hello World\n");
+-}
+-```
+-
+-Jalankan dengan `zig run main.zig`. Output:
+-
+-```
+-Hello World
+-```
+-
+-### Penjelasan Kode
+-
+-Perbedaan utama dari Metode 1:
+-
+-- **`pub fn main(init: std.process.Init) !void`**  
+-  Fungsi `main` sekarang menerima parameter `init` bertipe `std.process.Init`. Ini adalah struktur yang berisi berbagai API yang sudah diinisialisasi (seperti alokator, I/O, environment, dll.). Tanda `!void` berarti fungsi ini bisa mengembalikan error (`!` = error union).
+-
+-- **`const stdout = std.Io.File.stdout();`**  
+-  Mendapatkan handle file untuk stdout. `stdout` adalah representasi dari output standar terminal.
+-
+-- **`try stdout.writeStreamingAll(init.io, "Hello World\n");`**  
+-  Menulis string ke stdout menggunakan metode streaming. `try` digunakan untuk meneruskan error jika terjadi (misalnya gagal menulis). `init.io` adalah antarmuka I/O yang disediakan oleh sistem.
+-
+-Metode ini lebih panjang tetapi lebih eksplisit dan aman. Untuk program nyata, gunakan cara ini.
+-
+----
+-
+-## Ringkasan
+-
+-| Metode | Fungsi yang dipakai                        | Output | Cocok untuk        |
+-| ------ | ------------------------------------------ | ------ | ------------------ |
+-| 1      | `std.debug.print`                          | stderr | Debugging, belajar |
+-| 2      | `std.Io.File.stdout` + `writeStreamingAll` | stdout | Aplikasi nyata     |
+-
+-Untuk sementara, kita bisa terus memakai Metode 1 karena praktis. Namun, ada baiknya memahami Metode 2 sejak awal agar terbiasa dengan pola yang benar.
+diff --git a/content/introduction/identifiers.md b/content/introduction/identifiers.md
+deleted file mode 100644
+index 305c748..0000000
+--- a/content/introduction/identifiers.md
++++ /dev/null
+@@ -1,131 +0,0 @@
+----
+-title: Identifiers
+-desc: Aturan penamaan di Zig
+-zig-version: 0.16.0
+----
+-
+-# Identifiers di Zig
+-
+-Identifiers adalah nama yang kamu berikan untuk variabel, fungsi, tipe data, dan elemen lain dalam kode. Di Zig, ada aturan yang cukup sederhana namun ketat, agar kode tetap mudah dibaca dan dipahami.
+-
+----
+-
+-## Aturan Dasar
+-
+-1. **Harus dimulai** dengan huruf alfabet (`A-Z`, `a-z`) atau underscore (`_`).
+-2. **Setelah karakter pertama**, boleh diikuti huruf, angka (`0-9`), atau underscore.
+-3. **Tidak boleh** menggunakan spasi atau tanda hubung (`-`).
+-4. **Tidak boleh** menggunakan kata kunci (keyword) Zig.
+-
+-Contoh yang benar:
+-
+-```c
+-const _myName = "Riduwan";
+-var myName = "Riduwan";
+-var MyName = "Riduwan";
+-var nilai_1 = 100;
+-```
+-
+-Contoh yang salah:
+-
+-```c
+-// ❌ Tidak boleh dimulai dengan angka
+-const 9Siswa = true;
+-
+-// ❌ Tidak boleh memakai tanda hubung
+-const my-name = true;
+-
+-// ❌ Tidak boleh hanya angka atau format aneh
+-const 0xoe0 = true;
+-
+-// ❌ Tidak boleh memakai spasi
+-const nama lengkap = true;
+-```
+-
+----
+-
+-## String Identifier (Nama dengan Karakter Spesial)
+-
+-Ada kalanya kamu butuh nama yang tidak memenuhi aturan di atas—misalnya saat menghubungkan dengan pustaka eksternal atau membuat nama yang lebih ekspresif. Zig menyediakan sintaks `@"..."` untuk kasus ini.
+-
+-```c
+-const @"identifier with spaces in it" = 0xff;
+-const @"1SmallStep4Man" = 112358;
+-
+-const c = @import("std").c;
+-pub extern "c" fn @"error"() void;
+-pub extern "c" fn @"fstat$INODE64"(fd: c.fd_t, buf: *c.Stat) c_int;
+-
+-const Color = enum {
+-    red,
+-    @"really red",
+-};
+-const color: Color = .@"really red";
+-```
+-
+-Dengan `@"..."`, hampir semua karakter bisa dipakai sebagai bagian dari identifier, asalkan tidak bentrok dengan keyword yang sudah dipesan.
+-
+----
+-
+-## Kata Kunci (Keyword)
+-
+-Zig memiliki daftar kata kunci yang tidak boleh dipakai sebagai identifier. Berikut ringkasannya:
+-
+-| Keyword       | Fungsi singkat                                |
+-| ------------- | --------------------------------------------- |
+-| `addrspace`   | Menentukan ruang alamat pointer               |
+-| `align`       | Menentukan alignment pointer atau deklarasi   |
+-| `allowzero`   | Mengizinkan pointer bernilai nol              |
+-| `and`         | Operator logika AND                           |
+-| `anyframe`    | Tipe untuk frame fungsi async                 |
+-| `anytype`     | Parameter fungsi dengan tipe yang diinferensi |
+-| `asm`         | Ekspresi inline assembly                      |
+-| `break`       | Keluar dari blok atau loop                    |
+-| `callconv`    | Menentukan calling convention                 |
+-| `catch`       | Menangani error                               |
+-| `comptime`    | Eksekusi pada waktu kompilasi                 |
+-| `const`       | Deklarasi variabel yang tidak bisa diubah     |
+-| `continue`    | Lompat ke awal loop                           |
+-| `defer`       | Eksekusi saat meninggalkan blok               |
+-| `else`        | Cabang alternatif untuk if/switch/loop        |
+-| `enum`        | Mendefinisikan tipe enum                      |
+-| `errdefer`    | `defer` khusus saat terjadi error             |
+-| `error`       | Mendefinisikan tipe error                     |
+-| `export`      | Membuat simbol terlihat eksternal             |
+-| `extern`      | Deklarasi fungsi/variabel eksternal           |
+-| `fn`          | Mendeklarasikan fungsi                        |
+-| `for`         | Loop untuk slice, array, atau tuple           |
+-| `if`          | Ekspresi kondisional                          |
+-| `inline`      | Unroll loop atau inline function              |
+-| `linksection` | Menentukan section pada objek file            |
+-| `noalias`     | Menandai pointer tidak alias                  |
+-| `noinline`    | Mencegah fungsi di-inline                     |
+-| `nosuspend`   | Menandai scope tanpa suspension point         |
+-| `opaque`      | Tipe opaque                                   |
+-| `or`          | Operator logika OR                            |
+-| `orelse`      | Menangani nilai null                          |
+-| `packed`      | Layout struct packed                          |
+-| `pub`         | Membuat deklarasi dapat diakses lintas file   |
+-| `resume`      | Melanjutkan eksekusi frame fungsi             |
+-| `return`      | Keluar dari fungsi dengan nilai               |
+-| `struct`      | Mendefinisikan struct                         |
+-| `suspend`     | Menangguhkan kontrol alur                     |
+-| `switch`      | Ekspresi percabangan                          |
+-| `test`        | Blok pengujian                                |
+-| `threadlocal` | Variabel thread-local                         |
+-| `try`         | Evaluasi error union                          |
+-| `union`       | Mendefinisikan union                          |
+-| `unreachable` | Menandai kode yang tidak akan dieksekusi      |
+-| `var`         | Deklarasi variabel yang bisa diubah           |
+-| `volatile`    | Menandai load/store dengan side effect        |
+-| `while`       | Loop dengan kondisi                           |
+-
+-> Untuk daftar lengkap beserta deskripsi mendetail, lihat [Keyword Reference](https://ziglang.org/documentation/0.16.0/#Keyword-Reference).
+-
+----
+-
+-## Kesimpulan
+-
+-Dengan mengikuti aturan identifier ini, kamu bisa menulis kode Zig yang konsisten dan mudah dipahami oleh orang lain (maupun dirimu sendiri di masa depan). Jika butuh nama yang melanggar aturan, ingat ada jalan keluar lewat `@"..."`.
+-
+-> **Zig Zen:** _Favor reading code over writing code._ Artinya, usahakan kode yang kamu tulis mudah dibaca, bukan hanya sekadar berfungsi.
+diff --git a/content/introduction/index.md b/content/introduction/index.md
+deleted file mode 100644
+index 05389ef..0000000
+--- a/content/introduction/index.md
++++ /dev/null
+@@ -1,42 +0,0 @@
+----
+-title: Zig Introduction
+-desc: Perkenalan Sama Zig
+-zig-version: 0.16.0
+----
+-
+-# Apa Itu Zig?
+-
+-Zig adalah bahasa pemrograman sistem yang dirancang agar **tangguh**, **optimal**, **mudah dipahami**, dan **menyenangkan untuk dipakai**. Bahasa ini cocok untuk membuat berbagai macam perangkat lunak, mulai dari aplikasi kecil hingga sistem operasi.
+-
+-Tapi Zig bukan sekadar bahasa pemrograman biasa. Zig hadir sebagai **ekosistem lengkap** yang mencakup:
+-
+-- **Bahasa pemrograman** – sintaks sederhana dan eksplisit.
+-- **Toolchain** – kompiler yang cepat dan ringan.
+-- **Build system** – cara mudah untuk mengelola proyek.
+-- **Package manager** – untuk mengatur dependensi.
+-- **Language Server (LSP)** – dukungan editor yang cerdas.
+-- **Dan masih banyak lagi.**
+-
+-Dengan kata lain, begitu kamu menginstal Zig, kamu sudah punya semua yang dibutuhkan untuk mulai coding tanpa perlu repot memasang banyak alat terpisah.
+-
+----
+-
+-## Empat Pilar Zig
+-
+-Zig dibangun di atas empat prinsip utama yang menjadi fondasi cara berpikir dalam menulis kode. Kalau kamu paham empat pilar ini, kamu akan lebih mudah memahami mengapa Zig didesain seperti sekarang.
+-
+-### 1. Robust (Tangguh)
+-
+-Program yang ditulis dengan Zig dirancang agar **tidak mudah crash** saat dijalankan. Berbeda dengan bahasa lain yang bisa tiba-tiba berhenti karena kesalahan kecil, Zig mendorong kita untuk menangani error dengan jelas sejak awal. Hasilnya, program lebih stabil dan dapat diandalkan.
+-
+-### 2. Optimal (Efisien)
+-
+-Zig mengajak kita untuk menulis kode dengan cara terbaik. Kita sebagai developer harus mempertimbangkan setiap kemungkinan saat program dibuat, sehingga hasil akhirnya benar-benar efisien—baik dari segi kecepatan maupun penggunaan memori.
+-
+-### 3. Reusable (Dapat Dipakai Ulang)
+-
+-Kode Zig mudah dikompilasi ke banyak target (cross‑compilation). Artinya, program yang sama bisa dijalankan di berbagai platform tanpa perubahan besar. Zig juga kompatibel dengan pustaka C, sehingga kita bisa memanfaatkan kode yang sudah ada.
+-
+-### 4. Maintainable (Mudah Dirawat)
+-
+-Meskipun menulis Zig mungkin terasa lebih ketat, justru di situlah letak kenyamanannya. Kompiler Zig sangat vokal—dia akan memberitahu setiap kesalahan dengan jelas, tanpa ada yang ditutup‑tutupi. Semua transparan, sehingga kode mudah dirawat dalam jangka panjang.
+diff --git a/content/introduction/installation.md b/content/introduction/installation.md
+deleted file mode 100644
+index 814ca96..0000000
+--- a/content/introduction/installation.md
++++ /dev/null
+@@ -1,202 +0,0 @@
+----
+-title: Zig Installation
+-desc: Cara Install Zig
+-zig-version: 0.16.0
+----
+-
+-# Cara Install Zig
+-
+-> Sumber utama: [ziglang.org/download/](https://ziglang.org/download/) dan dokumentasi resmi Zig.
+-
+-Zig didistribusikan sebagai arsip mandiri yang bisa diletakkan di mana saja. Kamu bisa memiliki beberapa versi Zig sekaligus tanpa konflik. Berikut panduan lengkap untuk memasang Zig di sistem kamu.
+-
+----
+-
+-## Memilih Versi: Tagged Release atau Development Build?
+-
+-- **Tagged release** (misal 0.16.0) cocok untuk kebanyakan proyek karena lebih stabil dan memiliki fitur yang jelas.
+-- **Development build** (master) berisi perubahan terbaru, cocok untuk kamu yang ingin mencoba fitur eksperimental atau ikut menguji Zig.
+-
+-Untuk pemula, **gunakan versi tagged release** (0.16.0).
+-
+----
+-
+-## Instalasi Langsung (Direct Download)
+-
+-Cara paling mudah: unduh arsip Zig untuk platformmu, ekstrak, lalu tambahkan ke `PATH`.
+-
+-### Tabel Unduhan Zig 0.16.0 (Disarankan)
+-
+-| Platform       | Tarball                                                                                                | SHA256                                                             | Ukuran     |
+-| -------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ | ---------- |
+-| x86_64-linux   | [zig-x86_64-linux-0.16.0.tar.xz](https://ziglang.org/download/0.16.0/zig-x86_64-linux-0.16.0.tar.xz)   | `70e49664a74374b48b51e6f3fdfbf437f6395d42509050588bd49abe52ba3d00` | 55,478,392 |
+-| aarch64-linux  | [zig-aarch64-linux-0.16.0.tar.xz](https://ziglang.org/download/0.16.0/zig-aarch64-linux-0.16.0.tar.xz) | `ea4b09bfb22ec6f6c6ceac57ab63efb6b46e17ab08d21f69f3a48b38e1534f17` | 51,211,944 |
+-| x86_64-windows | [zig-x86_64-windows-0.16.0.zip](https://ziglang.org/download/0.16.0/zig-x86_64-windows-0.16.0.zip)     | `68659eb5f1e4eb1437a722f1dd889c5a322c9954607f5edcf337bc3684a75a7e` | 97,217,739 |
+-| aarch64-macos  | [zig-aarch64-macos-0.16.0.tar.xz](https://ziglang.org/download/0.16.0/zig-aarch64-macos-0.16.0.tar.xz) | `b23d70deaa879b5c2d486ed3316f7eaa53e84acf6fc9cc747de152450d401489` | 52,238,004 |
+-| x86_64-macos   | [zig-x86_64-macos-0.16.0.tar.xz](https://ziglang.org/download/0.16.0/zig-x86_64-macos-0.16.0.tar.xz)   | `0387557ed1877bc6a2e1802c8391953baddba76081876301c522f52977b52ba7` | 57,396,836 |
+-
+-> Untuk platform lain (FreeBSD, NetBSD, OpenBSD, Windows ARM, dll.), kunjungi [ziglang.org/download/](https://ziglang.org/download/). Kamu juga bisa melihat daftar lengkap dalam format JSON di [ziglang.org/download/index.json](https://ziglang.org/download/index.json).
+-
+----
+-
+-## Mengatur PATH
+-
+-Setelah mengekstrak, tambahkan direktori yang berisi `zig` (atau `zig.exe`) ke variabel `PATH` agar bisa dipanggil dari mana saja.
+-
+-### Windows
+-
+-Buka PowerShell. Pilih salah satu perintah berikut (ganti `C:\your-path\zig-windows-x86_64-your-version` dengan lokasi ekstrak Zig-mu).
+-
+-**System-wide (jalankan sebagai Administrator):**
+-
+-```powershell
+-[Environment]::SetEnvironmentVariable(
+-   "Path",
+-   [Environment]::GetEnvironmentVariable("Path", "Machine") + ";C:\your-path\zig-windows-x86_64-your-version",
+-   "Machine"
+-)
+-```
+-
+-**User level:**
+-
+-```powershell
+-[Environment]::SetEnvironmentVariable(
+-   "Path",
+-   [Environment]::GetEnvironmentVariable("Path", "User") + ";C:\your-path\zig-windows-x86_64-your-version",
+-   "User"
+-)
+-```
+-
+-Setelah itu, restart PowerShell.
+-
+-### Linux, macOS, BSD
+-
+-Tambahkan baris berikut ke file startup shell kamu (`.profile`, `.zshrc`, `.bashrc`, dll.):
+-
+-```sh
+-export PATH=$PATH:~/path/to/zig
+-```
+-
+-Ganti `~/path/to/zig` dengan lokasi folder yang berisi binary `zig`. Setelah itu, jalankan:
+-
+-```sh
+-source ~/.profile
+-```
+-
+-atau restart terminal.
+-
+----
+-
+-## Menggunakan Package Manager
+-
+-### Windows
+-
+-- **WinGet**
+-  ```powershell
+-  winget install -e --id zig.zig
+-  ```
+-- **Chocolatey**
+-  ```powershell
+-  choco install zig
+-  ```
+-- **Scoop**
+-  ```powershell
+-  scoop install zig
+-  ```
+-  Untuk versi development terbaru:
+-  ```powershell
+-  scoop bucket add versions
+-  scoop install versions/zig-dev
+-  ```
+-
+-### macOS
+-
+-- **Homebrew**
+-  ```sh
+-  brew install zig
+-  ```
+-- **MacPorts**
+-  ```sh
+-  sudo port install zig
+-  ```
+-
+-### Linux
+-
+-Zig tersedia di banyak package manager Linux. Gunakan package manager distribusimu, misalnya:
+-
+-```sh
+-# Debian/Ubuntu
+-sudo apt install zig
+-
+-# Fedora
+-sudo dnf install zig
+-
+-# Arch Linux
+-sudo pacman -S zig
+-```
+-
+-Namun versi di repositori mungkin tertinggal. Untuk versi terbaru, disarankan menggunakan direct download.
+-
+----
+-
+-## Building from Source (Ringkasan)
+-
+-Jika kamu ingin membangun Zig dari sumber, ikuti petunjuk di [README.md](https://github.com/ziglang/zig#building-from-source) di repositori resmi. Secara umum kamu membutuhkan:
+-
+-- CMake ≥ 3.15
+-- LLVM, Clang, LLD dev libraries (versi 22.x)
+-- Atau bisa juga tanpa LLVM dengan `cc -o bootstrap bootstrap.c && ./bootstrap`
+-
+-> Untuk pengguna biasa, tidak perlu membangun dari sumber. Gunakan rilis biner.
+-
+----
+-
+-## Tools yang Direkomendasikan
+-
+-- **Syntax Highlighting**: Sebagian besar editor sudah mendukung Zig. Untuk integrasi lebih dalam, gunakan [zls](https://github.com/zigtools/zls) (Zig Language Server).
+-- **Editor**: VS Code, Vim, Neovim, Emacs, Sublime, dll. Cari plugin Zig untuk editor favoritmu.
+-
+----
+-
+-## Menjalankan Hello World
+-
+-Setelah instalasi berhasil, mari kita tes dengan membuat program pertama.
+-
+-```sh
+-mkdir hello-world
+-cd hello-world
+-zig init
+-```
+-
+-Perintah `zig init` akan menghasilkan struktur proyek:
+-
+-```
+-info: created build.zig
+-info: created build.zig.zon
+-info: created src/main.zig
+-info: created src/root.zig
+-info: see `zig build --help` for a menu of options
+-```
+-
+-Jalankan program:
+-
+-```sh
+-zig build run
+-```
+-
+-Kamu akan melihat output:
+-
+-```
+-All your codebase are belong to us.
+-Run `zig build test` to run the tests.
+-```
+-
+-Selamat! Zig sudah terpasang dan berfungsi.
+-
+----
+-
+-## Langkah Selanjutnya
+-
+-- Baca [Dokumentasi Resmi](https://ziglang.org/documentation/0.16.0/) untuk referensi bahasa.
+-- Pelajari dasar‑dasar Zig di bab berikutnya.
+-- Bergabung dengan komunitas Zig jika butuh bantuan.
+diff --git a/static/scripts.js b/static/scripts.js
+index 08b597c..7ed21c2 100644
+--- a/static/scripts.js
++++ b/static/scripts.js
+@@ -1,49 +1,109 @@
+ document.addEventListener("DOMContentLoaded", () => {
++  const sidebarDataEl = document.getElementById("sidebar-data");
++  const sidebarContainer = document.getElementById("sidebar-menu");
++  if (sidebarDataEl && sidebarContainer) {
++    try {
++      const sidebarData = JSON.parse(sidebarDataEl.textContent);
++      buildSidebar(sidebarData, sidebarContainer);
++    } catch (err) {
++      console.error("Gagal memparsing data sidebar:", err);
++    }
++  }
++
++  function buildSidebar(items, container) {
++    const ul = document.createElement("ul");
++    ul.className = "sidebar-list";
++
++    items.forEach((item) => {
++      const li = document.createElement("li");
++      const a = document.createElement("a");
++      a.href = (window.basePath || "") + item.url;
++      a.textContent = item.label;
++      if (isCurrentPage(item.url)) {
++        a.classList.add("active");
++      }
++      li.appendChild(a);
++
++      if (item.children && item.children.length > 0) {
++        const subUl = document.createElement("ul");
++        subUl.className = "sidebar-sublist";
++        buildSidebar(item.children, subUl);
++        li.appendChild(subUl);
++      }
++
++      ul.appendChild(li);
++    });
++
++    container.appendChild(ul);
++  }
++
++  function isCurrentPage(url) {
++    const current = window.location.pathname.split("/").pop() || "index.html";
++    return url.endsWith(current);
++  }
++
+   const sidebarToggle = document.querySelector(".sidebar-toggle");
+   const sidebar = document.getElementById("sidebar");
+   if (sidebarToggle && sidebar) {
+-    sidebarToggle.addEventListener("click", () =>
+-      sidebar.classList.toggle("open"),
+-    );
++    sidebarToggle.addEventListener("click", () => {
++      sidebar.classList.toggle("open");
++    });
+   }
+ 
+-  const currentFile = window.location.pathname.split("/").pop() || "index.html";
+-  document
+-    .querySelectorAll(".sidebar-list a, .sidebar-sublist a")
+-    .forEach((link) => {
+-      if (link.getAttribute("href")?.endsWith(currentFile))
+-        link.classList.add("active");
++  const versionSelect = document.getElementById("version-select");
++  if (versionSelect) {
++    versionSelect.addEventListener("change", (e) => {
++      const url = e.target.value;
++      if (url) window.location.href = url;
+     });
++  }
+ 
+   const tocContainer = document.getElementById("toc-container");
+   if (tocContainer) {
+     const headings = document.querySelectorAll(".page-body h2, .page-body h3");
+     if (headings.length > 0) {
+-      const tocTitle = document.createElement("p");
+-      tocTitle.className = "sidebar-title";
+-      tocTitle.textContent = "On this page";
+-      tocContainer.appendChild(tocTitle);
++      const title = document.createElement("p");
++      title.className = "sidebar-title";
++      title.textContent = "On this page";
++      tocContainer.appendChild(title);
+ 
+-      const tocList = document.createElement("ul");
+-      tocList.className = "toc-list";
+-      const fragment = document.createDocumentFragment();
++      const list = document.createElement("ul");
++      list.className = "toc-list";
+ 
+       headings.forEach((heading, index) => {
+         if (!heading.id) heading.id = `section-${index}`;
+-        const li = document.createElement("li");
+         const link = document.createElement("a");
+         link.href = `#${heading.id}`;
+         link.textContent = heading.textContent.replace(/#$/, "").trim();
+         if (heading.tagName === "H3") link.classList.add("toc-h3");
++        const li = document.createElement("li");
+         li.appendChild(link);
+-        fragment.appendChild(li);
++        list.appendChild(li);
+       });
+ 
+-      tocList.appendChild(fragment);
+-      tocContainer.appendChild(tocList);
++      tocContainer.appendChild(list);
+     }
+   }
+ 
++  document
++    .querySelectorAll(
++      ".page-body h1, .page-body h2, .page-body h3, .page-body h4, .page-body h5, .page-body h6",
++    )
++    .forEach((heading) => {
++      if (!heading.id) {
++        heading.id = heading.textContent
++          .toLowerCase()
++          .replace(/[^\w\s-]/g, "")
++          .trim()
++          .replace(/\s+/g, "-");
++      }
++      const anchor = document.createElement("a");
++      anchor.href = `#${heading.id}`;
++      anchor.className = "hdr";
++      anchor.textContent = "#";
++      heading.appendChild(anchor);
++    });
++
+   const backBtn = document.createElement("button");
+   backBtn.id = "backToTop";
+   backBtn.textContent = "↑";
+@@ -58,11 +118,11 @@ document.addEventListener("DOMContentLoaded", () => {
+     { passive: true },
+   );
+ 
+-  backBtn.addEventListener("click", () =>
+-    window.scrollTo({ top: 0, behavior: "smooth" }),
+-  );
++  backBtn.addEventListener("click", () => {
++    window.scrollTo({ top: 0, behavior: "smooth" });
++  });
+ 
+-  document.addEventListener("click", async (e) => {
++  document.body.addEventListener("click", async (e) => {
+     const btn = e.target.closest(".copy-code-btn");
+     if (!btn) return;
+     const pre = btn.closest("pre");
+@@ -71,7 +131,9 @@ document.addEventListener("DOMContentLoaded", () => {
+     try {
+       await navigator.clipboard.writeText(code);
+       btn.textContent = "Copied!";
+-      setTimeout(() => (btn.textContent = "Copy"), 1500);
++      setTimeout(() => {
++        btn.textContent = "Copy";
++      }, 1500);
+     } catch {
+       btn.textContent = "Failed";
+     }
+@@ -79,32 +141,9 @@ document.addEventListener("DOMContentLoaded", () => {
+ 
+   document.querySelectorAll(".page-body pre").forEach((pre) => {
+     pre.style.position = "relative";
+-    if (!pre.querySelector(".copy-code-btn")) {
+-      const btn = document.createElement("button");
+-      btn.className = "copy-code-btn";
+-      btn.textContent = "Copy";
+-      pre.appendChild(btn);
+-    }
++    const btn = document.createElement("button");
++    btn.className = "copy-code-btn";
++    btn.textContent = "Copy";
++    pre.appendChild(btn);
+   });
+-
+-  document
+-    .querySelectorAll(
+-      ".page-body h1, .page-body h2, .page-body h3, .page-body h4, .page-body h5, .page-body h6",
+-    )
+-    .forEach((heading) => {
+-      if (!heading.id) {
+-        heading.id = heading.textContent
+-          .toLowerCase()
+-          .replace(/[^\w\s-]/g, "")
+-          .trim()
+-          .replace(/\s+/g, "-");
+-      }
+-      if (!heading.querySelector("a.hdr")) {
+-        const anchor = document.createElement("a");
+-        anchor.href = `#${heading.id}`;
+-        anchor.className = "hdr";
+-        anchor.textContent = "#";
+-        heading.appendChild(anchor);
+-      }
+-    });
+ });
+diff --git a/static/styles.css b/static/styles.css
+index 706ae0f..5a25d8b 100644
+--- a/static/styles.css
++++ b/static/styles.css
+@@ -18,6 +18,51 @@
+   --transition: 0.15s ease;
+ }
+ 
++.sidebar-list,
++.sidebar-sublist {
++  list-style: none;
++  margin: 0;
++  padding: 0;
++}
++
++.sidebar-sublist {
++  padding-left: 1rem;
++}
++
++.sidebar-sublist .sidebar-sublist {
++  padding-left: 1rem;
++}
++
++/* Semua link sidebar */
++.sidebar-list a,
++.sidebar-sublist a {
++  display: block;
++  padding: 0.25rem 0.5rem;
++  font-size: 0.85rem;
++  color: var(--text);
++  border-left: 2px solid transparent;
++  text-decoration: none;
++}
++
++.sidebar-sublist a {
++  font-size: 0.8rem;
++  color: var(--text-muted);
++}
++
++.sidebar-list a:hover,
++.sidebar-sublist a:hover {
++  background: #eee;
++  text-decoration: none;
++}
++
++.sidebar-list a.active,
++.sidebar-sublist a.active {
++  background: #fff3e0;
++  border-left-color: var(--accent);
++  color: var(--accent-dark);
++  font-weight: 500;
++}
++
+ * {
+   box-sizing: border-box;
+   margin: 0;
+@@ -627,6 +672,45 @@ figcaption.javascript-cap {
+     gap: 0.5rem;
+   }
+ 
++  .version-select {
++    display: flex;
++    align-items: center;
++    gap: 0.4rem;
++  }
++
++  .version-select label {
++    color: var(--header-text);
++    font-size: 0.8rem;
++  }
++
++  .version-select select {
++    background: var(--header-bg);
++    color: var(--header-text);
++    border: 1px solid #444;
++    border-radius: 4px;
++    padding: 0.2rem 0.4rem;
++    font-size: 0.8rem;
++    cursor: pointer;
++    outline: none;
++    transition: border-color var(--transition);
++  }
++
++  .version-select select:hover,
++  .version-select select:focus {
++    border-color: var(--accent);
++  }
++
++  .visually-hidden {
++    position: absolute;
++    width: 1px;
++    height: 1px;
++    padding: 0;
++    margin: -1px;
++    overflow: hidden;
++    clip: rect(0, 0, 0, 0);
++    border: 0;
++  }
++
+   .layout {
+     flex-direction: column;
+   }
+diff --git a/templates/base.html b/templates/base.html
+index e76b30b..3a4ead7 100644
+--- a/templates/base.html
++++ b/templates/base.html
+@@ -29,6 +29,17 @@
+       <a href="{{ base_path }}index.html" class="brand">
+         <span class="brand-mark">⚡</span> {{ site.site_name }}
+       </a>
++
++      <div class="version-select">
++        <label for="version-select" class="visually-hidden">Pilih versi</label>
++        <select id="version-select" aria-label="Pilih versi dokumentasi">
++          <option value="{{ base_path }}0.16.0/index.html" selected>
++            0.16.0
++          </option>
++          <!-- Tambahkan versi baru di sini -->
++        </select>
++      </div>
++
+       <nav class="main-nav" aria-label="Main navigation">
+         <ul>
+           {% for item in site.navbar %}
+@@ -38,6 +49,7 @@
+           {% endfor %}
+         </ul>
+       </nav>
++
+       <button class="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+     </header>
+ 
+@@ -65,6 +77,20 @@
+                   >
+                     {{ child.label }}
+                   </a>
++                  {% if child.children %}
++                  <ul class="sidebar-sublist">
++                    {% for grandchild in child.children %}
++                    <li>
++                      <a
++                        href="{{ base_path }}{{ grandchild.url }}"
++                        class="{% if page_url == grandchild.url %}active{% endif %}"
++                      >
++                        {{ grandchild.label }}
++                      </a>
++                    </li>
++                    {% endfor %}
++                  </ul>
++                  {% endif %}
+                 </li>
+                 {% endfor %}
+               </ul>
+@@ -72,7 +98,9 @@
+             </li>
+             {% endfor %}
+           </ul>
++
+           <div id="toc-container"></div>
++
+           {% if site.repo_url %}
+           <div class="repo-link">
+             <a href="{{ site.repo_url }}" target="_blank">View source</a>
+@@ -101,6 +129,9 @@
+       </p>
+     </footer>
+ 
++    <script>
++      window.basePath = "{{ base_path }}";
++    </script>
+     <script src="{{ base_path }}scripts.js"></script>
+     <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/highlight.min.js"></script>
+     <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/languages/zig.min.js"></script>
+diff --git a/content/0.16.0/fundamental/block.md b/content/0.16.0/fundamental/block.md
+new file mode 100644
+index 0000000..e69de29
+diff --git a/content/0.16.0/fundamental/index.md b/content/0.16.0/fundamental/index.md
+new file mode 100644
+index 0000000..ff2a913
+--- /dev/null
++++ b/content/0.16.0/fundamental/index.md
+@@ -0,0 +1,37 @@
++---
++title: Fundamental Zig
++desc: Konsep dasar bahasa Zig yang wajib dipahami
++zig-version: 0.16.0
++---
++
++# Fundamental Zig
++
++Selamat datang di bagian **Fundamental**! Di sini kita akan mempelajari konsep-konsep inti bahasa Zig yang menjadi pondasi untuk menulis program apa pun.
++
++Pastikan kamu sudah membaca [Pendahuluan](../introduction/index.html) dan [Instalasi](../introduction/installation.html) agar lingkungan belajarmu siap.
++
++---
++
++## Daftar Materi
++
++Berikut topik-topik fundamental yang akan kita bahas:
++
++- [Block](block.html) – Memahami blok kode dan label.
++- [Opaque](opaque.html) – Tipe data yang disembunyikan detailnya.
++- [Pointer](pointer.html) – Alamat memori dan pengelolaannya.
++- [Testing](testing.html) – Menulis pengujian di Zig.
++- [Union](union.html) – Tipe data yang menyimpan salah satu dari beberapa tipe.
++- [Variable](variable.html) – Deklarasi `const` dan `var`, scope, comptime, dan lainnya.
++
++---
++
++## Cara Belajar
++
++1. Baca setiap bab secara perlahan.
++2. Jangan hanya membaca – **ketik ulang** kode yang ada.
++3. Coba ubah sedikit kode untuk melihat efeknya.
++4. Jika bingung, jangan ragu untuk bertanya atau mencari referensi tambahan.
++
++---
++
++Sekarang, mari mulai dengan [Variable](variable.html) atau langsung ke [Block](block.html) jika kamu sudah memahami variabel!
+diff --git a/content/0.16.0/fundamental/opaque.md b/content/0.16.0/fundamental/opaque.md
+new file mode 100644
+index 0000000..e69de29
+diff --git a/content/0.16.0/fundamental/pointer.md b/content/0.16.0/fundamental/pointer.md
+new file mode 100644
+index 0000000..e69de29
+diff --git a/content/0.16.0/fundamental/testing.md b/content/0.16.0/fundamental/testing.md
+new file mode 100644
+index 0000000..e69de29
+diff --git a/content/0.16.0/fundamental/union.md b/content/0.16.0/fundamental/union.md
+new file mode 100644
+index 0000000..e69de29
+diff --git a/content/0.16.0/fundamental/variable.md b/content/0.16.0/fundamental/variable.md
+new file mode 100644
+index 0000000..de86b3f
+--- /dev/null
++++ b/content/0.16.0/fundamental/variable.md
+@@ -0,0 +1,279 @@
++---
++title: Variables di Zig
++desc: Memahami variabel, const, var, dan cakupannya di Zig
++zig-version: 0.16.0
++---
++
++# Variables di Zig
++
++Variabel adalah unit penyimpanan memori yang memiliki nama, tipe, nilai, dan cakupan (scope). Dalam Zig, ada dua kata kunci utama untuk mendeklarasikan variabel: `const` dan `var`.
++
++**Ringkasan Cepat:**
++
++- Gunakan `const` untuk nilai yang tidak berubah, `var` untuk nilai yang dapat diubah.
++- Variabel **tidak boleh** men-_shadow_ identifier dari scope luar.
++- `extern`/`@extern` dan `export`/`@export` untuk linkage antar objek.
++- Variabel tingkat kontainer berumur statis, urutannya bebas, dan nilainya dianalisis _lazy_.
++- `threadlocal` membuat setiap thread memiliki salinan variabel sendiri.
++- Variabel `comptime` nilainya diketahui saat kompilasi, operasinya dievaluasi saat analisis semantik.
++
++---
++
++## Prinsip Dasar
++
++**Variabel** adalah cara kita menyimpan data sementara selama program berjalan. Di Zig, setiap variabel memiliki tipe, nilai, dan cakupan. Dua deklarasi utama adalah:
++
++- `const` – variabel **immutable**, nilainya tidak bisa diubah setelah diinisialisasi.
++- `var` – variabel **mutable**, nilainya bisa diubah.
++
++Zig sangat menyarankan penggunaan `const` daripada `var` ketika memungkinkan, karena:
++
++- Kode lebih mudah dibaca karena kita tahu nilainya tidak akan berubah.
++- Kompiler dapat melakukan lebih banyak optimasi.
++- Mencegah perubahan tak disengaja.
++
++Selain itu, Zig memiliki aturan ketat: **variabel tidak boleh men-_shadow_** (menutupi) identifier dari scope luar. Ini berbeda dengan banyak bahasa lain, dan bertujuan untuk menghindari kebingungan.
++
++---
++
++## Deklarasi `const` vs `var`
++
++Berikut sintaks dasar:
++
++```c
++const std = @import("std");
++
++pub fn main() void {
++    const imut: u8 = 42;   // immutable, tipe eksplisit
++    var mut: u8 = 0;       // mutable, tipe eksplisit
++    const infer = "halo";  // tipe diinfer dari nilai
++
++    mut += 1;              // OK
++    // imut = 43;          // ERROR: cannot assign to constant
++
++    std.debug.print("imut={d}, mut={d}, infer={s}\n", .{ imut, mut, infer });
++}
++```
++
++- `const imut` tidak bisa diubah setelah diberi nilai 42.
++- `var mut` bisa diubah, misalnya dengan `mut += 1`.
++- `const infer` tidak menyebut tipe; kompiler akan menginfer bahwa `"halo"` adalah string.
++
++> **Tips:** Jika nilai tidak perlu diubah, gunakan `const`. Tipe bisa diinfer oleh kompiler.
++
++---
++
++## Container Level Variables
++
++Variabel tingkat kontainer dideklarasikan di dalam struktur kontainer seperti `struct`, `union`, `enum`, atau `opaque`. Karakteristiknya:
++
++- Memiliki **static lifetime** — hidup selama program berjalan.
++- **Order-independent** — deklarasi tidak harus berurutan; kompiler menganalisis secara _lazy_.
++- Nilai inisialisasi **secara implisit `comptime`**.
++- Jika `const`, nilainya _comptime-known_; jika `var`, nilainya _runtime-known_.
++
++Contoh sederhana:
++
++```c
++var y: i32 = add(10, x);   // x belum dideklarasikan? tidak masalah karena order-independent
++const x: i32 = add(12, 34);
++
++test "container level variables" {
++    try std.testing.expectEqual(46, x);
++    try std.testing.expectEqual(56, y);
++}
++
++fn add(a: i32, b: i32) i32 {
++    return a + b;
++}
++```
++
++Jalankan dengan `zig test file.zig`, maka hasilnya akan menunjukkan semua test lulus.
++
++Variabel tingkat kontainer juga bisa berada di dalam `struct`:
++
++```c
++const std = @import("std");
++
++test "namespaced container level variable" {
++    try std.testing.expectEqual(1235, foo());
++    try std.testing.expectEqual(1236, foo());
++}
++
++const S = struct {
++    var x: i32 = 1234;
++};
++
++fn foo() i32 {
++    S.x += 1;
++    return S.x;
++}
++```
++
++Di sini `S.x` adalah variabel statis yang nilainya bertambah setiap `foo()` dipanggil.
++
++---
++
++## Static Local Variables
++
++Zig tidak memiliki kata kunci `static` untuk variabel lokal, tetapi kita bisa menirunya dengan mendefinisikan kontainer di dalam fungsi. Variabel di dalam kontainer tersebut akan memiliki _static lifetime_.
++
++```c
++const std = @import("std");
++
++test "static local variable" {
++    try std.testing.expectEqual(1235, foo());
++    try std.testing.expectEqual(1236, foo());
++}
++
++fn foo() i32 {
++    const S = struct {
++        var x: i32 = 1234;
++    };
++    S.x += 1;
++    return S.x;
++}
++```
++
++Meskipun `S` adalah struct lokal, `S.x` tetap hidup antar pemanggilan fungsi.
++
++---
++
++## Thread Local Variables
++
++Dengan kata kunci `threadlocal`, setiap thread mendapatkan salinan variabelnya sendiri. Ini berguna untuk data yang tidak boleh dibagi antar thread.
++
++```c
++const std = @import("std");
++const assert = std.debug.assert;
++
++threadlocal var x: i32 = 1234;
++
++test "thread local storage" {
++    const thread1 = try std.Thread.spawn(.{}, testTls, .{});
++    const thread2 = try std.Thread.spawn(.{}, testTls, .{});
++    testTls();
++    thread1.join();
++    thread2.join();
++}
++
++fn testTls() void {
++    assert(x == 1234);
++    x += 1;
++    assert(x == 1235);
++}
++```
++
++> **Peringatan:**
++>
++> - Pada _single-threaded builds_, semua variabel thread-local diperlakukan sebagai variabel tingkat kontainer biasa.
++> - Variabel thread-local **tidak boleh** dideklarasikan dengan `const`.
++
++---
++
++## Local Variables
++
++Variabel lokal muncul di dalam fungsi, blok `comptime`, atau blok `@cImport`. Aturan penting:
++
++- Jika dideklarasikan `const`, nilainya tidak akan berubah setelah inisialisasi.
++- Jika nilai inisialisasi suatu `const` adalah _comptime-known_, maka variabel tersebut juga _comptime-known_.
++
++Contoh:
++
++```c
++const std = @import("std");
++
++pub fn main() void {
++    const x: i32 = 10;
++    var y: i32 = 20;
++    y += x;
++    std.debug.print("y = {d}\n", .{y}); // 30
++}
++```
++
++---
++
++## Comptime Variables
++
++Variabel lokal dapat ditandai `comptime`. Konsekuensinya:
++
++- Nilai variabel selalu _comptime-known_.
++- Semua pembacaan dan penulisan terjadi **saat analisis semantik**, bukan saat runtime.
++- Semua variabel yang dideklarasikan di dalam ekspresi `comptime` otomatis menjadi variabel `comptime`.
++
++```c
++const std = @import("std");
++
++test "comptime vars" {
++    var x: i32 = 1;
++    comptime var y: i32 = 1;
++
++    x += 1;
++    y += 1;
++
++    try std.testing.expectEqual(2, x);
++    try std.testing.expectEqual(2, y);
++
++    if (y != 2) {
++        // Tidak akan pernah dieksekusi karena y comptime-known,
++        // kompiler akan menolak jika kondisi tidak terpenuhi.
++        @compileError("wrong y value");
++    }
++}
++```
++
++> **Penting:** Variabel `comptime` sangat berguna untuk metaprogramming, evaluasi konstanta, dan optimasi.
++
++---
++
++## Extern dan Export (Linkage)
++
++Untuk berinteraksi dengan kode eksternal (misalnya library C), Zig menyediakan:
++
++- `extern` atau `@extern` — menautkan terhadap variabel yang diekspor dari objek lain.
++- `export` atau `@export` — membuat variabel tersedia bagi objek lain saat waktu taut (link time).
++
++Dalam kedua kasus, **tipe variabel harus kompatibel ABI C**.
++
++Contoh:
++
++```c
++const std = @import("std");
++
++extern var errno: c_int;
++
++pub fn main() void {
++    std.debug.print("errno = {d}\n", .{errno});
++}
++```
++
++Biasanya `extern` digunakan bersama `@cImport` untuk memanggil variabel dari header C.
++
++---
++
++## Rangkuman
++
++1. Gunakan `const` untuk nilai immutable, `var` untuk mutable.
++2. Variabel tidak boleh men-_shadow_ identifier dari scope luar.
++3. Variabel tingkat kontainer berumur statis, urutannya bebas, dan nilai inisialisasi bersifat `comptime`.
++4. Variabel lokal statis dapat dibuat dengan menempatkan kontainer di dalam fungsi.
++5. `threadlocal` membuat variabel memiliki salinan terpisah per thread; tidak boleh `const`.
++6. Variabel lokal `const` yang nilai inisialisasinya _comptime-known_ menjadi _comptime-known_.
++7. Kualifikasi `comptime` memaksa variabel dievaluasi saat kompilasi.
++8. `extern` dan `export` digunakan untuk linkage antar objek; tipe harus ABI C.
++
++---
++
++## Glosarium
++
++- **Variabel** – Unit penyimpanan memori yang memiliki nama, tipe, dan nilai.
++- **`const`** – Deklarasi variabel immutable; nilainya tidak dapat diubah setelah inisialisasi.
++- **`var`** – Deklarasi variabel mutable; nilainya dapat diubah.
++- **Scope** – Cakupan atau wilayah di mana sebuah identifier dapat diakses.
++- **Shadowing** – Mendeklarasikan identifier dengan nama yang sama dengan identifier di scope luar, menutupinya.
++- **Container Level Variable** – Variabel yang dideklarasikan di dalam kontainer dan memiliki static lifetime.
++- **Static Lifetime** – Masa hidup variabel yang berlangsung selama program berjalan.
++- **Thread-local** – Variabel yang memiliki salinan terpisah untuk setiap thread.
++- **Comptime** – Waktu kompilasi; evaluasi dilakukan oleh kompiler, bukan saat runtime.
++- **Linkage** – Proses menghubungkan simbol antar objek saat linking.
++- **ABI C** – Antarmuka biner aplikasi yang kompatibel dengan C.
+diff --git a/content/0.16.0/index.md b/content/0.16.0/index.md
+new file mode 100644
+index 0000000..59ed9d7
+--- /dev/null
++++ b/content/0.16.0/index.md
+@@ -0,0 +1,69 @@
++---
++title: Zig 0.16.0
++desc: Dokumentasi Zig 0.16.0 dalam Bahasa Indonesia
++zig-version: 0.16.0
++---
++
++# Zig 0.16.0
++
++Halo! Selamat datang di dokumentasi **Zig 0.16.0** dalam Bahasa Indonesia.
++
++Dokumentasi ini ditulis oleh [Muhammad Riduwan Khafidi](https://mroczect.biz.id) sebagai catatan belajar pribadi, dengan tujuan agar orang lain bisa belajar Zig dengan lebih cepat dan menyenangkan.
++
++---
++
++## Tujuan Dokumentasi Ini
++
++### 1. Sebagai Catatan Belajar
++
++Strategi terbaik belajar bahasa pemrograman adalah: baca satu bab sampai paham, lalu tulis ulang semua yang ada di pikiran ke dalam kode. Dengan begitu, kita tidak hanya bisa membaca, tetapi juga benar‑benar bisa menulis kode.
++
++### 2. Mudah Dipahami Semua Orang
++
++Dokumentasi ini menggunakan bahasa santai agar siapa pun, terutama generasi Z, bisa mengerti Zig tanpa merasa terintimidasi.
++
++---
++
++## Daftar Pembelajaran
++
++Berikut materi yang akan dibahas:
++
++- [Pendahuluan](introduction/index.html)
++  - [Instalasi](introduction/installation.html)
++  - [Komentar](introduction/comment.html)
++  - [Identifier](introduction/identifiers.html)
++  - [Hello World](introduction/hello-world.html)
++
++- [Fundamental](fundamental/index.html)
++  - [Block](fundamental/block.html)
++  - [Opaque](fundamental/opaque.html)
++  - [Pointer](fundamental/pointer.html)
++  - [Testing](fundamental/testing.html)
++  - [Union](fundamental/union.html)
++  - [Variabel](fundamental/variable.html)
++
++- [Type Data](typedata/index.html)
++  - [Array](typedata/array.html)
++  - [Enum](typedata/enum.html)
++  - [Float](typedata/float.html)
++  - [Integer](typedata/integer.html)
++  - [Slice](typedata/slice.html)
++  - [String](typedata/string.html)
++  - [Struct](typedata/struct.html)
++  - [Vector](typedata/vector.html)
++
++---
++
++## Kontribusi & Tanya Jawab
++
++Punya saran, kritik, atau ingin berkontribusi? Silakan:
++
++- Buat **issue** di [GitHub repository](https://github.com/mroczect/zig-book)
++- Kirim **pull request** untuk perbaikan atau penambahan materi
++- Email ke [mroczect@proton.me](mailto:mroczect@proton.me)
++
++---
++
++## Lisensi
++
++Proyek ini dilisensikan di bawah [MIT License](https://opensource.org/licenses/MIT).
+diff --git a/content/0.16.0/introduction/comment.md b/content/0.16.0/introduction/comment.md
+new file mode 100644
+index 0000000..06ac995
+--- /dev/null
++++ b/content/0.16.0/introduction/comment.md
+@@ -0,0 +1,69 @@
++---
++title: Comments
++desc: Memahami komentar di Zig
++zig-version: 0.16.0
++---
++
++# Comments di Zig
++
++Di Zig, komentar adalah bagian kode yang diabaikan oleh compiler. Zig menyediakan tiga jenis komentar: **komentar baris**, **doc comment**, dan **doc comment dalam (inner doc comment)**.
++
++---
++
++## 1. Komentar Biasa (`//`)
++
++Komentar ini digunakan untuk catatan pribadi atau menonaktifkan sementara sebagian kode. Kompiler akan mengabaikan semua teks setelah `//` hingga akhir baris.
++
++```c
++// Ini komentar satu baris
++var a: u8 = 1; // bisa juga di akhir baris kode
++// a = 2; // baris ini tidak dieksekusi
++```
++
++---
++
++## 2. Doc Comment (`///`)
++
++Doc comment digunakan untuk menulis dokumentasi yang nantinya bisa dihasilkan menjadi HTML oleh Zig. Biasanya diletakkan tepat sebelum deklarasi (struct, fungsi, variabel, dll.).
++
++```c
++/// Struktur untuk menyimpan timestamp dengan presisi nanodetik.
++const Timestamp = struct {
++    /// Detik sejak Unix epoch.
++    seconds: i64,
++    /// Nanodetik setelah detik.
++    nanos: u32,
++
++    /// Mengembalikan `Timestamp` yang merepresentasikan Unix epoch
++    /// (1 Januari 1970 00:00:00 UTC).
++    pub fn unixEpoch() Timestamp {
++        return Timestamp{
++            .seconds = 0,
++            .nanos = 0,
++        };
++    }
++};
++```
++
++---
++
++## 3. Doc Comment Dalam (`//!`)
++
++Jenis ini jarang digunakan, tetapi berguna untuk memberikan dokumentasi pada level file atau container (misalnya modul). Biasanya diletakkan di bagian atas file.
++
++```c
++//! Modul ini berisi utilitas untuk pengolahan waktu.
++
++const std = @import("std");
++// ...
++```
++
++---
++
++## Kesimpulan
++
++- Gunakan `//` untuk catatan internal atau menonaktifkan kode.
++- Gunakan `///` untuk dokumentasi publik yang akan muncul di dokumen otomatis.
++- Gunakan `//!` untuk dokumentasi level file/modul.
++
++Dengan memahami perbedaan ketiganya, kamu bisa menulis kode Zig yang lebih rapi dan mudah dipahami, baik oleh manusia maupun oleh alat dokumentasi.
+diff --git a/content/0.16.0/introduction/hello-world.md b/content/0.16.0/introduction/hello-world.md
+new file mode 100644
+index 0000000..747a0bc
+--- /dev/null
++++ b/content/0.16.0/introduction/hello-world.md
+@@ -0,0 +1,128 @@
++---
++title: Hello World
++desc: Program pertama untuk menampilkan teks ke terminal
++zig-version: 0.16.0
++---
++
++# Hello World
++
++Tujuan pertama kita sederhana: **menampilkan sesuatu ke terminal**. Dalam bab ini, kita akan menulis program Zig pertama yang mencetak teks `Hello World` ke layar.
++
++Ada dua metode utama untuk melakukan ini, dan keduanya akan kita bahas dengan detail.
++
++---
++
++## Metode 1: Menggunakan `std.debug.print`
++
++Ini adalah cara paling cepat untuk menampilkan data ke terminal. Cocok untuk belajar dan debugging karena langsung menggunakan mekanisme sederhana.
++
++### Kode
++
++```c
++const std = @import("std");
++
++pub fn main() void {
++    std.debug.print("{s}\n", .{"Hello World"});
++}
++```
++
++Simpan kode di atas sebagai `main.zig`, lalu jalankan:
++
++```sh
++zig run main.zig
++```
++
++Output yang muncul:
++
++```
++Hello World
++```
++
++### Penjelasan Kode
++
++Mari kita baca baris per baris.
++
++#### 1. `const std = @import("std");`
++
++Baris ini memuat pustaka standar Zig (`std`) dan memberinya nama lokal `std`.
++
++- **`const`** – kata kunci untuk mendeklarasikan variabel yang nilainya tidak dapat diubah.
++- **`std`** – nama variabel (alias) yang kita pilih.
++- **`@import("std")`** – fungsi bawaan Zig untuk mengimpor modul. `"std"` adalah pustaka standar yang disediakan Zig.
++
++Analoginya: bayangkan Zig memberi kita sebuah kotak ajaib berisi banyak alat. Kotak itu kita beri label `std`. Setiap kali kita butuh alat, kita tinggal buka kotak `std`.
++
++#### 2. `pub fn main() void { ... }`
++
++Ini adalah **fungsi utama** program.
++
++- **`pub`** – membuat fungsi ini bisa dipanggil dari luar file (dalam hal ini oleh sistem operasi).
++- **`fn main()`** – mendefinisikan fungsi bernama `main`. Ini adalah titik masuk program; Zig akan menjalankan kode di dalamnya pertama kali.
++- **`void`** – tipe kembalian fungsi. `void` berarti fungsi tidak mengembalikan nilai apa pun. (Jika terjadi error, error tersebut tidak akan diteruskan ke pemanggil; program bisa berhenti diam-diam atau panic.)
++
++#### 3. `std.debug.print("{s}\n", .{"Hello World"});`
++
++Ini adalah pemanggilan untuk mencetak teks.
++
++- **`std.debug.print`** – mengambil fungsi `print` dari modul `debug` di dalam pustaka standar. Fungsi ini sebenarnya menulis ke **stderr**, bukan stdout. Untuk belajar, ini tidak masalah; tetapi untuk aplikasi nyata, kita sebaiknya menggunakan metode kedua.
++- **`"{s}\n"`** – format string. `{s}` adalah placeholder untuk string, dan `\n` adalah karakter baris baru.
++- **`.{"Hello World"}`** – **tuple** yang berisi argumen yang akan dimasukkan ke placeholder. Di sini kita memasukkan string `"Hello World"`.
++
++Jadi, `print` menerima dua parameter: format string dan tuple argumen. Kita harus memastikan jumlah placeholder sesuai dengan jumlah argumen.
++
++Catatan: `print` juga memiliki varian tanpa placeholder:
++
++```c
++std.debug.print("Hello World\n", .{});
++```
++
++Sama-sama mencetak `Hello World` diikuti baris baru.
++
++---
++
++## Metode 2: Menggunakan `std.Io.File.stdout` (stdout asli)
++
++Metode ini lebih "benar" untuk program yang akan didistribusikan, karena menulis ke **stdout** (output standar) sesuai harapan terminal. Ini juga menggunakan antarmuka I/O yang lebih modern di Zig 0.16.0.
++
++### Kode
++
++```c
++const std = @import("std");
++
++pub fn main(init: std.process.Init) !void {
++    const stdout = std.Io.File.stdout();
++    try stdout.writeStreamingAll(init.io, "Hello World\n");
++}
++```
++
++Jalankan dengan `zig run main.zig`. Output:
++
++```
++Hello World
++```
++
++### Penjelasan Kode
++
++Perbedaan utama dari Metode 1:
++
++- **`pub fn main(init: std.process.Init) !void`**  
++  Fungsi `main` sekarang menerima parameter `init` bertipe `std.process.Init`. Ini adalah struktur yang berisi berbagai API yang sudah diinisialisasi (seperti alokator, I/O, environment, dll.). Tanda `!void` berarti fungsi ini bisa mengembalikan error (`!` = error union).
++
++- **`const stdout = std.Io.File.stdout();`**  
++  Mendapatkan handle file untuk stdout. `stdout` adalah representasi dari output standar terminal.
++
++- **`try stdout.writeStreamingAll(init.io, "Hello World\n");`**  
++  Menulis string ke stdout menggunakan metode streaming. `try` digunakan untuk meneruskan error jika terjadi (misalnya gagal menulis). `init.io` adalah antarmuka I/O yang disediakan oleh sistem.
++
++Metode ini lebih panjang tetapi lebih eksplisit dan aman. Untuk program nyata, gunakan cara ini.
++
++---
++
++## Ringkasan
++
++| Metode | Fungsi yang dipakai                        | Output | Cocok untuk        |
++| ------ | ------------------------------------------ | ------ | ------------------ |
++| 1      | `std.debug.print`                          | stderr | Debugging, belajar |
++| 2      | `std.Io.File.stdout` + `writeStreamingAll` | stdout | Aplikasi nyata     |
++
++Untuk sementara, kita bisa terus memakai Metode 1 karena praktis. Namun, ada baiknya memahami Metode 2 sejak awal agar terbiasa dengan pola yang benar.
+diff --git a/content/0.16.0/introduction/identifiers.md b/content/0.16.0/introduction/identifiers.md
+new file mode 100644
+index 0000000..305c748
+--- /dev/null
++++ b/content/0.16.0/introduction/identifiers.md
+@@ -0,0 +1,131 @@
++---
++title: Identifiers
++desc: Aturan penamaan di Zig
++zig-version: 0.16.0
++---
++
++# Identifiers di Zig
++
++Identifiers adalah nama yang kamu berikan untuk variabel, fungsi, tipe data, dan elemen lain dalam kode. Di Zig, ada aturan yang cukup sederhana namun ketat, agar kode tetap mudah dibaca dan dipahami.
++
++---
++
++## Aturan Dasar
++
++1. **Harus dimulai** dengan huruf alfabet (`A-Z`, `a-z`) atau underscore (`_`).
++2. **Setelah karakter pertama**, boleh diikuti huruf, angka (`0-9`), atau underscore.
++3. **Tidak boleh** menggunakan spasi atau tanda hubung (`-`).
++4. **Tidak boleh** menggunakan kata kunci (keyword) Zig.
++
++Contoh yang benar:
++
++```c
++const _myName = "Riduwan";
++var myName = "Riduwan";
++var MyName = "Riduwan";
++var nilai_1 = 100;
++```
++
++Contoh yang salah:
++
++```c
++// ❌ Tidak boleh dimulai dengan angka
++const 9Siswa = true;
++
++// ❌ Tidak boleh memakai tanda hubung
++const my-name = true;
++
++// ❌ Tidak boleh hanya angka atau format aneh
++const 0xoe0 = true;
++
++// ❌ Tidak boleh memakai spasi
++const nama lengkap = true;
++```
++
++---
++
++## String Identifier (Nama dengan Karakter Spesial)
++
++Ada kalanya kamu butuh nama yang tidak memenuhi aturan di atas—misalnya saat menghubungkan dengan pustaka eksternal atau membuat nama yang lebih ekspresif. Zig menyediakan sintaks `@"..."` untuk kasus ini.
++
++```c
++const @"identifier with spaces in it" = 0xff;
++const @"1SmallStep4Man" = 112358;
++
++const c = @import("std").c;
++pub extern "c" fn @"error"() void;
++pub extern "c" fn @"fstat$INODE64"(fd: c.fd_t, buf: *c.Stat) c_int;
++
++const Color = enum {
++    red,
++    @"really red",
++};
++const color: Color = .@"really red";
++```
++
++Dengan `@"..."`, hampir semua karakter bisa dipakai sebagai bagian dari identifier, asalkan tidak bentrok dengan keyword yang sudah dipesan.
++
++---
++
++## Kata Kunci (Keyword)
++
++Zig memiliki daftar kata kunci yang tidak boleh dipakai sebagai identifier. Berikut ringkasannya:
++
++| Keyword       | Fungsi singkat                                |
++| ------------- | --------------------------------------------- |
++| `addrspace`   | Menentukan ruang alamat pointer               |
++| `align`       | Menentukan alignment pointer atau deklarasi   |
++| `allowzero`   | Mengizinkan pointer bernilai nol              |
++| `and`         | Operator logika AND                           |
++| `anyframe`    | Tipe untuk frame fungsi async                 |
++| `anytype`     | Parameter fungsi dengan tipe yang diinferensi |
++| `asm`         | Ekspresi inline assembly                      |
++| `break`       | Keluar dari blok atau loop                    |
++| `callconv`    | Menentukan calling convention                 |
++| `catch`       | Menangani error                               |
++| `comptime`    | Eksekusi pada waktu kompilasi                 |
++| `const`       | Deklarasi variabel yang tidak bisa diubah     |
++| `continue`    | Lompat ke awal loop                           |
++| `defer`       | Eksekusi saat meninggalkan blok               |
++| `else`        | Cabang alternatif untuk if/switch/loop        |
++| `enum`        | Mendefinisikan tipe enum                      |
++| `errdefer`    | `defer` khusus saat terjadi error             |
++| `error`       | Mendefinisikan tipe error                     |
++| `export`      | Membuat simbol terlihat eksternal             |
++| `extern`      | Deklarasi fungsi/variabel eksternal           |
++| `fn`          | Mendeklarasikan fungsi                        |
++| `for`         | Loop untuk slice, array, atau tuple           |
++| `if`          | Ekspresi kondisional                          |
++| `inline`      | Unroll loop atau inline function              |
++| `linksection` | Menentukan section pada objek file            |
++| `noalias`     | Menandai pointer tidak alias                  |
++| `noinline`    | Mencegah fungsi di-inline                     |
++| `nosuspend`   | Menandai scope tanpa suspension point         |
++| `opaque`      | Tipe opaque                                   |
++| `or`          | Operator logika OR                            |
++| `orelse`      | Menangani nilai null                          |
++| `packed`      | Layout struct packed                          |
++| `pub`         | Membuat deklarasi dapat diakses lintas file   |
++| `resume`      | Melanjutkan eksekusi frame fungsi             |
++| `return`      | Keluar dari fungsi dengan nilai               |
++| `struct`      | Mendefinisikan struct                         |
++| `suspend`     | Menangguhkan kontrol alur                     |
++| `switch`      | Ekspresi percabangan                          |
++| `test`        | Blok pengujian                                |
++| `threadlocal` | Variabel thread-local                         |
++| `try`         | Evaluasi error union                          |
++| `union`       | Mendefinisikan union                          |
++| `unreachable` | Menandai kode yang tidak akan dieksekusi      |
++| `var`         | Deklarasi variabel yang bisa diubah           |
++| `volatile`    | Menandai load/store dengan side effect        |
++| `while`       | Loop dengan kondisi                           |
++
++> Untuk daftar lengkap beserta deskripsi mendetail, lihat [Keyword Reference](https://ziglang.org/documentation/0.16.0/#Keyword-Reference).
++
++---
++
++## Kesimpulan
++
++Dengan mengikuti aturan identifier ini, kamu bisa menulis kode Zig yang konsisten dan mudah dipahami oleh orang lain (maupun dirimu sendiri di masa depan). Jika butuh nama yang melanggar aturan, ingat ada jalan keluar lewat `@"..."`.
++
++> **Zig Zen:** _Favor reading code over writing code._ Artinya, usahakan kode yang kamu tulis mudah dibaca, bukan hanya sekadar berfungsi.
+diff --git a/content/0.16.0/introduction/index.md b/content/0.16.0/introduction/index.md
+new file mode 100644
+index 0000000..05389ef
+--- /dev/null
++++ b/content/0.16.0/introduction/index.md
+@@ -0,0 +1,42 @@
++---
++title: Zig Introduction
++desc: Perkenalan Sama Zig
++zig-version: 0.16.0
++---
++
++# Apa Itu Zig?
++
++Zig adalah bahasa pemrograman sistem yang dirancang agar **tangguh**, **optimal**, **mudah dipahami**, dan **menyenangkan untuk dipakai**. Bahasa ini cocok untuk membuat berbagai macam perangkat lunak, mulai dari aplikasi kecil hingga sistem operasi.
++
++Tapi Zig bukan sekadar bahasa pemrograman biasa. Zig hadir sebagai **ekosistem lengkap** yang mencakup:
++
++- **Bahasa pemrograman** – sintaks sederhana dan eksplisit.
++- **Toolchain** – kompiler yang cepat dan ringan.
++- **Build system** – cara mudah untuk mengelola proyek.
++- **Package manager** – untuk mengatur dependensi.
++- **Language Server (LSP)** – dukungan editor yang cerdas.
++- **Dan masih banyak lagi.**
++
++Dengan kata lain, begitu kamu menginstal Zig, kamu sudah punya semua yang dibutuhkan untuk mulai coding tanpa perlu repot memasang banyak alat terpisah.
++
++---
++
++## Empat Pilar Zig
++
++Zig dibangun di atas empat prinsip utama yang menjadi fondasi cara berpikir dalam menulis kode. Kalau kamu paham empat pilar ini, kamu akan lebih mudah memahami mengapa Zig didesain seperti sekarang.
++
++### 1. Robust (Tangguh)
++
++Program yang ditulis dengan Zig dirancang agar **tidak mudah crash** saat dijalankan. Berbeda dengan bahasa lain yang bisa tiba-tiba berhenti karena kesalahan kecil, Zig mendorong kita untuk menangani error dengan jelas sejak awal. Hasilnya, program lebih stabil dan dapat diandalkan.
++
++### 2. Optimal (Efisien)
++
++Zig mengajak kita untuk menulis kode dengan cara terbaik. Kita sebagai developer harus mempertimbangkan setiap kemungkinan saat program dibuat, sehingga hasil akhirnya benar-benar efisien—baik dari segi kecepatan maupun penggunaan memori.
++
++### 3. Reusable (Dapat Dipakai Ulang)
++
++Kode Zig mudah dikompilasi ke banyak target (cross‑compilation). Artinya, program yang sama bisa dijalankan di berbagai platform tanpa perubahan besar. Zig juga kompatibel dengan pustaka C, sehingga kita bisa memanfaatkan kode yang sudah ada.
++
++### 4. Maintainable (Mudah Dirawat)
++
++Meskipun menulis Zig mungkin terasa lebih ketat, justru di situlah letak kenyamanannya. Kompiler Zig sangat vokal—dia akan memberitahu setiap kesalahan dengan jelas, tanpa ada yang ditutup‑tutupi. Semua transparan, sehingga kode mudah dirawat dalam jangka panjang.
+diff --git a/content/0.16.0/introduction/installation.md b/content/0.16.0/introduction/installation.md
+new file mode 100644
+index 0000000..814ca96
+--- /dev/null
++++ b/content/0.16.0/introduction/installation.md
+@@ -0,0 +1,202 @@
++---
++title: Zig Installation
++desc: Cara Install Zig
++zig-version: 0.16.0
++---
++
++# Cara Install Zig
++
++> Sumber utama: [ziglang.org/download/](https://ziglang.org/download/) dan dokumentasi resmi Zig.
++
++Zig didistribusikan sebagai arsip mandiri yang bisa diletakkan di mana saja. Kamu bisa memiliki beberapa versi Zig sekaligus tanpa konflik. Berikut panduan lengkap untuk memasang Zig di sistem kamu.
++
++---
++
++## Memilih Versi: Tagged Release atau Development Build?
++
++- **Tagged release** (misal 0.16.0) cocok untuk kebanyakan proyek karena lebih stabil dan memiliki fitur yang jelas.
++- **Development build** (master) berisi perubahan terbaru, cocok untuk kamu yang ingin mencoba fitur eksperimental atau ikut menguji Zig.
++
++Untuk pemula, **gunakan versi tagged release** (0.16.0).
++
++---
++
++## Instalasi Langsung (Direct Download)
++
++Cara paling mudah: unduh arsip Zig untuk platformmu, ekstrak, lalu tambahkan ke `PATH`.
++
++### Tabel Unduhan Zig 0.16.0 (Disarankan)
++
++| Platform       | Tarball                                                                                                | SHA256                                                             | Ukuran     |
++| -------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ | ---------- |
++| x86_64-linux   | [zig-x86_64-linux-0.16.0.tar.xz](https://ziglang.org/download/0.16.0/zig-x86_64-linux-0.16.0.tar.xz)   | `70e49664a74374b48b51e6f3fdfbf437f6395d42509050588bd49abe52ba3d00` | 55,478,392 |
++| aarch64-linux  | [zig-aarch64-linux-0.16.0.tar.xz](https://ziglang.org/download/0.16.0/zig-aarch64-linux-0.16.0.tar.xz) | `ea4b09bfb22ec6f6c6ceac57ab63efb6b46e17ab08d21f69f3a48b38e1534f17` | 51,211,944 |
++| x86_64-windows | [zig-x86_64-windows-0.16.0.zip](https://ziglang.org/download/0.16.0/zig-x86_64-windows-0.16.0.zip)     | `68659eb5f1e4eb1437a722f1dd889c5a322c9954607f5edcf337bc3684a75a7e` | 97,217,739 |
++| aarch64-macos  | [zig-aarch64-macos-0.16.0.tar.xz](https://ziglang.org/download/0.16.0/zig-aarch64-macos-0.16.0.tar.xz) | `b23d70deaa879b5c2d486ed3316f7eaa53e84acf6fc9cc747de152450d401489` | 52,238,004 |
++| x86_64-macos   | [zig-x86_64-macos-0.16.0.tar.xz](https://ziglang.org/download/0.16.0/zig-x86_64-macos-0.16.0.tar.xz)   | `0387557ed1877bc6a2e1802c8391953baddba76081876301c522f52977b52ba7` | 57,396,836 |
++
++> Untuk platform lain (FreeBSD, NetBSD, OpenBSD, Windows ARM, dll.), kunjungi [ziglang.org/download/](https://ziglang.org/download/). Kamu juga bisa melihat daftar lengkap dalam format JSON di [ziglang.org/download/index.json](https://ziglang.org/download/index.json).
++
++---
++
++## Mengatur PATH
++
++Setelah mengekstrak, tambahkan direktori yang berisi `zig` (atau `zig.exe`) ke variabel `PATH` agar bisa dipanggil dari mana saja.
++
++### Windows
++
++Buka PowerShell. Pilih salah satu perintah berikut (ganti `C:\your-path\zig-windows-x86_64-your-version` dengan lokasi ekstrak Zig-mu).
++
++**System-wide (jalankan sebagai Administrator):**
++
++```powershell
++[Environment]::SetEnvironmentVariable(
++   "Path",
++   [Environment]::GetEnvironmentVariable("Path", "Machine") + ";C:\your-path\zig-windows-x86_64-your-version",
++   "Machine"
++)
++```
++
++**User level:**
++
++```powershell
++[Environment]::SetEnvironmentVariable(
++   "Path",
++   [Environment]::GetEnvironmentVariable("Path", "User") + ";C:\your-path\zig-windows-x86_64-your-version",
++   "User"
++)
++```
++
++Setelah itu, restart PowerShell.
++
++### Linux, macOS, BSD
++
++Tambahkan baris berikut ke file startup shell kamu (`.profile`, `.zshrc`, `.bashrc`, dll.):
++
++```sh
++export PATH=$PATH:~/path/to/zig
++```
++
++Ganti `~/path/to/zig` dengan lokasi folder yang berisi binary `zig`. Setelah itu, jalankan:
++
++```sh
++source ~/.profile
++```
++
++atau restart terminal.
++
++---
++
++## Menggunakan Package Manager
++
++### Windows
++
++- **WinGet**
++  ```powershell
++  winget install -e --id zig.zig
++  ```
++- **Chocolatey**
++  ```powershell
++  choco install zig
++  ```
++- **Scoop**
++  ```powershell
++  scoop install zig
++  ```
++  Untuk versi development terbaru:
++  ```powershell
++  scoop bucket add versions
++  scoop install versions/zig-dev
++  ```
++
++### macOS
++
++- **Homebrew**
++  ```sh
++  brew install zig
++  ```
++- **MacPorts**
++  ```sh
++  sudo port install zig
++  ```
++
++### Linux
++
++Zig tersedia di banyak package manager Linux. Gunakan package manager distribusimu, misalnya:
++
++```sh
++# Debian/Ubuntu
++sudo apt install zig
++
++# Fedora
++sudo dnf install zig
++
++# Arch Linux
++sudo pacman -S zig
++```
++
++Namun versi di repositori mungkin tertinggal. Untuk versi terbaru, disarankan menggunakan direct download.
++
++---
++
++## Building from Source (Ringkasan)
++
++Jika kamu ingin membangun Zig dari sumber, ikuti petunjuk di [README.md](https://github.com/ziglang/zig#building-from-source) di repositori resmi. Secara umum kamu membutuhkan:
++
++- CMake ≥ 3.15
++- LLVM, Clang, LLD dev libraries (versi 22.x)
++- Atau bisa juga tanpa LLVM dengan `cc -o bootstrap bootstrap.c && ./bootstrap`
++
++> Untuk pengguna biasa, tidak perlu membangun dari sumber. Gunakan rilis biner.
++
++---
++
++## Tools yang Direkomendasikan
++
++- **Syntax Highlighting**: Sebagian besar editor sudah mendukung Zig. Untuk integrasi lebih dalam, gunakan [zls](https://github.com/zigtools/zls) (Zig Language Server).
++- **Editor**: VS Code, Vim, Neovim, Emacs, Sublime, dll. Cari plugin Zig untuk editor favoritmu.
++
++---
++
++## Menjalankan Hello World
++
++Setelah instalasi berhasil, mari kita tes dengan membuat program pertama.
++
++```sh
++mkdir hello-world
++cd hello-world
++zig init
++```
++
++Perintah `zig init` akan menghasilkan struktur proyek:
++
++```
++info: created build.zig
++info: created build.zig.zon
++info: created src/main.zig
++info: created src/root.zig
++info: see `zig build --help` for a menu of options
++```
++
++Jalankan program:
++
++```sh
++zig build run
++```
++
++Kamu akan melihat output:
++
++```
++All your codebase are belong to us.
++Run `zig build test` to run the tests.
++```
++
++Selamat! Zig sudah terpasang dan berfungsi.
++
++---
++
++## Langkah Selanjutnya
++
++- Baca [Dokumentasi Resmi](https://ziglang.org/documentation/0.16.0/) untuk referensi bahasa.
++- Pelajari dasar‑dasar Zig di bab berikutnya.
++- Bergabung dengan komunitas Zig jika butuh bantuan.
+diff --git a/content/0.16.0/typedata/array.md b/content/0.16.0/typedata/array.md
+new file mode 100644
+index 0000000..e69de29
+diff --git a/content/0.16.0/typedata/enum.md b/content/0.16.0/typedata/enum.md
+new file mode 100644
+index 0000000..e69de29
+diff --git a/content/0.16.0/typedata/float.md b/content/0.16.0/typedata/float.md
+new file mode 100644
+index 0000000..e69de29
+diff --git a/content/0.16.0/typedata/index.md b/content/0.16.0/typedata/index.md
+new file mode 100644
+index 0000000..3462cc1
+--- /dev/null
++++ b/content/0.16.0/typedata/index.md
+@@ -0,0 +1,36 @@
++---
++title: Type Data di Zig
++desc: Mengenal berbagai tipe data bawaan dan cara menggunakannya
++zig-version: 0.16.0
++---
++
++# Type Data di Zig
++
++Setelah memahami variabel, saatnya kita menjelajahi **tipe data** yang tersedia di Zig. Tipe data adalah fondasi dari setiap program karena menentukan bagaimana data disimpan, diolah, dan diinterpretasikan.
++
++Zig memiliki berbagai tipe data bawaan, mulai dari yang sederhana seperti integer dan float, hingga struktur yang lebih kompleks seperti struct, union, dan vector.
++
++---
++
++## Daftar Materi
++
++Berikut tipe data yang akan kita bahas:
++
++- [Array](array.html) – Kumpulan elemen dengan panjang tetap.
++- [Enum](enum.html) – Tipe data untuk himpunan nilai bernama.
++- [Float](float.html) – Bilangan desimal dengan presisi tertentu.
++- [Integer](integer.html) – Bilangan bulat dengan berbagai ukuran.
++- [Slice](slice.html) – Potongan array yang dinamis.
++- [String](string.html) – Deretan byte untuk teks.
++- [Struct](struct.html) – Kumpulan field yang heterogen.
++- [Vector](vector.html) – Tipe data untuk operasi SIMD.
++
++---
++
++## Cara Belajar Tipe Data
++
++Setiap tipe data memiliki kegunaan dan karakteristik unik. Disarankan untuk mempelajarinya secara berurutan, dimulai dari yang paling dasar seperti integer dan float, kemudian berlanjut ke array, slice, string, dan akhirnya tipe data kompleks seperti struct, enum, union, dan vector.
++
++Jangan lupa untuk **mengetik ulang** setiap contoh kode agar pemahamanmu semakin kuat.
++
++Selamat menjelajahi tipe data Zig! ⚡
+diff --git a/content/0.16.0/typedata/integer.md b/content/0.16.0/typedata/integer.md
+new file mode 100644
+index 0000000..4e5c24f
+--- /dev/null
++++ b/content/0.16.0/typedata/integer.md
+@@ -0,0 +1,298 @@
++---
++title: Integer di Zig
++desc: Memahami tipe integer, operator, overflow, dan konversi
++zig-version: 0.16.0
++---
++
++# Integer di Zig
++
++Integer adalah tipe data untuk **bilangan bulat** (tanpa koma), misalnya 0, -5, 42, 1000. Zig membagi integer menjadi dua kategori besar:
++
++- **Signed** (diawali `i`): bisa menyimpan nilai negatif, nol, dan positif.
++- **Unsigned** (diawali `u`): hanya bisa menyimpan nilai nol dan positif.
++
++**Ringkasan Cepat:**
++
++- Zig **tidak punya tipe integer default**; ukuran dan tanda harus jelas.
++- Gunakan `iN` untuk signed, `uN` untuk unsigned.
++- Literal mendukung basis biner, oktal, desimal, heksadesimal.
++- Overflow dapat ditangani dengan operator **wrapping** dan **saturating**.
++- Konversi aman pakai `@intCast`, paksa potong pakai `@truncate`.
++- Indeks array dan panjang slice selalu `usize`.
++
++---
++
++## Tipe Integer di Zig
++
++Zig menyediakan berbagai ukuran integer, dari 8-bit hingga 128-bit, serta tipe pointer-sized (`isize`/`usize`).
++
++| Tipe              | Ukuran (bit)                  | Jangkauan (Signed)               | Jangkauan (Unsigned) |
++| ----------------- | ----------------------------- | -------------------------------- | -------------------- |
++| `i8` / `u8`       | 8 bit                         | -128 s/d 127                     | 0 s/d 255            |
++| `i16` / `u16`     | 16 bit                        | -32,768 s/d 32,767               | 0 s/d 65,535         |
++| `i32` / `u32`     | 32 bit                        | -2,147,483,648 s/d 2,147,483,647 | 0 s/d 4,294,967,295  |
++| `i64` / `u64`     | 64 bit                        | ±9.22×10¹⁸                       | 0 s/d 1.84×10¹⁹      |
++| `i128` / `u128`   | 128 bit                       | ±1.70×10³⁸                       | 0 s/d 3.40×10³⁸      |
++| `isize` / `usize` | sesuai arsitektur (32/64 bit) | –                                | –                    |
++
++> **Catatan:**
++>
++> - `isize` dan `usize` biasanya dipakai untuk **indeks array** dan **panjang slice**. Ukurannya mengikuti arsitektur komputer (64-bit di komputer modern).
++> - Integer literal default di Zig adalah `comptime_int` (bisa menyesuaikan dengan konteks), tapi saat disimpan ke variabel, tipe harus jelas.
++
++---
++
++## Literal Integer dan Basis Bilangan
++
++Zig mendukung penulisan angka dalam berbagai basis:
++
++| Basis        | Awalan  | Contoh       | Nilai Desimal |
++| ------------ | ------- | ------------ | ------------- |
++| Biner        | `0b`    | `0b11111111` | 255           |
++| Oktal        | `0o`    | `0o377`      | 255           |
++| Desimal      | (tanpa) | `255`        | 255           |
++| Heksadesimal | `0x`    | `0xFF`       | 255           |
++
++Underscore (`_`) bisa dipakai sebagai pemisah agar mudah dibaca:
++
++```c
++const satu_juta = 1_000_000;      // sama dengan 1000000
++const biner_rapi = 0b1111_0000;   // sama dengan 0b11110000
++```
++
++---
++
++## Overflow dan Keamanan
++
++Overflow terjadi ketika hasil operasi melebihi jangkauan tipe. Zig menyediakan beberapa cara menangani overflow secara eksplisit.
++
++### Mode Aman (Debug/ReleaseSafe)
++
++Dalam mode Debug (default), operasi yang melebihi batas akan **panic** (program berhenti).
++
++```c
++var a: u8 = 255;
++a += 1; // PANIC: integer overflow
++```
++
++### Wrapping (Muter Balik)
++
++Operator `+%`, `-%`, `*%` membuat hasil **muter balik** (wrap around). Jika nilai melebihi batas, kembali ke batas minimum, dan sebaliknya.
++
++```c
++const a: u8 = 255;
++const b = a +% 1; // 0, karena 255 + 1 melebihi max, muter ke 0
++const c: u8 = 0;
++const d = c -% 1; // 255, karena 0 - 1 di bawah min, muter ke max
++```
++
++### Saturating (Mentok di Batas)
++
++Operator `+|`, `-|`, `*|` membuat hasil **mentok** di batas maksimum/minimum. Tidak muter, tapi berhenti di nilai ekstrem.
++
++```c
++const a: u8 = 255;
++const b = a +| 1; // 255, tetap di max
++const c: u8 = 0;
++const d = c -| 1; // 0, tetap di min
++```
++
++### Mode ReleaseFast
++
++Dalam mode ReleaseFast, operasi overflow bawaan (`+`, `-`, `*`) otomatis menjadi **wrapping** tanpa panic. Operator khusus tetap bisa dipakai untuk saturating.
++
++> **Peringatan:** Pada mode ReleaseFast, tidak ada pemeriksaan overflow. Pastikan Anda benar-benar memahami implikasi keamanan sebelum menggunakannya.
++
++---
++
++## Konversi Antar Integer
++
++Karena Zig eksplisit, konversi antar tipe integer harus jelas. Berikut builtin yang disediakan:
++
++| Builtin     | Kegunaan                                                         |
++| ----------- | ---------------------------------------------------------------- |
++| `@intCast`  | Mengubah integer ke tipe integer lain, dengan **cek jangkauan**. |
++| `@truncate` | Memotong bit (menghilangkan bit yang tidak muat), **tanpa cek**. |
++| `@as`       | Mengubah tipe pada ekspresi (biasanya untuk literal).            |
++
++```c
++const x: i32 = 100;
++const y: u8 = @intCast(x); // OK, karena 100 muat di u8
++// const z: u8 = @intCast(300); // PANIC: 300 > 255
++
++const besar: u32 = 0x12345678;
++const kecil: u16 = @truncate(besar); // hanya 16 bit terakhir, tanpa cek
++
++const lit: u8 = @as(u8, 42); // eksplisit, jarang diperlukan
++```
++
++---
++
++## Operasi Aritmatika
++
++Zig mendukung operator aritmatika standar untuk integer.
++
++| Operator | Fungsi                                      | Contoh      |
++| -------- | ------------------------------------------- | ----------- |
++| `+`      | Penjumlahan                                 | `a + b`     |
++| `-`      | Pengurangan                                 | `a - b`     |
++| `*`      | Perkalian                                   | `a * b`     |
++| `/`      | Pembagian (integer division, memotong sisa) | `7 / 2` = 3 |
++| `%`      | Sisa bagi (modulo)                          | `7 % 2` = 1 |
++| `-`      | Negasi (membuat negatif)                    | `-a`        |
++
++> **Catatan:** Pembagian integer memotong sisa (tidak membulatkan). Untuk pembulatan ke bawah/atas, gunakan `@divFloor`, `@divCeil`, `@divTrunc`, `@divExact`, atau fungsi di `std.math`.
++
++---
++
++## Operasi Bitwise
++
++Operasi bitwise bekerja langsung pada bit-bit bilangan.
++
++| Operator | Fungsi      | Contoh                       |
++| -------- | ----------- | ---------------------------- |
++| `&`      | AND bitwise | `0b1100 & 0b1010` = `0b1000` |
++| `        | `           | OR bitwise                   | `0b1100 | 0b1010`=`0b1110` |
++| `^`      | XOR bitwise | `0b1100 ^ 0b1010` = `0b0110` |
++| `~`      | NOT bitwise | `~0b1100` (tergantung tipe)  |
++| `<<`     | Shift kiri  | `1 << 3` = `8`               |
++| `>>`     | Shift kanan | `8 >> 2` = `2`               |
++
++```c
++const a: u8 = 0b1100; // 12
++const b: u8 = 0b1010; // 10
++
++std.debug.print("{b}\n", .{a & b}); // 1000
++std.debug.print("{b}\n", .{a | b}); // 1110
++std.debug.print("{b}\n", .{a ^ b}); // 0110
++std.debug.print("{d}\n", .{1 << 3}); // 8
++```
++
++> **Catatan:** Operator shift memiliki aturan khusus untuk tipe signed (logical vs arithmetic shift). Untuk detail, lihat dokumentasi resmi.
++
++---
++
++## Perbandingan dan Logika
++
++Operator perbandingan: `==`, `!=`, `<`, `>`, `<=`, `>=`.
++Operator logika: `and`, `or`, `!`.
++
++```c
++const x: i32 = 10;
++const y: i32 = 20;
++
++if (x < y and x != 0) {
++    std.debug.print("x lebih kecil dari y dan tidak nol\n", .{});
++}
++```
++
++---
++
++## Integer dalam Konteks Lain
++
++### Indeks Array
++
++Indeks array harus bertipe `usize` (atau `isize`).
++
++```c
++const arr = [_]u8{1,2,3};
++const idx: usize = 1;
++const nilai = arr[idx];
++```
++
++### Loop
++
++Variabel loop otomatis bertipe `usize`.
++
++```c
++for (0..5) |i| {
++    std.debug.print("{d}\n", .{i});
++}
++```
++
++### Panjang Array/Slice
++
++Panjang array/slice selalu `usize`.
++
++```c
++const data: []const u8 = "Hello";
++const len: usize = data.len; // tipe usize
++```
++
++---
++
++## Contoh Program Lengkap
++
++```c
++const std = @import("std");
++
++pub fn main() !void {
++    // Deklarasi
++    const umur: u8 = 25;
++    var suhu: i32 = -5;
++    const populasi: u64 = 7_800_000_000;
++
++    // Operasi aritmatika
++    const jumlah = umur + 10; // 35
++    const selisih = suhu - 3; // -8
++    const bagi = 7 / 2;       // 3
++    const sisa = 7 % 2;       // 1
++
++    // Overflow
++    const a: u8 = 255;
++    const b = a +% 1; // 0 (wrapping)
++    const c = a +| 1; // 255 (saturating)
++
++    // Konversi
++    const angka_besar: i32 = 300;
++    // const angka_kecil: u8 = @intCast(angka_besar); // PANIC
++    const angka_potong: u8 = @truncate(angka_besar); // 44 (300-256=44)
++
++    // Bitwise
++    const x: u8 = 0b1100;
++    const y: u8 = 0b1010;
++    const bitwise_and = x & y;
++
++    // Cetak
++    std.debug.print("umur: {d}\n", .{umur});
++    std.debug.print("suhu: {d}\n", .{suhu});
++    std.debug.print("populasi: {d}\n", .{populasi});
++    std.debug.print("jumlah: {d}\n", .{jumlah});
++    std.debug.print("selisih: {d}\n", .{selisih});
++    std.debug.print("bagi: {d}\n", .{bagi});
++    std.debug.print("sisa: {d}\n", .{sisa});
++    std.debug.print("wrapping 255 +% 1: {d}\n", .{b});
++    std.debug.print("saturating 255 +| 1: {d}\n", .{c});
++    std.debug.print("angka_potong: {d}\n", .{angka_potong});
++    std.debug.print("bitwise_and: {b}\n", .{bitwise_and});
++}
++```
++
++---
++
++## Rangkuman
++
++1. Tipe integer: `i8` sampai `u128`, `isize`, `usize`.
++2. Literal mendukung basis biner, oktal, desimal, heksadesimal, dan underscore.
++3. Overflow bisa dihindari dengan wrapping (`+%`, `-%`, `*%`) atau saturating (`+|`, `-|`, `*|`).
++4. Konversi aman dengan `@intCast`, paksa potong dengan `@truncate`.
++5. Operasi aritmatika dan bitwise lengkap tersedia.
++6. Perbandingan dan logika menggunakan operator standar.
++7. Integer banyak dipakai untuk indeks, loop, dan panjang data.
++
++---
++
++## Glosarium
++
++- **Signed** – Tipe integer yang dapat menyimpan nilai negatif, nol, dan positif.
++- **Unsigned** – Tipe integer yang hanya dapat menyimpan nilai non‑negatif (nol dan positif).
++- **Overflow** – Kondisi ketika hasil operasi melebihi jangkauan yang dapat ditampung tipe integer.
++- **Wrapping** – Perilaku overflow yang memutar balik nilai ke batas lainnya.
++- **Saturating** – Perilaku overflow yang membatasi nilai pada batas maksimum/minimum.
++- **Bitwise** – Operasi yang bekerja pada representasi biner dari integer.
++- **Casting** – Konversi tipe data secara eksplisit.
++- **`comptime_int`** – Tipe integer khusus pada saat kompilasi yang tidak memiliki ukuran tetap.
++
++---
++
++Dokumentasi resmi: [Zig Language Reference](https://ziglang.org/documentation/master/), [Zig Standard Library](https://ziglang.org/documentation/master/std/), dan [Zig Integer Documentation](https://ziglang.org/documentation/master/#Integers).
+diff --git a/content/0.16.0/typedata/slice.md b/content/0.16.0/typedata/slice.md
+new file mode 100644
+index 0000000..e69de29
+diff --git a/content/0.16.0/typedata/string.md b/content/0.16.0/typedata/string.md
+new file mode 100644
+index 0000000..9c93248
+--- /dev/null
++++ b/content/0.16.0/typedata/string.md
+@@ -0,0 +1,429 @@
++---
++title: String di Zig
++desc: Memahami string sebagai slice byte, operasi, dan alokasi
++zig-version: 0.16.0
++---
++
++# String di Zig
++
++Zig **tidak memiliki tipe string bawaan**. String hanyalah konvensi: deretan byte (`u8`) yang merepresentasikan teks. Tidak ada alokasi otomatis, garbage collector, atau biaya tersembunyi. Kamu memegang kendali penuh atas alokasi, masa hidup, dan mutabilitas.
++
++**Ringkasan Cepat:**
++
++- String = deretan byte `[]const u8`.
++- Literal bertipe `*const [N:0]u8`.
++- Gunakan `std.mem`, `std.fmt`, `std.ascii`, `std.unicode`.
++- Indeks string bekerja per **byte**, bukan per karakter Unicode.
++
++---
++
++## Empat Pilar Representasi
++
++| Tipe    | Deskripsi                              |
++| ------- | -------------------------------------- |
++| `u8`    | Integer 8-bit tak bertanda; satu byte. |
++| `[N]u8` | Array tetap berisi N byte.             |
++| `*T`    | Pointer ke alamat memori.              |
++| `[]T`   | Slice (fat pointer) berisi ptr + len.  |
++
++---
++
++## String Literal
++
++Menulis `"Hello"` membuat kompiler:
++
++1. Menyimpan byte `[H][e][l][l][o][\0]` di memori read-only.
++2. Menghasilkan nilai bertipe **`*const [5:0]u8`**.
++
++Arti `*const [5:0]u8`:
++
++- `[5:0]u8` → array 5 byte dengan sentinel `\0` tepat setelah elemen terakhir (tidak dihitung dalam `len`).
++- `*const` → pointer konstan ke array tersebut.
++
++### Representasi Memori
++
++```
++Alamat:  0x1000   0x1001   0x1002   0x1003   0x1004   0x1005
++Isi:     'H'      'e'      'l'      'l'      'o'      null(0)
++Indeks:   0        1        2        3        4        (sentinel)
++```
++
++### Contoh Pembuktian Tipe
++
++```c
++const std = @import("std");
++
++pub fn main() void {
++    const msg = "Hello";
++    std.debug.print("{s}\n", .{@typeName(@TypeOf(msg))}); // *const [5:0]u8
++    std.debug.print("{d}\n", .{msg.len});                 // 5
++    std.debug.print("{c}\n", .{msg[0]});                  // 'H'
++}
++```
++
++---
++
++## Slice `[]const u8`
++
++Representasi string yang **paling disarankan** karena:
++
++- Panjang selalu diketahui → aman dari buffer overflow.
++- Bisa menunjuk ke potongan string tanpa menyalin data.
++- Diterima oleh semua fungsi di `std.mem`, `std.fmt`, `std.io`.
++
++> **Tips:** Gunakan `[]const u8` untuk parameter fungsi dan penyimpanan string umum.
++
++### Membuat Slice dari String Literal
++
++**Dengan anotasi tipe eksplisit:**
++
++```c
++const s1: []const u8 = "Hello";
++```
++
++**Dengan slicing eksplisit:**
++
++```c
++const lit = "Hello";
++const s2 = lit[0..lit.len];   // []const u8
++```
++
++### Struktur Internal Slice
++
++Slice dapat dibayangkan sebagai struct kecil ini:
++
++```c
++struct {
++    ptr: [*]const u8,  // pointer ke byte pertama
++    len: usize,        // jumlah byte
++}
++```
++
++### Perbandingan Pointer vs Slice
++
++| Fitur              | `*const [N:0]u8`             | `[]const u8`                   |
++| ------------------ | ---------------------------- | ------------------------------ |
++| Data yang disimpan | Alamat array                 | Alamat + panjang               |
++| Panjang            | Diketahui saat kompilasi (N) | Diketahui saat runtime (`len`) |
++| Sentinel null      | Dijamin ada                  | Tidak dijamin; diabaikan       |
++| Akses panjang      | `msg.len` (auto-deref)       | `slice.len` langsung           |
++| Fleksibilitas      | Hanya array utuh             | Bisa potongan mana pun         |
++| Tujuan utama       | Interop C / FFI              | Pemrosesan string umum         |
++
++---
++
++## Mutabilitas
++
++String literal bersifat **read-only**, tidak dapat diubah.
++
++```c
++const s = "Hello";
++s[0] = 'h'; // ERROR: cannot assign to constant
++```
++
++Slice `[]const u8` juga immutable terhadap data yang ditunjuk, tetapi variabel slice bisa diubah untuk menunjuk string lain jika dideklarasikan dengan `var`:
++
++```c
++var text: []const u8 = "Hello";
++text = "World";        // OK
++// text[0] = 'w';     // ERROR: elemen slice const
++```
++
++Untuk string yang **bisa diubah isinya**, gunakan buffer `[]u8` dengan alokasi eksplisit.
++
++### Buffer dan Modifikasi
++
++Salin string literal ke buffer mutable lalu modifikasi:
++
++```c
++const std = @import("std");
++
++pub fn main() void {
++    var buf: [4]u8 = undefined;
++    @memcpy(&buf, "Halo");
++    buf[0] = 'h';
++    std.debug.print("{s}\n", .{buf[0..]}); // halo
++}
++```
++
++> **Catatan:** Perbedaan karakter dan string:
++>
++> - `'h'` → character literal, tipe `u8`, nilai 104.
++> - `"h"` → string literal, tipe `*const [1:0]u8` (pointer).
++
++---
++
++## Operasi String Penting
++
++Semua operasi string menggunakan modul `std.mem` (manipulasi memori), `std.fmt` (format string), dan `std.ascii` (utilitas ASCII).
++
++### Perbandingan & Pencarian
++
++| Fungsi                    | Kegunaan                     | Contoh                                               |
++| ------------------------- | ---------------------------- | ---------------------------------------------------- |
++| `std.mem.eql`             | Membandingkan dua slice byte | `std.mem.eql(u8, "abc", "abc")` → true               |
++| `std.mem.indexOfScalar`   | Mencari posisi byte tertentu | `std.mem.indexOfScalar(u8, "hello", 'e')` → 1        |
++| `std.mem.startsWith`      | Memeriksa awalan             | `std.mem.startsWith(u8, "zig", "zi")` → true         |
++| `std.mem.endsWith`        | Memeriksa akhiran            | `std.mem.endsWith(u8, "zig", "ig")` → true           |
++| `std.mem.count`           | Menghitung byte yang cocok   | `std.mem.count(u8, "banana", 'a')` → 3               |
++| `std.mem.indexOf`         | Mencari sub-slice            | `std.mem.indexOf(u8, "hello zig", "zig")` → 6        |
++| `std.mem.lastIndexOf`     | Mencari dari belakang        | `std.mem.lastIndexOfScalar(u8, "banana", 'a')` → 5   |
++| `std.mem.containsAtLeast` | Memeriksa jumlah minimal     | `std.mem.containsAtLeast(u8, "aaaa", 'a', 3)` → true |
++
++**Contoh memotong kata pertama:**
++
++```c
++const std = @import("std");
++
++pub fn main() void {
++    const quote: []const u8 = "Hello Zig!";
++    if (std.mem.indexOfScalar(u8, quote, ' ')) |space_pos| {
++        const first_word = quote[0..space_pos];
++        std.debug.print("Kata pertama: {s}\n", .{first_word}); // "Hello"
++    }
++}
++```
++
++### Transformasi & Pemrosesan
++
++| Fungsi              | Kegunaan                             | Contoh                                              |
++| ------------------- | ------------------------------------ | --------------------------------------------------- |
++| `std.mem.trim`      | Menghapus karakter di awal/akhir     | `std.mem.trim(u8, "  hi ", " ")` → "hi"             |
++| `std.mem.split`     | Memecah string berdasarkan delimiter | `var it = std.mem.split(u8, "a,b,c", ",");`         |
++| `std.mem.join`      | Menggabungkan slice dengan separator | `std.mem.join(alloc, ",", &[_][]const u8{"a","b"})` |
++| `std.mem.replace`   | Mengganti semua kemunculan           | `std.mem.replace(u8, "aba", "a", "c", alloc)`       |
++| `std.ascii.toUpper` | Mengubah ke huruf besar (ASCII)      | `std.ascii.toUpper('a')` → 'A'                      |
++| `std.ascii.toLower` | Mengubah ke huruf kecil (ASCII)      | `std.ascii.toLower('A')` → 'a'                      |
++
++**Contoh split dan join:**
++
++```c
++const std = @import("std");
++
++pub fn main() !void {
++    var gpa = std.heap.GeneralPurposeAllocator(.{}){};
++    defer _ = gpa.deinit();
++    const allocator = gpa.allocator();
++
++    var parts = std.mem.split(u8, "zig,lang,rocks", ",");
++    while (parts.next()) |part| {
++        std.debug.print("{s}\n", .{part});
++    }
++    // zig
++    // lang
++    // rocks
++
++    const joined = try std.mem.join(allocator, " | ", &[_][]const u8{ "a", "b", "c" });
++    defer allocator.free(joined);
++    std.debug.print("{s}\n", .{joined}); // a | b | c
++}
++```
++
++---
++
++## Format String
++
++Untuk membuat string dengan format dinamis:
++
++- `std.fmt.allocPrint` — alokasi di heap, hasil `[]u8`.
++- `std.fmt.bufPrint` — tulis ke buffer statis, tanpa alokasi.
++
++**Contoh `allocPrint`:**
++
++```c
++const std = @import("std");
++
++pub fn main() !void {
++    var gpa = std.heap.GeneralPurposeAllocator(.{}){};
++    defer _ = gpa.deinit();
++    const allocator = gpa.allocator();
++
++    const name = "Zig";
++    const version = 0.13;
++    const msg = try std.fmt.allocPrint(allocator, "Hello {s} v{d}", .{ name, version });
++    defer allocator.free(msg);
++    std.debug.print("{s}\n", .{msg}); // Hello Zig v0.13
++}
++```
++
++**Contoh `bufPrint`:**
++
++```c
++const std = @import("std");
++
++pub fn main() !void {
++    var buf: [64]u8 = undefined;
++    const msg = try std.fmt.bufPrint(&buf, "Hello {s}!", .{"World"});
++    std.debug.print("{s}\n", .{msg}); // Hello World!
++}
++```
++
++---
++
++## Unicode dan UTF-8
++
++Kode sumber Zig diasumsikan **UTF-8**. String literal dapat berisi karakter non‑ASCII (emoji, aksara lain).
++
++> **Peringatan:** Indeks slice mengakses per **byte**, bukan per karakter Unicode. UTF‑8 menggunakan 1–4 byte per karakter.
++
++```c
++const s = "💯";
++std.debug.print("{d}\n", .{s.len}); // 4 (F0 9F 92 AF)
++std.debug.print("{d}\n", .{s[0]});  // 240 (byte pertama)
++```
++
++Untuk manipulasi Unicode yang benar, gunakan modul `std.unicode` atau fungsi di `std.mem` yang mendukung UTF‑8.
++
++### Escape Sequences
++
++| Escape       | Arti                                                            |
++| ------------ | --------------------------------------------------------------- |
++| `\n`         | Baris baru                                                      |
++| `\t`         | Tab                                                             |
++| `\\`         | Backslash                                                       |
++| `\"`         | Tanda kutip ganda                                               |
++| `\xNN`       | Nilai byte heksadesimal 8‑bit (misal `\x41` = 'A')              |
++| `\u{NNNNNN}` | Unicode code point (misal `\u{1F4A9}` = emoji tumpukan kotoran) |
++
++### String Multibaris
++
++Gunakan `\\` di awal setiap baris. Baris yang tidak diawali `\\` akan digabung tanpa newline.
++
++```c
++const help_text =
++    \\Usage: myprogram [options]
++    \\
++    \\Options:
++    \\  -h, --help    Tampilkan bantuan ini
++    \\  -v, --version Tampilkan versi
++;
++```
++
++Hasil `help_text`:
++
++```
++Usage: myprogram [options]
++
++Options:
++  -h, --help    Tampilkan bantuan ini
++  -v, --version Tampilkan versi
++```
++
++---
++
++## Alokasi Memori untuk String Dinamis
++
++> **Penting:** Selalu kelola alokasi secara eksplisit dengan allocator, dan jangan lupa `defer` untuk membersihkan.
++
++### Menggunakan `std.ArrayList(u8)`
++
++```c
++const std = @import("std");
++
++pub fn main() !void {
++    var gpa = std.heap.GeneralPurposeAllocator(.{}){};
++    defer _ = gpa.deinit();
++    const allocator = gpa.allocator();
++
++    var list = std.ArrayList(u8).init(allocator);
++    defer list.deinit();
++
++    try list.appendSlice("Hello, ");
++    try list.appendSlice("world!");
++    const final: []const u8 = list.items;
++    std.debug.print("{s}\n", .{final}); // Hello, world!
++}
++```
++
++### Alokasi Manual
++
++```c
++const std = @import("std");
++
++pub fn main() !void {
++    var gpa = std.heap.GeneralPurposeAllocator(.{}){};
++    defer _ = gpa.deinit();
++    const allocator = gpa.allocator();
++
++    const buf = try allocator.alloc(u8, 10);
++    defer allocator.free(buf);
++    @memcpy(buf[0..5], "Hello");
++    buf[0] = 'h';
++    std.debug.print("{s}\n", .{buf[0..5]}); // hello
++}
++```
++
++---
++
++## Konversi Antar Tipe
++
++| Dari                       | Ke                          | Cara                                                            |
++| -------------------------- | --------------------------- | --------------------------------------------------------------- |
++| `*const [N:0]u8` (literal) | `[]const u8`                | Otomatis, atau `s[0..]`                                         |
++| `[]const u8`               | `[*:0]const u8` (C pointer) | `slice.ptr` jika yakin null‑terminated; atau `std.cstr.addNull` |
++| `[]u8`                     | `[]const u8`                | Otomatis (coercion)                                             |
++| `[]const u8`               | `[]u8`                      | Tidak bisa langsung; harus menyalin ke buffer mutable           |
++
++> **Catatan:** Konversi `[]const u8` ke `[]u8` tidak diizinkan untuk menjaga keamanan memori; selalu salin ke buffer mutable.
++
++---
++
++## Glosarium
++
++- **Byte** – Satuan memori 8‑bit, tipe dasarnya `u8`.
++- **Slice** – Tipe data yang menyimpan pointer dan panjang; sering disebut fat pointer.
++- **Sentinel** – Nilai null (`0`) yang menandai akhir string C‑style.
++- **Fat pointer** – Pointer yang menyimpan lebih dari sekadar alamat, misalnya slice.
++- **UTF‑8** – Skema pengodean karakter variabel 1–4 byte per karakter.
++- **Mutable** – Dapat diubah isinya setelah dibuat.
++- **Immutable** – Tidak dapat diubah isinya.
++
++---
++
++## Contoh Lengkap: Pencari Kata
++
++```c
++const std = @import("std");
++
++pub fn main() !void {
++    var gpa = std.heap.GeneralPurposeAllocator(.{}){};
++    defer _ = gpa.deinit();
++    const allocator = gpa.allocator();
++
++    const stdin = std.io.getStdIn().reader();
++
++    std.debug.print("Masukkan kalimat: ", .{});
++    const input = try stdin.readUntilDelimiterAlloc(allocator, '\n', 1024);
++    defer allocator.free(input);
++
++    std.debug.print("Masukkan kata yang dicari: ", .{});
++    const keyword = try stdin.readUntilDelimiterAlloc(allocator, '\n', 256);
++    defer allocator.free(keyword);
++
++    if (std.mem.indexOf(u8, input, keyword)) |pos| {
++        std.debug.print("Ditemukan di posisi {}!\n", .{pos});
++        const start = if (pos > 10) pos - 10 else 0;
++        const end = @min(input.len, pos + keyword.len + 10);
++        std.debug.print("Konteks: ...{s}...\n", .{input[start..end]});
++    } else {
++        std.debug.print("Tidak ditemukan.\n", .{});
++    }
++}
++```
++
++---
++
++## Rangkuman
++
++1. Zig **tidak punya tipe `string`**; string = slice byte.
++2. String literal bertipe `*const [N:0]u8` dengan sentinel null.
++3. Gunakan **`[]const u8`** untuk pemrosesan string umum.
++4. Literal bersifat read‑only; untuk modifikasi gunakan `[]u8` + alokasi.
++5. Operasi string melalui `std.mem`, `std.fmt`, `std.ascii`, `std.unicode`.
++6. Format dinamis dengan `allocPrint` (heap) atau `bufPrint` (stack).
++7. Unicode didukung, tetapi indeks bekerja per byte.
++8. Kendali penuh: alokasi, masa hidup, dan mutabilitas ada di tangan Anda.
++
++---
++
++Dokumentasi resmi: [Zig Language Reference](https://ziglang.org/documentation/master/) dan [Zig Standard Library](https://ziglang.org/documentation/master/std/).
+diff --git a/content/0.16.0/typedata/struct.md b/content/0.16.0/typedata/struct.md
+new file mode 100644
+index 0000000..e69de29
+diff --git a/content/0.16.0/typedata/vector.md b/content/0.16.0/typedata/vector.md
+new file mode 100644
+index 0000000..e69de29

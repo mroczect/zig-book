@@ -29,6 +29,17 @@
       <a href="{{ base_path }}index.html" class="brand">
         <span class="brand-mark">⚡</span> {{ site.site_name }}
       </a>
+
+      <div class="version-select">
+        <label for="version-select" class="visually-hidden">Pilih versi</label>
+        <select id="version-select" aria-label="Pilih versi dokumentasi">
+          <option value="{{ base_path }}0.16.0/index.html" selected>
+            0.16.0
+          </option>
+          <!-- Tambahkan versi baru di sini -->
+        </select>
+      </div>
+
       <nav class="main-nav" aria-label="Main navigation">
         <ul>
           {% for item in site.navbar %}
@@ -38,6 +49,7 @@
           {% endfor %}
         </ul>
       </nav>
+
       <button class="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
     </header>
 
@@ -65,6 +77,20 @@
                   >
                     {{ child.label }}
                   </a>
+                  {% if child.children %}
+                  <ul class="sidebar-sublist">
+                    {% for grandchild in child.children %}
+                    <li>
+                      <a
+                        href="{{ base_path }}{{ grandchild.url }}"
+                        class="{% if page_url == grandchild.url %}active{% endif %}"
+                      >
+                        {{ grandchild.label }}
+                      </a>
+                    </li>
+                    {% endfor %}
+                  </ul>
+                  {% endif %}
                 </li>
                 {% endfor %}
               </ul>
@@ -72,7 +98,9 @@
             </li>
             {% endfor %}
           </ul>
+
           <div id="toc-container"></div>
+
           {% if site.repo_url %}
           <div class="repo-link">
             <a href="{{ site.repo_url }}" target="_blank">View source</a>
@@ -101,6 +129,9 @@
       </p>
     </footer>
 
+    <script>
+      window.basePath = "{{ base_path }}";
+    </script>
     <script src="{{ base_path }}scripts.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/highlight.min.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/languages/zig.min.js"></script>
