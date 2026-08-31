@@ -38,7 +38,7 @@ site:
             - label: "Opaque"
               url: "0.16.0/fundamental/opaque.html"
             - label: "Pointer"
-              url: "0.16.0/fundamental/pointer.html"
+              url: "0.16.0/fundamental/pointer.md"
             - label: "Testing"
               url: "0.16.0/fundamental/testing.html"
             - label: "Union"
