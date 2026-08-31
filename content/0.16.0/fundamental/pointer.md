@@ -60,7 +60,7 @@ Zig memiliki beberapa sintaks pointer:
 
 Gunakan `&x` untuk mendapatkan **single-item pointer** ke variabel `x`. Untuk mengakses nilai yang ditunjuk, gunakan sintaks dereferensi `ptr.*`.
 
-```zig
+```c
 const std = @import("std");
 const expectEqual = std.testing.expectEqual;
 
@@ -87,7 +87,7 @@ test "address of syntax" {
 
 Mengambil alamat elemen array memberikan single-item pointer yang tidak mendukung aritmetika pointer.
 
-```zig
+```c
 const std = @import("std");
 const expectEqual = std.testing.expectEqual;
 
@@ -108,7 +108,7 @@ test "pointer array access" {
 
 Pointer single-item dapat diubah menjadi pointer array atau many-item menggunakan sintaks slice.
 
-```zig
+```c
 const std = @import("std");
 const expectEqual = std.testing.expectEqual;
 
@@ -132,7 +132,7 @@ test "slice syntax" {
 
 Zig mendukung aritmetika pointer pada **many-item pointer** (`[*]T`). Operasi dilakukan dalam satuan elemen, bukan byte.
 
-```zig
+```c
 const std = @import("std");
 const expectEqual = std.testing.expectEqual;
 
@@ -152,7 +152,7 @@ test "pointer arithmetic with many-item pointer" {
 
 > **Peringatan:** Jangan langsung menaikkan `ptr` pada slice, karena panjang slice tidak ikut diperbarui dan dapat menyebabkan kondisi tidak valid.
 
-```zig
+```c
 test "pointer arithmetic with slices" {
     var array = [_]i32{ 1, 2, 3, 4 };
     var slice = array[0..array.len];
@@ -170,7 +170,7 @@ test "pointer arithmetic with slices" {
 
 Slice memiliki **bounds checking** sehingga lebih aman daripada pointer. Dengan slice, Anda terhindar dari _buffer overflow_ dan kesalahan indeks.
 
-```zig
+```c
 const std = @import("std");
 const expectEqual = std.testing.expectEqual;
 
@@ -193,7 +193,7 @@ test "pointer slicing" {
 
 Pointer dapat digunakan saat kompilasi selama tidak bergantung pada layout memori yang tidak terdefinisi.
 
-```zig
+```c
 const std = @import("std");
 const expectEqual = std.testing.expectEqual;
 
@@ -214,7 +214,7 @@ test "comptime pointers" {
 
 Gunakan `@ptrFromInt` untuk mengubah alamat integer menjadi pointer, dan `@intFromPtr` untuk mengubah pointer menjadi integer.
 
-```zig
+```c
 const std = @import("std");
 const expectEqual = std.testing.expectEqual;
 
@@ -234,7 +234,7 @@ test "@intFromPtr and @ptrFromInt" {
 
 `@ptrCast` mengubah tipe elemen pointer. Ini dapat menyebabkan _Illegal Behavior_ jika tidak hati-hati. Gunakan alternatif yang lebih aman jika ada.
 
-```zig
+```c
 const std = @import("std");
 const expectEqual = std.testing.expectEqual;
 
@@ -256,7 +256,7 @@ test "pointer casting" {
 
 Pointer memiliki field `child` yang menunjukkan tipe elemen yang ditunjuk.
 
-```zig
+```c
 test "pointer child type" {
     try expectEqual(u32, @typeInfo(*u32).pointer.child);
 }
@@ -268,7 +268,7 @@ test "pointer child type" {
 
 Beban dan simpan diasumsikan tidak memiliki efek samping. Untuk akses **Memory Mapped Input/Output (MMIO)**, gunakan `volatile`.
 
-```zig
+```c
 const std = @import("std");
 const expectEqual = std.testing.expectEqual;
 
@@ -286,7 +286,7 @@ test "volatile" {
 
 Setiap tipe memiliki **alignment** — jumlah byte sehingga alamat memori harus habis dibagi angka tersebut. Gunakan `@alignOf` untuk mengetahuinya.
 
-```zig
+```c
 const std = @import("std");
 const expect = std.testing.expect;
 const expectEqual = std.testing.expectEqual;
@@ -305,7 +305,7 @@ Pointer dengan alignment lebih besar dapat di-coerce ke alignment lebih kecil, t
 
 Anda dapat menentukan alignment pada variabel dan fungsi:
 
-```zig
+```c
 const std = @import("std");
 const expectEqual = std.testing.expectEqual;
 
@@ -345,7 +345,7 @@ test "function alignment" {
 
 Untuk mengubah pointer atau slice dengan alignment kecil menjadi alignment lebih besar, gunakan `@alignCast`. Ini tidak melakukan operasi runtime, tetapi menyisipkan pemeriksaan keamanan.
 
-```zig
+```c
 const std = @import("std");
 
 test "pointer alignment safety" {
@@ -369,7 +369,7 @@ fn foo(bytes: []u8) u32 {
 
 Atribut `allowzero` memungkinkan pointer memiliki alamat nol. Hanya diperlukan pada target OS _freestanding_ di mana alamat nol dapat dipetakan. Untuk null pointer biasa, gunakan **Optional Pointers**.
 
-```zig
+```c
 const std = @import("std");
 const expectEqual = std.testing.expectEqual;
 
@@ -391,7 +391,7 @@ Sintaks `[*:x]T` menggambarkan pointer yang panjangnya ditentukan oleh nilai sen
 
 Contoh penggunaan dengan `printf`:
 
-```zig
+```c
 const std = @import("std");
 
 pub extern "c" fn printf(format: [*:0]const u8, ...) c_int;
@@ -413,7 +413,7 @@ pub fn main() anyerror!void {
 
 Pointer dapat bersifat opsional menggunakan `?*T`. Ini memungkinkan pointer bernilai `null` tanpa memerlukan `allowzero`.
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {

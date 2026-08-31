@@ -34,7 +34,7 @@ Vektor umumnya mendukung operator bawaan yang sama dengan tipe dasarnya. Semua o
 
 Gunakan `@Vector` dengan panjang dan tipe dasar yang diketahui saat kompilasi.
 
-```zig
+```c
 const a = @Vector(4, i32){ 1, 2, 3, 4 };
 const b = @Vector(4, i32){ 5, 6, 7, 8 };
 ```
@@ -57,7 +57,7 @@ Operasi didukung secara per‑elemen:
 
 Contoh operasi aritmatika:
 
-```zig
+```c
 const std = @import("std");
 const expectEqual = std.testing.expectEqual;
 
@@ -80,7 +80,7 @@ test "Basic vector usage" {
 
 Elemen vektor dapat diakses menggunakan sintaks indeks array:
 
-```zig
+```c
 const a = @Vector(4, i32){ 1, 2, 3, 4 };
 const pertama = a[0]; // 1
 const kedua = a[1];   // 2
@@ -92,7 +92,7 @@ const kedua = a[1];   // 2
 
 Vektor dapat dikonversi ke/dari array berukuran tetap secara implisit (type coercion), yang setara dengan `@bitCast`. Konversi ke slice juga dimungkinkan dengan syarat panjang _comptime‑known_.
 
-```zig
+```c
 const std = @import("std");
 const expectEqual = std.testing.expectEqual;
 
@@ -123,7 +123,7 @@ test "Conversion between vectors, arrays, and slices" {
 
 Gunakan `@splat` untuk mengubah skalar menjadi vektor, dan `@reduce` atau indeks array untuk mengubah vektor menjadi skalar.
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {
@@ -143,7 +143,7 @@ pub fn main() void {
 
 Vektor dapat di‑destructure seperti array.
 
-```zig
+```c
 const print = @import("std").debug.print;
 
 // emulate punpckldq

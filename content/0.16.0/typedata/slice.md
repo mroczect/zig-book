@@ -30,7 +30,7 @@ Slice sering disebut _fat pointer_ karena membawa dua informasi: alamat elemen p
 
 Struktur internal slice dapat dibayangkan sebagai:
 
-```zig
+```c
 struct {
     ptr: [*]T,   // many-item pointer
     len: usize,  // panjang
@@ -56,7 +56,7 @@ Slice dapat dibuat dari array, pointer, atau slice lain menggunakan sintaks _sli
 
 Contoh dasar:
 
-```zig
+```c
 const std = @import("std");
 const expectEqual = std.testing.expectEqual;
 const expectEqualSlices = std.testing.expectEqualSlices;
@@ -96,7 +96,7 @@ test "basic slices" {
 
 Slice mendukung akses elemen dengan `slice[i]` dan panjang dengan `slice.len`. Indeks dimulai dari 0.
 
-```zig
+```c
 const std = @import("std");
 const expectEqual = std.testing.expectEqual;
 
@@ -117,7 +117,7 @@ test "slice access" {
 
 Pointer ke array (`*[N]T`) dapat di-slice seperti array. Hasilnya adalah slice atau pointer ke array tergantung pada indeks.
 
-```zig
+```c
 const std = @import("std");
 const expectEqual = std.testing.expectEqual;
 
@@ -148,7 +148,7 @@ test "slice pointer" {
 
 Zig tidak memiliki tipe string bawaan; string direpresentasikan sebagai slice `[]const u8` atau `[]u8`. Literal string dapat di-coerce menjadi slice.
 
-```zig
+```c
 const std = @import("std");
 const expectEqual = std.testing.expectEqual;
 const expectEqualStrings = std.testing.expectEqualStrings;
@@ -176,7 +176,7 @@ test "using slices for strings" {
 
 Slice memiliki pemeriksaan batas (_bounds checking_). Akses di luar batas akan menyebabkan panic pada mode aman. Inilah salah satu alasan slice lebih disukai daripada pointer.
 
-```zig
+```c
 test "slice bounds" {
     var array = [_]i32{ 1, 2, 3, 4 };
     var start: usize = 0;
@@ -199,7 +199,7 @@ Slice kosong dapat dibuat dengan beberapa cara:
 - `&.{}` — jika tipe diketahui, shorthand untuk slice kosong.
 - `@as([]u8, &.{})` — dengan anotasi tipe eksplisit.
 
-```zig
+```c
 const std = @import("std");
 const expectEqual = std.testing.expectEqual;
 
@@ -217,7 +217,7 @@ test "empty slices" {
 
 Sintaks `[:x]T` adalah slice yang memiliki panjang runtime dan menjamin adanya nilai sentinel `x` pada indeks `len`. Tidak ada jaminan bahwa tidak ada sentinel sebelum posisi tersebut. Sentinel-terminated slice memungkinkan akses elemen pada indeks `len` (yaitu sentinel itu sendiri).
 
-```zig
+```c
 const std = @import("std");
 const expectEqual = std.testing.expectEqual;
 
@@ -233,7 +233,7 @@ test "0-terminated slice" {
 
 Gunakan sintaks slicing dengan penanda sentinel: `data[start..end :sentinel]`, di mana `data` dapat berupa many-item pointer, array, atau slice.
 
-```zig
+```c
 const std = @import("std");
 const expectEqual = std.testing.expectEqual;
 
@@ -252,7 +252,7 @@ test "0-terminated slicing" {
 
 Slicing dengan sentinel akan memeriksa bahwa elemen pada posisi sentinel benar-benar sama dengan nilai sentinel. Jika tidak, terjadi panic.
 
-```zig
+```c
 test "sentinel mismatch" {
     var array = [_]u8{ 3, 2, 1, 0 };
     var runtime_length: usize = 2;
@@ -270,7 +270,7 @@ test "sentinel mismatch" {
 
 Slice dan pointer many-item sangat erat. Slice dapat dianggap sebagai pasangan pointer many-item dan panjang. `slice.ptr` memberikan akses ke pointer many-item (`[*]T`), sementara `&slice[0]` memberikan pointer single-item ke elemen pertama.
 
-```zig
+```c
 const std = @import("std");
 const expectEqual = std.testing.expectEqual;
 
@@ -292,7 +292,7 @@ test "slice ptr" {
 
 Untuk mendapatkan array pointer dengan panjang yang diketahui saat kompilasi dari awal yang hanya diketahui saat runtime, gunakan slicing dua kali: `data[runtime_start..][0..comptime_length]`.
 
-```zig
+```c
 const std = @import("std");
 const expectEqual = std.testing.expectEqual;
 

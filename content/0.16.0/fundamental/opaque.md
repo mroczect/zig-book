@@ -30,13 +30,13 @@ zig-version: 0.16.0
 
 Sintaks dasar:
 
-```zig
+```c
 const NamaTipe = opaque {};
 ```
 
 Contoh:
 
-```zig
+```c
 const Derp = opaque {};
 const Wat = opaque {};
 ```
@@ -49,7 +49,7 @@ Kedua tipe di atas adalah tipe yang **berbeda** meskipun sama-sama opaque. Ini m
 
 Opaque sering digunakan saat berinteraksi dengan fungsi C yang tidak memberikan definisi struct.
 
-```zig
+```c
 const Derp = opaque {};
 const Wat = opaque {};
 
@@ -79,7 +79,7 @@ Ini menunjukkan bahwa pointer ke `Wat` tidak dapat dianggap sebagai pointer ke `
 
 Sama seperti struct, union, dan enum, opaque dapat berisi deklarasi lain, seperti konstanta atau fungsi. Ini berguna untuk menyediakan API terkait dengan tipe opaque tanpa perlu mengetahui detail internalnya.
 
-```zig
+```c
 const Handle = opaque {
     pub const INVALID: usize = 0;
 
@@ -114,7 +114,7 @@ pub fn main() void {
 
 Karena opaque tidak memiliki ukuran, Anda tidak dapat mengalokasikan langsung menggunakan `allocator.create` dengan tipe opaque (karena ukuran tidak diketahui). Namun, Anda dapat menerima pointer dari fungsi eksternal atau melakukan konversi dari integer menggunakan `@ptrFromInt`.
 
-```zig
+```c
 const Window = opaque {};
 
 extern fn create_window() *Window;
@@ -136,7 +136,7 @@ Fungsi bawaan yang terkait dengan opaque:
 
 Contoh penggunaan `@ptrCast`:
 
-```zig
+```c
 const std = @import("std");
 
 const Opaque = opaque {};

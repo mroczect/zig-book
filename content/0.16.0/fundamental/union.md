@@ -43,7 +43,7 @@ Mengakses field non-aktif merupakan **Illegal Behavior** yang dilindungi oleh pe
 
 Contoh akses yang salah:
 
-```zig
+```c
 const Payload = union {
     int: i64,
     float: f64,
@@ -58,7 +58,7 @@ test "simple union" {
 
 Anda dapat mengaktifkan field lain dengan menetapkan ulang seluruh union:
 
-```zig
+```c
 const Payload = union {
     int: i64,
     float: f64,
@@ -81,7 +81,7 @@ test "simple union" {
 
 Union dapat dideklarasikan dengan **enum tag type**. Ini mengubah union menjadi **tagged union**, yang memungkinkan penggunaan dalam ekspresi `switch`. Saat melakukan switch pada tagged union, nilai tag dapat diperoleh dengan tangkapan tambahan. Tagged union dapat di-coerce ke tag type-nya.
 
-```zig
+```c
 const ComplexTypeTag = enum {
     ok,
     not_ok,
@@ -115,7 +115,7 @@ test "get tag type" {
 
 Untuk memodifikasi payload tagged union di dalam switch, gunakan `*` pada nama variabel tangkapan sehingga menjadi pointer:
 
-```zig
+```c
 const ComplexType = union(ComplexTypeTag) {
     ok: u8,
     not_ok: void,
@@ -137,7 +137,7 @@ test "modify tagged union in switch" {
 
 Union dapat dibuat dengan tag type enum yang **disimpulkan** secara otomatis. Selain itu, union juga dapat memiliki method seperti struct dan enum.
 
-```zig
+```c
 const Variant = union(enum) {
     int: i32,
     boolean: bool,
@@ -169,7 +169,7 @@ test "union method" {
 
 Union dengan enum tag inferred juga dapat memberikan **nilai ordinal** pada tag-nya. Ini memerlukan tag dengan tipe integer eksplisit. Gunakan `@intFromEnum` untuk mengakses nilai ordinal yang sesuai dengan field aktif.
 
-```zig
+```c
 const Tagged = union(enum(u32)) {
     int: i64 = 123,
     boolean: bool = 67,
@@ -188,7 +188,7 @@ test "tag values" {
 
 Gunakan `@tagName` untuk mendapatkan representasi `[:0]const u8` dari nama field.
 
-```zig
+```c
 const Small2 = union(enum) {
     a: i32,
     b: bool,
@@ -206,7 +206,7 @@ test "@tagName" {
 
 `extern union` memiliki layout memori yang dijamin kompatibel dengan C ABI untuk target yang digunakan. Ini berguna untuk interoperabilitas dengan C.
 
-```zig
+```c
 const MyUnion = extern union {
     int: i32,
     float: f32,
@@ -223,7 +223,7 @@ const MyUnion = extern union {
 
 Equating packed union membandingkan _backing integer_, dan hanya mendukung operator `==` dan `!=`.
 
-```zig
+```c
 test "packed union equality" {
     const U = packed union {
         a: u4,
@@ -243,7 +243,7 @@ test "packed union equality" {
 
 Sintaks anonymous struct literal juga dapat digunakan untuk menginisialisasi union tanpa menyebut tipe unionnya.
 
-```zig
+```c
 const Number = union {
     int: i32,
     float: f64,
@@ -276,7 +276,7 @@ Beberapa fungsi bawaan yang berguna:
 
 Contoh penggunaan `@unionInit`:
 
-```zig
+```c
 const Payload = union {
     int: i64,
     float: f64,

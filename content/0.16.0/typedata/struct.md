@@ -36,7 +36,7 @@ Jika Anda membutuhkan layout memori yang persis mengikuti C ABI, gunakan `extern
 
 Sintaks dasar:
 
-```zig
+```c
 const NamaStruct = struct {
     field1: Tipe1,
     field2: Tipe2,
@@ -46,7 +46,7 @@ const NamaStruct = struct {
 
 Contoh deklarasi dan inisialisasi:
 
-```zig
+```c
 const Point = struct {
     x: f32,
     y: f32,
@@ -67,7 +67,7 @@ const p: Point = .{
 
 Fungsi dapat dideklarasikan di dalam struct. Fungsi tersebut berada di namespace struct dan dapat dipanggil dengan _dot syntax_ pada instance struct.
 
-```zig
+```c
 const Vec3 = struct {
     x: f32,
     y: f32,
@@ -101,7 +101,7 @@ pub fn main() void {
 
 Struct dapat memiliki deklarasi lain seperti konstanta, tipe, atau bahkan struct bersarang.
 
-```zig
+```c
 const Empty = struct {
     pub const PI = 3.14;
 };
@@ -121,7 +121,7 @@ pub fn main() void {
 
 Setiap field struct dapat memiliki ekspresi default. Ekspresi ini dievaluasi pada saat kompilasi (_comptime_), dan field yang memiliki default dapat dihilangkan saat inisialisasi.
 
-```zig
+```c
 const Foo = struct {
     a: i32 = 1234,
     b: i32,
@@ -143,7 +143,7 @@ Penggunaan default field yang salah dapat menyebabkan pelanggaran invarian.
 
 Contoh buruk:
 
-```zig
+```c
 const Threshold = struct {
     minimum: f32 = 0.25,
     maximum: f32 = 0.75,
@@ -160,7 +160,7 @@ const Threshold = struct {
 
 Solusi: gunakan **named default value** sebagai konstanta struct.
 
-```zig
+```c
 const Threshold = struct {
     minimum: f32,
     maximum: f32,
@@ -181,7 +181,7 @@ const t = Threshold.default;
 
 `extern struct` memiliki layout memori yang **sama persis dengan C ABI** untuk target yang digunakan. Ini berguna untuk interoperabilitas dengan C.
 
-```zig
+```c
 const MyStruct = extern struct {
     field1: u8,
     field2: u32,
@@ -210,7 +210,7 @@ Karena itu, packed struct dapat digunakan dalam `@bitCast` atau `@ptrCast` untuk
 
 Contoh:
 
-```zig
+```c
 const std = @import("std");
 const native_endian = @import("builtin").target.cpu.arch.endian();
 const expectEqual = std.testing.expectEqual;
@@ -256,7 +256,7 @@ fn doTheTest() !void {
 
 Backing integer dapat diberikan secara eksplisit. Jika diberikan, lebar bit harus **tepat sama** dengan total bit dari semua field, jika tidak akan error.
 
-```zig
+```c
 test "missized packed struct" {
     const S = packed struct(u32) { a: u16, b: u8 };
     _ = S{ .a = 4, .b = 2 };
@@ -270,7 +270,7 @@ test "missized packed struct" {
 
 Zig mengizinkan pengambilan alamat field yang tidak ter-align byte.
 
-```zig
+```c
 const BitField = packed struct {
     a: u3,
     b: u3,
@@ -287,7 +287,7 @@ test "pointer to non-byte-aligned field" {
 
 Namun, pointer tersebut memiliki properti khusus dan tidak dapat dilewatkan ke fungsi yang mengharapkan pointer normal (ABI-aligned).
 
-```zig
+```c
 fn bar(x: *const u3) u3 {
     return x.*;
 }
@@ -302,7 +302,7 @@ test "call with misaligned pointer" {
 
 Pointer ke field non-ABI-aligned memiliki alamat yang sama dengan field lain di dalam host integer yang sama.
 
-```zig
+```c
 test "pointers of sub-byte-aligned fields share addresses" {
     try expectEqual(@intFromPtr(&bit_field.a), @intFromPtr(&bit_field.b));
     try expectEqual(@intFromPtr(&bit_field.a), @intFromPtr(&bit_field.c));
@@ -313,7 +313,7 @@ test "pointers of sub-byte-aligned fields share addresses" {
 
 Gunakan `@bitOffsetOf` untuk mendapatkan offset dalam bit, dan `@offsetOf` untuk offset dalam byte.
 
-```zig
+```c
 const BitField = packed struct {
     a: u3,
     b: u3,
@@ -337,7 +337,7 @@ test "offsets of non-byte-aligned fields" {
 
 Packed struct memiliki alignment yang sama dengan backing integer-nya. Namun, pointer dengan alignment lebih besar dapat meng-override ini.
 
-```zig
+```c
 const S = packed struct {
     a: u32,
     b: u32,
@@ -355,7 +355,7 @@ test "overaligned pointer to packed struct" {
 
 Alignment dapat diatur per field.
 
-```zig
+```c
 test "aligned struct fields" {
     const S = struct {
         a: u32 align(2),
@@ -373,7 +373,7 @@ test "aligned struct fields" {
 
 Perbandingan `==` dan `!=` pada packed struct membandingkan backing integer-nya, bukan field per field.
 
-```zig
+```c
 test "packed struct equality" {
     const S = packed struct {
         a: u4,
@@ -389,7 +389,7 @@ test "packed struct equality" {
 
 Field access dan assignment pada packed struct sebenarnya adalah sintaksis untuk bit shift pada backing integer. Operasi ini **tidak atomik**. Untuk memory-mapped I/O, jangan gunakan field access langsung pada pointer volatile. Bangun nilai baru secara utuh, lalu tulis ke pointer volatile.
 
-```zig
+```c
 pub const GpioRegister = packed struct(u8) {
     GPIO0: bool,
     GPIO1: bool,
@@ -418,7 +418,7 @@ Karena semua struct bersifat anonim, Zig menyimpulkan nama tipe berdasarkan bebe
 - Selain itu, struct mendapat nama seperti `(filename.funcname__struct_ID)`.
 - Jika struct dideklarasikan di dalam struct lain, namanya merupakan gabungan nama parent dan nama yang disimpulkan, dipisahkan titik.
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {
@@ -441,7 +441,7 @@ fn List(comptime T: type) type {
 
 Zig mengizinkan penghilangan tipe struct pada literal. Saat hasilnya di-coerce, literal struct akan langsung menginstansiasi _result location_ tanpa salinan.
 
-```zig
+```c
 const Point = struct { x: i32, y: i32 };
 
 test "anonymous struct literal" {
@@ -456,7 +456,7 @@ test "anonymous struct literal" {
 
 Tipe dapat disimpulkan sepenuhnya:
 
-```zig
+```c
 test "fully anonymous struct" {
     try check(.{
         .int = @as(u32, 1234),
@@ -484,7 +484,7 @@ Field dalam tuple secara implisit diberi nama angka mulai dari 0. Untuk mengakse
 
 Tuple memiliki field `.len`, dapat diindeks (asalkan indeks comptime-known), dan mendukung operator `++` dan `**`. Tuple juga dapat diiterasi dengan `inline for`.
 
-```zig
+```c
 test "tuple" {
     const values = .{
         @as(u32, 1234),
@@ -511,7 +511,7 @@ Tuple dapat di-destructure untuk mengambil beberapa nilai sekaligus.
 
 Contoh pengembalian beberapa nilai dari blok:
 
-```zig
+```c
 pub fn main() void {
     const digits = [_]i8{ 3, 8, 9, 0, 7, 4, 1 };
 
@@ -534,7 +534,7 @@ pub fn main() void {
 
 Contoh fungsi yang mengembalikan tuple:
 
-```zig
+```c
 fn divmod(numerator: u32, denominator: u32) struct { u32, u32 } {
     return .{ numerator / denominator, numerator % denominator };
 }

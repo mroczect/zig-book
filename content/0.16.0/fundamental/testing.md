@@ -26,7 +26,7 @@ Test declarations mirip dengan fungsi: memiliki blok kode dan tipe pengembalian 
 
 Contoh sederhana:
 
-```zig
+```c
 const std = @import("std");
 
 test "expect addOne adds one to 41" {
@@ -84,7 +84,7 @@ Test declarations yang diberi nama menggunakan identifier disebut **doctest**. I
 
 Contoh doctest untuk fungsi `addOne`:
 
-```zig
+```c
 const std = @import("std");
 
 /// Fungsi ``addOne`` menambahkan satu ke angka yang diberikan.
@@ -107,7 +107,7 @@ Default test runner memeriksa error yang dikembalikan dari sebuah test. Jika tes
 
 Contoh test yang gagal:
 
-```zig
+```c
 const std = @import("std");
 
 test "expect this to fail" {
@@ -147,7 +147,7 @@ Ada dua cara untuk melewatkan test:
 
 Contoh skip menggunakan `error.SkipZigTest`:
 
-```zig
+```c
 test "this will be skipped" {
     return error.SkipZigTest;
 }
@@ -169,7 +169,7 @@ Ketika kode mengalokasikan memori menggunakan alokator testing `std.testing.allo
 
 Contoh kebocoran:
 
-```zig
+```c
 const std = @import("std");
 
 test "detect leak" {
@@ -206,7 +206,7 @@ Gunakan variabel kompilasi `@import("builtin").is_test` untuk mendeteksi apakah 
 
 Contoh:
 
-```zig
+```c
 const std = @import("std");
 const builtin = @import("builtin");
 const expect = std.testing.expect;
@@ -248,7 +248,7 @@ Namespace `std.testing` berisi fungsi-fungsi yang membantu pembuatan test. Beber
 
 Contoh penggunaan:
 
-```zig
+```c
 const std = @import("std");
 
 test "expectEqual demo" {
