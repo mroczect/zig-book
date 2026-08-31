@@ -174,7 +174,7 @@ index de86b3f..0000000
 -
 -Berikut sintaks dasar:
 -
--```c
+-```zig
 -const std = @import("std");
 -
 -pub fn main() void {
@@ -208,7 +208,7 @@ index de86b3f..0000000
 -
 -Contoh sederhana:
 -
--```c
+-```zig
 -var y: i32 = add(10, x);   // x belum dideklarasikan? tidak masalah karena order-independent
 -const x: i32 = add(12, 34);
 -
@@ -226,7 +226,7 @@ index de86b3f..0000000
 -
 -Variabel tingkat kontainer juga bisa berada di dalam `struct`:
 -
--```c
+-```zig
 -const std = @import("std");
 -
 -test "namespaced container level variable" {
@@ -252,7 +252,7 @@ index de86b3f..0000000
 -
 -Zig tidak memiliki kata kunci `static` untuk variabel lokal, tetapi kita bisa menirunya dengan mendefinisikan kontainer di dalam fungsi. Variabel di dalam kontainer tersebut akan memiliki _static lifetime_.
 -
--```c
+-```zig
 -const std = @import("std");
 -
 -test "static local variable" {
@@ -277,7 +277,7 @@ index de86b3f..0000000
 -
 -Dengan kata kunci `threadlocal`, setiap thread mendapatkan salinan variabelnya sendiri. Ini berguna untuk data yang tidak boleh dibagi antar thread.
 -
--```c
+-```zig
 -const std = @import("std");
 -const assert = std.debug.assert;
 -
@@ -314,7 +314,7 @@ index de86b3f..0000000
 -
 -Contoh:
 -
--```c
+-```zig
 -const std = @import("std");
 -
 -pub fn main() void {
@@ -335,7 +335,7 @@ index de86b3f..0000000
 -- Semua pembacaan dan penulisan terjadi **saat analisis semantik**, bukan saat runtime.
 -- Semua variabel yang dideklarasikan di dalam ekspresi `comptime` otomatis menjadi variabel `comptime`.
 -
--```c
+-```zig
 -const std = @import("std");
 -
 -test "comptime vars" {
@@ -371,7 +371,7 @@ index de86b3f..0000000
 -
 -Contoh:
 -
--```c
+-```zig
 -const std = @import("std");
 -
 -extern var errno: c_int;
@@ -518,7 +518,7 @@ index 06ac995..0000000
 -
 -Komentar ini digunakan untuk catatan pribadi atau menonaktifkan sementara sebagian kode. Kompiler akan mengabaikan semua teks setelah `//` hingga akhir baris.
 -
--```c
+-```zig
 -// Ini komentar satu baris
 -var a: u8 = 1; // bisa juga di akhir baris kode
 -// a = 2; // baris ini tidak dieksekusi
@@ -530,7 +530,7 @@ index 06ac995..0000000
 -
 -Doc comment digunakan untuk menulis dokumentasi yang nantinya bisa dihasilkan menjadi HTML oleh Zig. Biasanya diletakkan tepat sebelum deklarasi (struct, fungsi, variabel, dll.).
 -
--```c
+-```zig
 -/// Struktur untuk menyimpan timestamp dengan presisi nanodetik.
 -const Timestamp = struct {
 -    /// Detik sejak Unix epoch.
@@ -555,7 +555,7 @@ index 06ac995..0000000
 -
 -Jenis ini jarang digunakan, tetapi berguna untuk memberikan dokumentasi pada level file atau container (misalnya modul). Biasanya diletakkan di bagian atas file.
 -
--```c
+-```zig
 -//! Modul ini berisi utilitas untuk pengolahan waktu.
 -
 -const std = @import("std");
@@ -597,7 +597,7 @@ index 747a0bc..0000000
 -
 -### Kode
 -
--```c
+-```zig
 -const std = @import("std");
 -
 -pub fn main() void {
@@ -651,7 +651,7 @@ index 747a0bc..0000000
 -
 -Catatan: `print` juga memiliki varian tanpa placeholder:
 -
--```c
+-```zig
 -std.debug.print("Hello World\n", .{});
 -```
 -
@@ -665,7 +665,7 @@ index 747a0bc..0000000
 -
 -### Kode
 -
--```c
+-```zig
 -const std = @import("std");
 -
 -pub fn main(init: std.process.Init) !void {
@@ -732,7 +732,7 @@ index 305c748..0000000
 -
 -Contoh yang benar:
 -
--```c
+-```zig
 -const _myName = "Riduwan";
 -var myName = "Riduwan";
 -var MyName = "Riduwan";
@@ -741,7 +741,7 @@ index 305c748..0000000
 -
 -Contoh yang salah:
 -
--```c
+-```zig
 -// ❌ Tidak boleh dimulai dengan angka
 -const 9Siswa = true;
 -
@@ -761,7 +761,7 @@ index 305c748..0000000
 -
 -Ada kalanya kamu butuh nama yang tidak memenuhi aturan di atas—misalnya saat menghubungkan dengan pustaka eksternal atau membuat nama yang lebih ekspresif. Zig menyediakan sintaks `@"..."` untuk kasus ini.
 -
--```c
+-```zig
 -const @"identifier with spaces in it" = 0xff;
 -const @"1SmallStep4Man" = 112358;
 -
@@ -1575,7 +1575,7 @@ index 0000000..de86b3f
 +
 +Berikut sintaks dasar:
 +
-+```c
++```zig
 +const std = @import("std");
 +
 +pub fn main() void {
@@ -1609,7 +1609,7 @@ index 0000000..de86b3f
 +
 +Contoh sederhana:
 +
-+```c
++```zig
 +var y: i32 = add(10, x);   // x belum dideklarasikan? tidak masalah karena order-independent
 +const x: i32 = add(12, 34);
 +
@@ -1627,7 +1627,7 @@ index 0000000..de86b3f
 +
 +Variabel tingkat kontainer juga bisa berada di dalam `struct`:
 +
-+```c
++```zig
 +const std = @import("std");
 +
 +test "namespaced container level variable" {
@@ -1653,7 +1653,7 @@ index 0000000..de86b3f
 +
 +Zig tidak memiliki kata kunci `static` untuk variabel lokal, tetapi kita bisa menirunya dengan mendefinisikan kontainer di dalam fungsi. Variabel di dalam kontainer tersebut akan memiliki _static lifetime_.
 +
-+```c
++```zig
 +const std = @import("std");
 +
 +test "static local variable" {
@@ -1678,7 +1678,7 @@ index 0000000..de86b3f
 +
 +Dengan kata kunci `threadlocal`, setiap thread mendapatkan salinan variabelnya sendiri. Ini berguna untuk data yang tidak boleh dibagi antar thread.
 +
-+```c
++```zig
 +const std = @import("std");
 +const assert = std.debug.assert;
 +
@@ -1715,7 +1715,7 @@ index 0000000..de86b3f
 +
 +Contoh:
 +
-+```c
++```zig
 +const std = @import("std");
 +
 +pub fn main() void {
@@ -1736,7 +1736,7 @@ index 0000000..de86b3f
 +- Semua pembacaan dan penulisan terjadi **saat analisis semantik**, bukan saat runtime.
 +- Semua variabel yang dideklarasikan di dalam ekspresi `comptime` otomatis menjadi variabel `comptime`.
 +
-+```c
++```zig
 +const std = @import("std");
 +
 +test "comptime vars" {
@@ -1772,7 +1772,7 @@ index 0000000..de86b3f
 +
 +Contoh:
 +
-+```c
++```zig
 +const std = @import("std");
 +
 +extern var errno: c_int;
@@ -1909,7 +1909,7 @@ index 0000000..06ac995
 +
 +Komentar ini digunakan untuk catatan pribadi atau menonaktifkan sementara sebagian kode. Kompiler akan mengabaikan semua teks setelah `//` hingga akhir baris.
 +
-+```c
++```zig
 +// Ini komentar satu baris
 +var a: u8 = 1; // bisa juga di akhir baris kode
 +// a = 2; // baris ini tidak dieksekusi
@@ -1921,7 +1921,7 @@ index 0000000..06ac995
 +
 +Doc comment digunakan untuk menulis dokumentasi yang nantinya bisa dihasilkan menjadi HTML oleh Zig. Biasanya diletakkan tepat sebelum deklarasi (struct, fungsi, variabel, dll.).
 +
-+```c
++```zig
 +/// Struktur untuk menyimpan timestamp dengan presisi nanodetik.
 +const Timestamp = struct {
 +    /// Detik sejak Unix epoch.
@@ -1946,7 +1946,7 @@ index 0000000..06ac995
 +
 +Jenis ini jarang digunakan, tetapi berguna untuk memberikan dokumentasi pada level file atau container (misalnya modul). Biasanya diletakkan di bagian atas file.
 +
-+```c
++```zig
 +//! Modul ini berisi utilitas untuk pengolahan waktu.
 +
 +const std = @import("std");
@@ -1988,7 +1988,7 @@ index 0000000..747a0bc
 +
 +### Kode
 +
-+```c
++```zig
 +const std = @import("std");
 +
 +pub fn main() void {
@@ -2042,7 +2042,7 @@ index 0000000..747a0bc
 +
 +Catatan: `print` juga memiliki varian tanpa placeholder:
 +
-+```c
++```zig
 +std.debug.print("Hello World\n", .{});
 +```
 +
@@ -2056,7 +2056,7 @@ index 0000000..747a0bc
 +
 +### Kode
 +
-+```c
++```zig
 +const std = @import("std");
 +
 +pub fn main(init: std.process.Init) !void {
@@ -2123,7 +2123,7 @@ index 0000000..305c748
 +
 +Contoh yang benar:
 +
-+```c
++```zig
 +const _myName = "Riduwan";
 +var myName = "Riduwan";
 +var MyName = "Riduwan";
@@ -2132,7 +2132,7 @@ index 0000000..305c748
 +
 +Contoh yang salah:
 +
-+```c
++```zig
 +// ❌ Tidak boleh dimulai dengan angka
 +const 9Siswa = true;
 +
@@ -2152,7 +2152,7 @@ index 0000000..305c748
 +
 +Ada kalanya kamu butuh nama yang tidak memenuhi aturan di atas—misalnya saat menghubungkan dengan pustaka eksternal atau membuat nama yang lebih ekspresif. Zig menyediakan sintaks `@"..."` untuk kasus ini.
 +
-+```c
++```zig
 +const @"identifier with spaces in it" = 0xff;
 +const @"1SmallStep4Man" = 112358;
 +
@@ -2603,7 +2603,7 @@ index 0000000..4e5c24f
 +
 +Underscore (`_`) bisa dipakai sebagai pemisah agar mudah dibaca:
 +
-+```c
++```zig
 +const satu_juta = 1_000_000;      // sama dengan 1000000
 +const biner_rapi = 0b1111_0000;   // sama dengan 0b11110000
 +```
@@ -2618,7 +2618,7 @@ index 0000000..4e5c24f
 +
 +Dalam mode Debug (default), operasi yang melebihi batas akan **panic** (program berhenti).
 +
-+```c
++```zig
 +var a: u8 = 255;
 +a += 1; // PANIC: integer overflow
 +```
@@ -2627,7 +2627,7 @@ index 0000000..4e5c24f
 +
 +Operator `+%`, `-%`, `*%` membuat hasil **muter balik** (wrap around). Jika nilai melebihi batas, kembali ke batas minimum, dan sebaliknya.
 +
-+```c
++```zig
 +const a: u8 = 255;
 +const b = a +% 1; // 0, karena 255 + 1 melebihi max, muter ke 0
 +const c: u8 = 0;
@@ -2638,7 +2638,7 @@ index 0000000..4e5c24f
 +
 +Operator `+|`, `-|`, `*|` membuat hasil **mentok** di batas maksimum/minimum. Tidak muter, tapi berhenti di nilai ekstrem.
 +
-+```c
++```zig
 +const a: u8 = 255;
 +const b = a +| 1; // 255, tetap di max
 +const c: u8 = 0;
@@ -2663,7 +2663,7 @@ index 0000000..4e5c24f
 +| `@truncate` | Memotong bit (menghilangkan bit yang tidak muat), **tanpa cek**. |
 +| `@as`       | Mengubah tipe pada ekspresi (biasanya untuk literal).            |
 +
-+```c
++```zig
 +const x: i32 = 100;
 +const y: u8 = @intCast(x); // OK, karena 100 muat di u8
 +// const z: u8 = @intCast(300); // PANIC: 300 > 255
@@ -2706,7 +2706,7 @@ index 0000000..4e5c24f
 +| `<<`     | Shift kiri  | `1 << 3` = `8`               |
 +| `>>`     | Shift kanan | `8 >> 2` = `2`               |
 +
-+```c
++```zig
 +const a: u8 = 0b1100; // 12
 +const b: u8 = 0b1010; // 10
 +
@@ -2725,7 +2725,7 @@ index 0000000..4e5c24f
 +Operator perbandingan: `==`, `!=`, `<`, `>`, `<=`, `>=`.
 +Operator logika: `and`, `or`, `!`.
 +
-+```c
++```zig
 +const x: i32 = 10;
 +const y: i32 = 20;
 +
@@ -2742,7 +2742,7 @@ index 0000000..4e5c24f
 +
 +Indeks array harus bertipe `usize` (atau `isize`).
 +
-+```c
++```zig
 +const arr = [_]u8{1,2,3};
 +const idx: usize = 1;
 +const nilai = arr[idx];
@@ -2752,7 +2752,7 @@ index 0000000..4e5c24f
 +
 +Variabel loop otomatis bertipe `usize`.
 +
-+```c
++```zig
 +for (0..5) |i| {
 +    std.debug.print("{d}\n", .{i});
 +}
@@ -2762,7 +2762,7 @@ index 0000000..4e5c24f
 +
 +Panjang array/slice selalu `usize`.
 +
-+```c
++```zig
 +const data: []const u8 = "Hello";
 +const len: usize = data.len; // tipe usize
 +```
@@ -2771,7 +2771,7 @@ index 0000000..4e5c24f
 +
 +## Contoh Program Lengkap
 +
-+```c
++```zig
 +const std = @import("std");
 +
 +pub fn main() !void {
@@ -2905,7 +2905,7 @@ index 0000000..9c93248
 +
 +### Contoh Pembuktian Tipe
 +
-+```c
++```zig
 +const std = @import("std");
 +
 +pub fn main() void {
@@ -2932,13 +2932,13 @@ index 0000000..9c93248
 +
 +**Dengan anotasi tipe eksplisit:**
 +
-+```c
++```zig
 +const s1: []const u8 = "Hello";
 +```
 +
 +**Dengan slicing eksplisit:**
 +
-+```c
++```zig
 +const lit = "Hello";
 +const s2 = lit[0..lit.len];   // []const u8
 +```
@@ -2947,7 +2947,7 @@ index 0000000..9c93248
 +
 +Slice dapat dibayangkan sebagai struct kecil ini:
 +
-+```c
++```zig
 +struct {
 +    ptr: [*]const u8,  // pointer ke byte pertama
 +    len: usize,        // jumlah byte
@@ -2971,14 +2971,14 @@ index 0000000..9c93248
 +
 +String literal bersifat **read-only**, tidak dapat diubah.
 +
-+```c
++```zig
 +const s = "Hello";
 +s[0] = 'h'; // ERROR: cannot assign to constant
 +```
 +
 +Slice `[]const u8` juga immutable terhadap data yang ditunjuk, tetapi variabel slice bisa diubah untuk menunjuk string lain jika dideklarasikan dengan `var`:
 +
-+```c
++```zig
 +var text: []const u8 = "Hello";
 +text = "World";        // OK
 +// text[0] = 'w';     // ERROR: elemen slice const
@@ -2990,7 +2990,7 @@ index 0000000..9c93248
 +
 +Salin string literal ke buffer mutable lalu modifikasi:
 +
-+```c
++```zig
 +const std = @import("std");
 +
 +pub fn main() void {
@@ -3027,7 +3027,7 @@ index 0000000..9c93248
 +
 +**Contoh memotong kata pertama:**
 +
-+```c
++```zig
 +const std = @import("std");
 +
 +pub fn main() void {
@@ -3052,7 +3052,7 @@ index 0000000..9c93248
 +
 +**Contoh split dan join:**
 +
-+```c
++```zig
 +const std = @import("std");
 +
 +pub fn main() !void {
@@ -3085,7 +3085,7 @@ index 0000000..9c93248
 +
 +**Contoh `allocPrint`:**
 +
-+```c
++```zig
 +const std = @import("std");
 +
 +pub fn main() !void {
@@ -3103,7 +3103,7 @@ index 0000000..9c93248
 +
 +**Contoh `bufPrint`:**
 +
-+```c
++```zig
 +const std = @import("std");
 +
 +pub fn main() !void {
@@ -3121,7 +3121,7 @@ index 0000000..9c93248
 +
 +> **Peringatan:** Indeks slice mengakses per **byte**, bukan per karakter Unicode. UTF‑8 menggunakan 1–4 byte per karakter.
 +
-+```c
++```zig
 +const s = "💯";
 +std.debug.print("{d}\n", .{s.len}); // 4 (F0 9F 92 AF)
 +std.debug.print("{d}\n", .{s[0]});  // 240 (byte pertama)
@@ -3144,7 +3144,7 @@ index 0000000..9c93248
 +
 +Gunakan `\\` di awal setiap baris. Baris yang tidak diawali `\\` akan digabung tanpa newline.
 +
-+```c
++```zig
 +const help_text =
 +    \\Usage: myprogram [options]
 +    \\
@@ -3172,7 +3172,7 @@ index 0000000..9c93248
 +
 +### Menggunakan `std.ArrayList(u8)`
 +
-+```c
++```zig
 +const std = @import("std");
 +
 +pub fn main() !void {
@@ -3192,7 +3192,7 @@ index 0000000..9c93248
 +
 +### Alokasi Manual
 +
-+```c
++```zig
 +const std = @import("std");
 +
 +pub fn main() !void {
@@ -3237,7 +3237,7 @@ index 0000000..9c93248
 +
 +## Contoh Lengkap: Pencari Kata
 +
-+```c
++```zig
 +const std = @import("std");
 +
 +pub fn main() !void {

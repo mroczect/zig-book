@@ -50,7 +50,7 @@ Indeks:   0        1        2        3        4        (sentinel)
 
 ### Contoh Pembuktian Tipe
 
-```c
+```zig
 const std = @import("std");
 
 pub fn main() void {
@@ -77,13 +77,13 @@ Representasi string yang **paling disarankan** karena:
 
 **Dengan anotasi tipe eksplisit:**
 
-```c
+```zig
 const s1: []const u8 = "Hello";
 ```
 
 **Dengan slicing eksplisit:**
 
-```c
+```zig
 const lit = "Hello";
 const s2 = lit[0..lit.len];   // []const u8
 ```
@@ -92,7 +92,7 @@ const s2 = lit[0..lit.len];   // []const u8
 
 Slice dapat dibayangkan sebagai struct kecil ini:
 
-```c
+```zig
 struct {
     ptr: [*]const u8,  // pointer ke byte pertama
     len: usize,        // jumlah byte
@@ -116,14 +116,14 @@ struct {
 
 String literal bersifat **read-only**, tidak dapat diubah.
 
-```c
+```zig
 const s = "Hello";
 s[0] = 'h'; // ERROR: cannot assign to constant
 ```
 
 Slice `[]const u8` juga immutable terhadap data yang ditunjuk, tetapi variabel slice bisa diubah untuk menunjuk string lain jika dideklarasikan dengan `var`:
 
-```c
+```zig
 var text: []const u8 = "Hello";
 text = "World";        // OK
 // text[0] = 'w';     // ERROR: elemen slice const
@@ -135,7 +135,7 @@ Untuk string yang **bisa diubah isinya**, gunakan buffer `[]u8` dengan alokasi e
 
 Salin string literal ke buffer mutable lalu modifikasi:
 
-```c
+```zig
 const std = @import("std");
 
 pub fn main() void {
@@ -172,7 +172,7 @@ Semua operasi string menggunakan modul `std.mem` (manipulasi memori), `std.fmt` 
 
 **Contoh memotong kata pertama:**
 
-```c
+```zig
 const std = @import("std");
 
 pub fn main() void {
@@ -197,7 +197,7 @@ pub fn main() void {
 
 **Contoh split dan join:**
 
-```c
+```zig
 const std = @import("std");
 
 pub fn main() !void {
@@ -230,7 +230,7 @@ Untuk membuat string dengan format dinamis:
 
 **Contoh `allocPrint`:**
 
-```c
+```zig
 const std = @import("std");
 
 pub fn main() !void {
@@ -248,7 +248,7 @@ pub fn main() !void {
 
 **Contoh `bufPrint`:**
 
-```c
+```zig
 const std = @import("std");
 
 pub fn main() !void {
@@ -266,7 +266,7 @@ Kode sumber Zig diasumsikan **UTF-8**. String literal dapat berisi karakter non�
 
 > **Peringatan:** Indeks slice mengakses per **byte**, bukan per karakter Unicode. UTF‑8 menggunakan 1–4 byte per karakter.
 
-```c
+```zig
 const s = "💯";
 std.debug.print("{d}\n", .{s.len}); // 4 (F0 9F 92 AF)
 std.debug.print("{d}\n", .{s[0]});  // 240 (byte pertama)
@@ -289,7 +289,7 @@ Untuk manipulasi Unicode yang benar, gunakan modul `std.unicode` atau fungsi di 
 
 Gunakan `\\` di awal setiap baris. Baris yang tidak diawali `\\` akan digabung tanpa newline.
 
-```c
+```zig
 const help_text =
     \\Usage: myprogram [options]
     \\
@@ -317,7 +317,7 @@ Options:
 
 ### Menggunakan `std.ArrayList(u8)`
 
-```c
+```zig
 const std = @import("std");
 
 pub fn main() !void {
@@ -337,7 +337,7 @@ pub fn main() !void {
 
 ### Alokasi Manual
 
-```c
+```zig
 const std = @import("std");
 
 pub fn main() !void {
@@ -382,7 +382,7 @@ pub fn main() !void {
 
 ## Contoh Lengkap: Pencari Kata
 
-```c
+```zig
 const std = @import("std");
 
 pub fn main() !void {

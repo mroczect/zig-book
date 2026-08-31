@@ -19,7 +19,7 @@ Identifiers adalah nama yang kamu berikan untuk variabel, fungsi, tipe data, dan
 
 Contoh yang benar:
 
-```c
+```zig
 const _myName = "Riduwan";
 var myName = "Riduwan";
 var MyName = "Riduwan";
@@ -28,7 +28,7 @@ var nilai_1 = 100;
 
 Contoh yang salah:
 
-```c
+```zig
 // ❌ Tidak boleh dimulai dengan angka
 const 9Siswa = true;
 
@@ -48,7 +48,7 @@ const nama lengkap = true;
 
 Ada kalanya kamu butuh nama yang tidak memenuhi aturan di atas—misalnya saat menghubungkan dengan pustaka eksternal atau membuat nama yang lebih ekspresif. Zig menyediakan sintaks `@"..."` untuk kasus ini.
 
-```c
+```zig
 const @"identifier with spaces in it" = 0xff;
 const @"1SmallStep4Man" = 112358;
 

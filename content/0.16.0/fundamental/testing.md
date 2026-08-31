@@ -26,7 +26,7 @@ Test declarations mirip dengan fungsi: memiliki blok kode dan tipe pengembalian 
 
 Contoh sederhana:
 
-```c
+```zig
 const std = @import("std");
 
 test "expect addOne adds one to 41" {
@@ -50,7 +50,7 @@ fn addOne(number: i32) i32 {
 
 Untuk menjalankan test:
 
-```console
+```zigonsole
 $ zig test testing_introduction.zig
 1/2 testing_introduction.test.expect addOne adds one to 41...OK
 2/2 testing_introduction.decltest.addOne...OK
@@ -84,7 +84,7 @@ Test declarations yang diberi nama menggunakan identifier disebut **doctest**. I
 
 Contoh doctest untuk fungsi `addOne`:
 
-```c
+```zig
 const std = @import("std");
 
 /// Fungsi ``addOne`` menambahkan satu ke angka yang diberikan.
@@ -107,7 +107,7 @@ Default test runner memeriksa error yang dikembalikan dari sebuah test. Jika tes
 
 Contoh test yang gagal:
 
-```c
+```zig
 const std = @import("std");
 
 test "expect this to fail" {
@@ -121,7 +121,7 @@ test "expect this to succeed" {
 
 Output ketika dijalankan:
 
-```console
+```zigonsole
 $ zig test testing_failure.zig
 1/2 testing_failure.test.expect this to fail...FAIL (TestUnexpectedResult)
 /home/andy/src/zig/lib/std/testing.zig:615:14: 0x1234e39 in expect (std.zig)
@@ -147,7 +147,7 @@ Ada dua cara untuk melewatkan test:
 
 Contoh skip menggunakan `error.SkipZigTest`:
 
-```c
+```zig
 test "this will be skipped" {
     return error.SkipZigTest;
 }
@@ -155,7 +155,7 @@ test "this will be skipped" {
 
 Output:
 
-```console
+```zigonsole
 $ zig test testing_skip.zig
 1/1 testing_skip.test.this will be skipped...SKIP
 0 passed; 1 skipped; 0 failed.
@@ -169,7 +169,7 @@ Ketika kode mengalokasikan memori menggunakan alokator testing `std.testing.allo
 
 Contoh kebocoran:
 
-```c
+```zig
 const std = @import("std");
 
 test "detect leak" {
@@ -184,7 +184,7 @@ test "detect leak" {
 
 Output:
 
-```console
+```zigonsole
 $ zig test testing_detect_leak.zig
 1/1 testing_detect_leak.test.detect leak...OK
 [DebugAllocator] (err): memory address 0x7f1aed660000 leaked:
@@ -206,7 +206,7 @@ Gunakan variabel kompilasi `@import("builtin").is_test` untuk mendeteksi apakah 
 
 Contoh:
 
-```c
+```zig
 const std = @import("std");
 const builtin = @import("builtin");
 const expect = std.testing.expect;
@@ -222,7 +222,7 @@ fn isATest() bool {
 
 Output:
 
-```console
+```zigonsole
 $ zig test testing_detect_test.zig
 1/1 testing_detect_test.test.builtin.is_test...OK
 All 1 tests passed.
@@ -248,7 +248,7 @@ Namespace `std.testing` berisi fungsi-fungsi yang membantu pembuatan test. Beber
 
 Contoh penggunaan:
 
-```c
+```zig
 const std = @import("std");
 
 test "expectEqual demo" {
@@ -268,7 +268,7 @@ test "expectError demo" {
 
 Output:
 
-```console
+```zigonsole
 $ zig test testing_namespace.zig
 1/2 testing_namespace.test.expectEqual demo...OK
 2/2 testing_namespace.test.expectError demo...OK

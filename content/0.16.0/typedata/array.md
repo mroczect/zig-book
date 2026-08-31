@@ -34,13 +34,13 @@ Array sangat efisien karena data disimpan kontigu, memungkinkan akses cepat dan 
 
 Sintaks umum:
 
-```c
+```zig
 const nama_variabel: [N]T = .{ ... }; // N = jumlah elemen, T = tipe elemen
 ```
 
 Contoh deklarasi dan inisialisasi:
 
-```c
+```zig
 const std = @import("std");
 
 pub fn main() void {
@@ -61,7 +61,7 @@ pub fn main() void {
 
 Gunakan sintaks `.{value} ** N` untuk mengisi semua elemen dengan nilai sama.
 
-```c
+```zig
 const std = @import("std");
 
 pub fn main() void {
@@ -77,7 +77,7 @@ pub fn main() void {
 
 Elemen array dapat diinisialisasi dengan ekspresi yang dievaluasi pada saat kompilasi atau runtime.
 
-```c
+```zig
 const std = @import("std");
 
 fn square(x: i32) i32 {
@@ -99,7 +99,7 @@ Untuk array yang lebih besar, Anda dapat memanfaatkan blok `init` atau perulanga
 
 Akses elemen menggunakan indeks:
 
-```c
+```zig
 const arr = [3]i32{ 11, 22, 33 };
 const pertama = arr[0]; // 11
 const kedua   = arr[1]; // 22
@@ -108,7 +108,7 @@ const ketiga  = arr[2]; // 33
 
 Indeks dihitung dari **0**. Mengakses di luar batas (misal `arr[3]`) akan menyebabkan panic saat mode Debug/ReleaseSafe.
 
-```c
+```zig
 const arr = [3]i32{ 1, 2, 3 };
 // var x = arr[3]; // PANIC: index out of bounds
 ```
@@ -117,7 +117,7 @@ const arr = [3]i32{ 1, 2, 3 };
 
 Gunakan `var` untuk array yang bisa diubah elemennya.
 
-```c
+```zig
 var arr: [3]i32 = .{ 1, 2, 3 };
 arr[0] = 99;
 std.debug.print("{any}\n", .{arr}); // { 99, 2, 3 }
@@ -129,7 +129,7 @@ std.debug.print("{any}\n", .{arr}); // { 99, 2, 3 }
 
 Gunakan `for` untuk mengiterasi elemen array.
 
-```c
+```zig
 const arr = [4]u8{ 10, 20, 30, 40 };
 for (arr) |nilai| {
     std.debug.print("{d} ", .{nilai});
@@ -140,7 +140,7 @@ std.debug.print("\n", .{});
 
 Untuk mendapatkan indeks sekaligus nilai:
 
-```c
+```zig
 const arr = [4]u8{ 10, 20, 30, 40 };
 for (arr, 0..) |nilai, indeks| {
     std.debug.print("[{}] = {d}\n", .{ indeks, nilai });
@@ -153,7 +153,7 @@ for (arr, 0..) |nilai, indeks| {
 
 Iterasi dengan pointer untuk memodifikasi elemen:
 
-```c
+```zig
 var arr = [4]i32{ 1, 2, 3, 4 };
 for (&arr) |*x| {
     x.* += 1;
@@ -167,7 +167,7 @@ std.debug.print("{any}\n", .{arr}); // { 2, 3, 4, 5 }
 
 Array dapat di-_slice_ untuk menghasilkan **slice** (`[]T`), yaitu view sebagian dari array tanpa menyalin data.
 
-```c
+```zig
 const arr = [5]u8{ 'H', 'e', 'l', 'l', 'o' };
 const slice: []const u8 = arr[0..3]; // "Hel"
 std.debug.print("{s}\n", .{slice}); // Hel
@@ -187,7 +187,7 @@ Perbedaan antara slice dan array penting dipahami: slice memiliki panjang runtim
 
 Array dapat memiliki lebih dari satu dimensi.
 
-```c
+```zig
 const matriks: [2][3]i32 = .{
     .{ 1, 2, 3 },
     .{ 4, 5, 6 },
@@ -206,7 +206,7 @@ for (matriks) |baris| {
 
 Inisialisasi array multidimensi dengan nilai yang sama:
 
-```c
+```zig
 const all_zero: [4][5]f32 = .{.{0} ** 5} ** 4;
 std.debug.print("{any}\n", .{all_zero[0][0]}); // 0
 ```
@@ -221,7 +221,7 @@ Zig mendukung array dengan **sentinel**, yaitu nilai khusus yang ditempatkan set
 
 Sintaks: `[N:x]T`, di mana `x` adalah nilai sentinel.
 
-```c
+```zig
 const std = @import("std");
 
 test "0-terminated sentinel array" {
@@ -241,7 +241,7 @@ Kelebihan sentinel array adalah kita dapat langsung menggunakannya sebagai point
 
 Array dapat di-**destructuring**, artinya memecah array menjadi variabel individu.
 
-```c
+```zig
 const pos = [_]i32{ 1, 2 };
 const x, const y = pos;
 std.debug.print("x={}, y={}\n", .{ x, y }); // x=1, y=2
@@ -255,7 +255,7 @@ Destructuring sangat berguna ketika berurusan dengan koordinat, warna, atau tupl
 
 Karena ukuran array diketahui saat kompilasi, Zig memungkinkan penggunaan array di blok `comptime` untuk menghasilkan data secara statis.
 
-```c
+```zig
 const std = @import("std");
 
 const Point = struct {
@@ -284,7 +284,7 @@ Blok `init` memungkinkan kita mengisi array secara imperatif pada saat kompilasi
 
 Array dapat menjadi field dalam struct atau union.
 
-```c
+```zig
 const Point = struct {
     coords: [2]f32,
 };
@@ -319,7 +319,7 @@ Karena ukuran array bagian dari tipe, parameter fungsi harus menyebutkan N atau 
 
 Menggunakan slice sebagai parameter:
 
-```c
+```zig
 const std = @import("std");
 
 fn sum(data: []const i32) i32 {
@@ -337,7 +337,7 @@ pub fn main() void {
 
 Untuk mempertahankan informasi panjang, gunakan parameter array dengan `comptime`:
 
-```c
+```zig
 const std = @import("std");
 
 fn printArray(comptime N: usize, arr: [N]i32) void {
@@ -363,7 +363,7 @@ pub fn main() void {
 
 Array berukuran besar atau yang ukurannya ditentukan saat runtime perlu dialokasikan di heap menggunakan allocator.
 
-```c
+```zig
 const std = @import("std");
 
 pub fn main() !void {
@@ -393,7 +393,7 @@ pub fn main() !void {
 
 Array Zig dapat digunakan untuk berkomunikasi dengan fungsi C. Sentinel array dan pointer sering dipakai.
 
-```c
+```zig
 const std = @import("std");
 
 pub extern "c" fn printf(format: [*:0]const u8, ...) c_int;

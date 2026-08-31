@@ -33,7 +33,7 @@ Enum adalah tipe data yang merepresentasikan sekumpulan nilai bernama. Setiap ni
 
 Sintaks dasar:
 
-```c
+```zig
 const NamaEnum = enum {
     field1,
     field2,
@@ -43,7 +43,7 @@ const NamaEnum = enum {
 
 Contoh:
 
-```c
+```zig
 const Type = enum {
     ok,
     not_ok,
@@ -61,7 +61,7 @@ const c = Type.ok;
 
 Untuk mengakses nilai ordinal dari enum, tentukan **tag type** secara eksplisit.
 
-```c
+```zig
 const Value = enum(u2) {
     zero,
     one,
@@ -83,7 +83,7 @@ Menggunakan `@intFromEnum` untuk mengambil nilai ordinal integer.
 
 Anda dapat mengatur nilai ordinal secara eksplisit.
 
-```c
+```zig
 const Value2 = enum(u32) {
     hundred = 100,
     thousand = 1000,
@@ -99,7 +99,7 @@ test "set enum ordinal value" {
 
 Anda juga dapat meng-override hanya sebagian nilai; sisanya akan meneruskan dari nilai sebelumnya + 1.
 
-```c
+```zig
 const Value3 = enum(u4) {
     a,
     b = 8,
@@ -125,7 +125,7 @@ test "enum implicit ordinal values and overridden values" {
 
 Enum dapat memiliki method, sama seperti struct dan union. Method hanyalah fungsi yang berada dalam namespace enum dan dapat dipanggil dengan dot syntax.
 
-```c
+```zig
 const Suit = enum {
     clubs,
     spades,
@@ -151,7 +151,7 @@ test "enum method" {
 
 Enum dapat digunakan dalam `switch` untuk memetakan nilai ke aksi atau nilai lain.
 
-```c
+```zig
 const Foo = enum {
     string,
     number,
@@ -177,7 +177,7 @@ test "enum switch" {
 
 Gunakan `@typeInfo` untuk mengakses informasi tentang enum, termasuk tag type dan daftar field.
 
-```c
+```zig
 const Small = enum {
     one,
     two,
@@ -197,7 +197,7 @@ test "@typeInfo fields" {
 
 Gunakan `@tagName` untuk mendapatkan representasi `[:0]const u8` dari nilai enum.
 
-```c
+```zig
 test "@tagName" {
     try expectEqualStrings(@tagName(Small.three), "three");
 }
@@ -209,7 +209,7 @@ test "@tagName" {
 
 Secara default, enum tidak dijamin kompatibel dengan C ABI. Jika digunakan dalam fungsi dengan calling convention C, akan terjadi error.
 
-```c
+```zig
 const Foo = enum { a, b, c };
 export fn entry(foo: Foo) void {
     _ = foo;
@@ -218,7 +218,7 @@ export fn entry(foo: Foo) void {
 
 Untuk C-ABI-compatible enum, berikan tag type eksplisit, misalnya `c_int`.
 
-```c
+```zig
 const Foo = enum(c_int) { a, b, c };
 export fn entry(foo: Foo) void {
     _ = foo;
@@ -231,7 +231,7 @@ export fn entry(foo: Foo) void {
 
 Enum literals memungkinkan penyebutan nama field tanpa menyebut tipe enumnya. Gunakan titik di depan nama field, misal `.auto`.
 
-```c
+```zig
 const Color = enum {
     auto,
     off,
@@ -263,7 +263,7 @@ test "switch using enum literals" {
 
 Non-exhaustive enum dapat dibuat dengan menambahkan trailing `_` (underscore) sebagai field terakhir. Enum harus memiliki tag type dan tidak boleh mengkonsumsi semua nilai enumerasi.
 
-```c
+```zig
 const Number = enum(u8) {
     one,
     two,
@@ -302,7 +302,7 @@ test "switch on non-exhaustive enum" {
 
 Contoh konversi integer ke enum:
 
-```c
+```zig
 test "@enumFromInt" {
     const value = @enumFromInt(Value.one);
     try expectEqual(Value.one, value);
@@ -313,7 +313,7 @@ test "@enumFromInt" {
 
 ## Contoh Penggunaan dalam Program
 
-```c
+```zig
 const std = @import("std");
 
 const Status = enum {

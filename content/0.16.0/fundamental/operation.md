@@ -45,7 +45,7 @@ Operator aritmatika bekerja pada tipe integer dan float. Untuk integer, operasi 
 
 **Contoh:**
 
-```c
+```zig
 const std = @import("std");
 
 pub fn main() void {
@@ -80,7 +80,7 @@ Operator pergeseran bit memindahkan bit ke kiri atau kanan.
 
 **Contoh:**
 
-```c
+```zig
 const std = @import("std");
 
 pub fn main() void {
@@ -110,7 +110,7 @@ Operator bitwise bekerja pada representasi bit dari integer.
 
 **Contoh:**
 
-```c
+```zig
 const std = @import("std");
 
 pub fn main() void {
@@ -138,7 +138,7 @@ Operator logika hanya bekerja pada tipe `bool`.
 
 **Contoh:**
 
-```c
+```zig
 const std = @import("std");
 
 pub fn main() void {
@@ -168,7 +168,7 @@ Operator perbandingan menghasilkan nilai `bool`.
 
 **Contoh:**
 
-```c
+```zig
 const std = @import("std");
 
 pub fn main() void {
@@ -198,7 +198,7 @@ Operator ini digunakan dengan tipe opsional (`?T`) dan error union (`!T`).
 
 **Contoh:**
 
-```c
+```zig
 const std = @import("std");
 
 pub fn main() void {
@@ -225,7 +225,7 @@ Operator pointer digunakan untuk mengakses data melalui alamat memori.
 
 **Contoh:**
 
-```c
+```zig
 const std = @import("std");
 
 pub fn main() void {
@@ -248,7 +248,7 @@ Operator array bekerja pada tipe array, dengan syarat panjang diketahui saat kom
 
 **Contoh:**
 
-```c
+```zig
 const std = @import("std");
 
 pub fn main() void {
@@ -268,7 +268,7 @@ pub fn main() void {
 
 Operator `||` menggabungkan dua set error.
 
-```c
+```zig
 const A = error{One};
 const B = error{Two};
 const AB = A || B;

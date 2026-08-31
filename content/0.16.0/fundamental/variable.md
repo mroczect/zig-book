@@ -40,7 +40,7 @@ Selain itu, Zig memiliki aturan ketat: **variabel tidak boleh men-_shadow_** (me
 
 Berikut sintaks dasar:
 
-```c
+```zig
 const std = @import("std");
 
 pub fn main() void {
@@ -74,7 +74,7 @@ Variabel tingkat kontainer dideklarasikan di dalam struktur kontainer seperti `s
 
 Contoh sederhana:
 
-```c
+```zig
 var y: i32 = add(10, x);   // x belum dideklarasikan? tidak masalah karena order-independent
 const x: i32 = add(12, 34);
 
@@ -92,7 +92,7 @@ Jalankan dengan `zig test file.zig`, maka hasilnya akan menunjukkan semua test l
 
 Variabel tingkat kontainer juga bisa berada di dalam `struct`:
 
-```c
+```zig
 const std = @import("std");
 
 test "namespaced container level variable" {
@@ -118,7 +118,7 @@ Di sini `S.x` adalah variabel statis yang nilainya bertambah setiap `foo()` dipa
 
 Zig tidak memiliki kata kunci `static` untuk variabel lokal, tetapi kita bisa menirunya dengan mendefinisikan kontainer di dalam fungsi. Variabel di dalam kontainer tersebut akan memiliki _static lifetime_.
 
-```c
+```zig
 const std = @import("std");
 
 test "static local variable" {
@@ -143,7 +143,7 @@ Meskipun `S` adalah struct lokal, `S.x` tetap hidup antar pemanggilan fungsi.
 
 Dengan kata kunci `threadlocal`, setiap thread mendapatkan salinan variabelnya sendiri. Ini berguna untuk data yang tidak boleh dibagi antar thread.
 
-```c
+```zig
 const std = @import("std");
 const assert = std.debug.assert;
 
@@ -180,7 +180,7 @@ Variabel lokal muncul di dalam fungsi, blok `comptime`, atau blok `@cImport`. At
 
 Contoh:
 
-```c
+```zig
 const std = @import("std");
 
 pub fn main() void {
@@ -201,7 +201,7 @@ Variabel lokal dapat ditandai `comptime`. Konsekuensinya:
 - Semua pembacaan dan penulisan terjadi **saat analisis semantik**, bukan saat runtime.
 - Semua variabel yang dideklarasikan di dalam ekspresi `comptime` otomatis menjadi variabel `comptime`.
 
-```c
+```zig
 const std = @import("std");
 
 test "comptime vars" {
@@ -237,7 +237,7 @@ Dalam kedua kasus, **tipe variabel harus kompatibel ABI C**.
 
 Contoh:
 
-```c
+```zig
 const std = @import("std");
 
 extern var errno: c_int;

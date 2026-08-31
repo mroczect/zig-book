@@ -48,7 +48,7 @@ Float literal memiliki tipe `comptime_float` yang presisinya setara dengan `f128
 
 Contoh penulisan float literal:
 
-```c
+```zig
 const floating_point = 123.0E+77;
 const another_float    = 123.0;
 const yet_another      = 123.0e+77;
@@ -75,7 +75,7 @@ Aturan penulisan:
 
 Zig **tidak menyediakan sintaks** untuk menulis langsung NaN, infinity, atau negatif infinity. Untuk nilai khusus ini, gunakan fungsi dari `std.math`.
 
-```c
+```zig
 const std = @import("std");
 
 const inf          = std.math.inf(f32);
@@ -99,7 +99,7 @@ Secara bawaan, operasi float menggunakan **mode Strict** (patuh IEEE). Namun, An
 
 Contoh perbedaan mode:
 
-```c
+```zig
 const std = @import("std");
 const big = @as(f64, 1 << 40);
 
@@ -136,7 +136,7 @@ Ini setara dengan flag `-ffast-math` di GCC.
 
 Float mode diwariskan ke child scope dan dapat diubah di scope mana pun. Untuk mengubah di tingkat modul/struct, gunakan blok `comptime`.
 
-```c
+```zig
 comptime {
     @setFloatMode(.optimized);
 }
@@ -154,7 +154,7 @@ Perilaku pembagian oleh nol berbeda saat kompilasi dan runtime.
 
 Jika kompilator mendeteksi pembagian oleh nol saat kompilasi, ia memberikan error.
 
-```c
+```zig
 comptime {
     const a: i32 = 1;
     const b: i32 = 0;
@@ -173,7 +173,7 @@ error: division by zero here causes illegal behavior
 
 Jika terjadi saat program berjalan, Zig akan panic.
 
-```c
+```zig
 const std = @import("std");
 
 pub fn main() void {
@@ -208,7 +208,7 @@ Untuk mengubah antar tipe float atau dari float ke integer, gunakan built-in ber
 
 Contoh:
 
-```c
+```zig
 const x: f32 = 3.14;
 const y: f64 = @floatCast(x);      // f32 -> f64
 
@@ -228,7 +228,7 @@ const r: i32 = @intFromFloat(@round(g)); // 4
 
 Operasi standar: `+`, `-`, `*`, `/`. Hasilnya tetap bertipe float.
 
-```c
+```zig
 const a: f32 = 7.0;
 const b: f32 = 2.0;
 const jumlah = a + b;  // 9.0
@@ -243,7 +243,7 @@ const bagi = a / b;    // 3.5
 
 Karena representasi biner float tidak presisi untuk semua desimal, perbandingan langsung `==` bisa mengecoh.
 
-```c
+```zig
 const x: f32 = 0.1 + 0.2;
 const y: f32 = 0.3;
 // x == y mungkin false karena 0.1 + 0.2 = 0.30000000000000004
@@ -251,7 +251,7 @@ const y: f32 = 0.3;
 
 Solusi: gunakan toleransi (epsilon).
 
-```c
+```zig
 const std = @import("std");
 
 pub fn main() void {
@@ -268,7 +268,7 @@ pub fn main() void {
 
 ## Contoh Program Lengkap
 
-```c
+```zig
 const std = @import("std");
 
 pub fn main() void {

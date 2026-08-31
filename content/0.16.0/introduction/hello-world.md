@@ -18,7 +18,7 @@ Ini adalah cara paling cepat untuk menampilkan data ke terminal. Cocok untuk bel
 
 ### Kode
 
-```c
+```zig
 const std = @import("std");
 
 pub fn main() void {
@@ -72,7 +72,7 @@ Jadi, `print` menerima dua parameter: format string dan tuple argumen. Kita haru
 
 Catatan: `print` juga memiliki varian tanpa placeholder:
 
-```c
+```zig
 std.debug.print("Hello World\n", .{});
 ```
 
@@ -86,7 +86,7 @@ Metode ini lebih "benar" untuk program yang akan didistribusikan, karena menulis
 
 ### Kode
 
-```c
+```zig
 const std = @import("std");
 
 pub fn main(init: std.process.Init) !void {

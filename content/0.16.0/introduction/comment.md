@@ -14,7 +14,7 @@ Di Zig, komentar adalah bagian kode yang diabaikan oleh compiler. Zig menyediaka
 
 Komentar ini digunakan untuk catatan pribadi atau menonaktifkan sementara sebagian kode. Kompiler akan mengabaikan semua teks setelah `//` hingga akhir baris.
 
-```c
+```zig
 // Ini komentar satu baris
 var a: u8 = 1; // bisa juga di akhir baris kode
 // a = 2; // baris ini tidak dieksekusi
@@ -26,7 +26,7 @@ var a: u8 = 1; // bisa juga di akhir baris kode
 
 Doc comment digunakan untuk menulis dokumentasi yang nantinya bisa dihasilkan menjadi HTML oleh Zig. Biasanya diletakkan tepat sebelum deklarasi (struct, fungsi, variabel, dll.).
 
-```c
+```zig
 /// Struktur untuk menyimpan timestamp dengan presisi nanodetik.
 const Timestamp = struct {
     /// Detik sejak Unix epoch.
@@ -51,7 +51,7 @@ const Timestamp = struct {
 
 Jenis ini jarang digunakan, tetapi berguna untuk memberikan dokumentasi pada level file atau container (misalnya modul). Biasanya diletakkan di bagian atas file.
 
-```c
+```zig
 //! Modul ini berisi utilitas untuk pengolahan waktu.
 
 const std = @import("std");

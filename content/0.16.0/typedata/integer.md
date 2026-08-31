@@ -55,7 +55,7 @@ Zig mendukung penulisan angka dalam berbagai basis:
 
 Underscore (`_`) bisa dipakai sebagai pemisah agar mudah dibaca:
 
-```c
+```zig
 const satu_juta = 1_000_000;      // sama dengan 1000000
 const biner_rapi = 0b1111_0000;   // sama dengan 0b11110000
 ```
@@ -70,7 +70,7 @@ Overflow terjadi ketika hasil operasi melebihi jangkauan tipe. Zig menyediakan b
 
 Dalam mode Debug (default), operasi yang melebihi batas akan **panic** (program berhenti).
 
-```c
+```zig
 var a: u8 = 255;
 a += 1; // PANIC: integer overflow
 ```
@@ -79,7 +79,7 @@ a += 1; // PANIC: integer overflow
 
 Operator `+%`, `-%`, `*%` membuat hasil **muter balik** (wrap around). Jika nilai melebihi batas, kembali ke batas minimum, dan sebaliknya.
 
-```c
+```zig
 const a: u8 = 255;
 const b = a +% 1; // 0, karena 255 + 1 melebihi max, muter ke 0
 const c: u8 = 0;
@@ -90,7 +90,7 @@ const d = c -% 1; // 255, karena 0 - 1 di bawah min, muter ke max
 
 Operator `+|`, `-|`, `*|` membuat hasil **mentok** di batas maksimum/minimum. Tidak muter, tapi berhenti di nilai ekstrem.
 
-```c
+```zig
 const a: u8 = 255;
 const b = a +| 1; // 255, tetap di max
 const c: u8 = 0;
@@ -115,7 +115,7 @@ Karena Zig eksplisit, konversi antar tipe integer harus jelas. Berikut builtin y
 | `@truncate` | Memotong bit (menghilangkan bit yang tidak muat), **tanpa cek**. |
 | `@as`       | Mengubah tipe pada ekspresi (biasanya untuk literal).            |
 
-```c
+```zig
 const x: i32 = 100;
 const y: u8 = @intCast(x); // OK, karena 100 muat di u8
 // const z: u8 = @intCast(300); // PANIC: 300 > 255
@@ -158,7 +158,7 @@ Operasi bitwise bekerja langsung pada bit-bit bilangan.
 | `<<`     | Shift kiri  | `1 << 3` = `8`               |
 | `>>`     | Shift kanan | `8 >> 2` = `2`               |
 
-```c
+```zig
 const a: u8 = 0b1100; // 12
 const b: u8 = 0b1010; // 10
 
@@ -177,7 +177,7 @@ std.debug.print("{d}\n", .{1 << 3}); // 8
 Operator perbandingan: `==`, `!=`, `<`, `>`, `<=`, `>=`.
 Operator logika: `and`, `or`, `!`.
 
-```c
+```zig
 const x: i32 = 10;
 const y: i32 = 20;
 
@@ -194,7 +194,7 @@ if (x < y and x != 0) {
 
 Indeks array harus bertipe `usize` (atau `isize`).
 
-```c
+```zig
 const arr = [_]u8{1,2,3};
 const idx: usize = 1;
 const nilai = arr[idx];
@@ -204,7 +204,7 @@ const nilai = arr[idx];
 
 Variabel loop otomatis bertipe `usize`.
 
-```c
+```zig
 for (0..5) |i| {
     std.debug.print("{d}\n", .{i});
 }
@@ -214,7 +214,7 @@ for (0..5) |i| {
 
 Panjang array/slice selalu `usize`.
 
-```c
+```zig
 const data: []const u8 = "Hello";
 const len: usize = data.len; // tipe usize
 ```
@@ -223,7 +223,7 @@ const len: usize = data.len; // tipe usize
 
 ## Contoh Program Lengkap
 
-```c
+```zig
 const std = @import("std");
 
 pub fn main() !void {

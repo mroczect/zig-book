@@ -34,7 +34,7 @@ Variabel yang dideklarasikan di dalam block hanya hidup di dalam block tersebut.
 
 Contoh error:
 
-```c
+```zig
 test "access variable after block scope" {
     {
         var x: i32 = 1;
@@ -46,7 +46,7 @@ test "access variable after block scope" {
 
 Output error:
 
-```console
+```zigonsole
 error: use of undeclared identifier 'x'
 ```
 
@@ -58,7 +58,7 @@ error: use of undeclared identifier 'x'
 
 Block dapat mengembalikan nilai. Label pada block digunakan untuk merujuk block tersebut pada saat `break`. Sintaks umum:
 
-```c
+```zig
 const nilai = label: {
     // ...
     break :label ekspresi;
@@ -67,7 +67,7 @@ const nilai = label: {
 
 Contoh:
 
-```c
+```zig
 const std = @import("std");
 const expectEqual = std.testing.expectEqual;
 
@@ -85,7 +85,7 @@ test "labeled break from labeled block expression" {
 
 Output:
 
-```console
+```zigonsole
 1/1 test.labeled break from labeled block expression...OK
 ```
 
@@ -99,7 +99,7 @@ Zig **tidak mengizinkan** sebuah identifier untuk "menutupi" (shadow) identifier
 
 Contoh error shadowing:
 
-```c
+```zig
 const pi = 3.14;
 
 test "inside test block" {
@@ -111,7 +111,7 @@ test "inside test block" {
 
 Output error:
 
-```console
+```zigonsole
 error: local variable shadows declaration of 'pi'
 note: declared here
 const pi = 3.14;
@@ -123,7 +123,7 @@ const pi = 3.14;
 
 Anda **boleh** menggunakan nama yang sama jika scope-nya terpisah.
 
-```c
+```zig
 test "separate scopes" {
     {
         const pi = 3.14;
@@ -138,7 +138,7 @@ test "separate scopes" {
 
 Output:
 
-```console
+```zigonsole
 1/1 test.separate scopes...OK
 ```
 
@@ -148,7 +148,7 @@ Output:
 
 Block kosong `{}` setara dengan `void{}`. Ini berguna ketika Anda membutuhkan ekspresi bertipe `void`.
 
-```c
+```zig
 const std = @import("std");
 const expectEqual = std.testing.expectEqual;
 
@@ -163,7 +163,7 @@ test {
 
 Output:
 
-```console
+```zigonsole
 1/1 test.test_0...OK
 ```
 
