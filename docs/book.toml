@@ -1,4 +1,21 @@
 [book]
 title = "Zig Book"
-authors = ["mroczect"]
-language = "en"
+authors = ["Muhammad Riduwan Khafidi"]
+description = "Catatan belajar dan dokumentasi bahasa pemrograman Zig dalam Bahasa Indonesia."
+language = "id"
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = false
+use-default-preprocessors = true
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "light"
+smart-punctuation = true
+admonitions = true
+mathjax-support = true
+git-repository-url = "https://github.com/mroczect/zig-book"
+edit-url-template = "https://github.com/mroczect/zig-boik/edit/main/src/{path}"
+site-url = "/zig-biok/"
