@@ -1,8 +1,0 @@
-[package]
-name = "zig-book"
-version = "0.1.0"
-edition = "2024"
-
-[dependencies]
-anyhow = "1.0.104"
-librawssg = { git = "https://github.com/mroczect/librawssg", branch = "master", features = ["tera", "pulldown", "serve"] }
