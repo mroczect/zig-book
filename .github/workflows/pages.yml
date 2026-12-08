@@ -29,7 +29,7 @@ jobs:
         run: cargo install mdbook --version '^0.5.4' --locked
 
       - name: Build book
-        run: mdbook build
+        run: mdbook build docs/
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
@@ -37,7 +37,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./book
+          path: ./docs/book
 
   deploy:
     environment:
