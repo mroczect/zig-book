@@ -19,7 +19,7 @@ Angka precision pada tabel menghitung seluruh significand, termasuk leading bit 
 
 ## Contoh deklarasi
 
-```zig
+```c
 const half: f16 = 1.5;
 const single: f32 = 1.5;
 const double: f64 = 1.5;

@@ -9,7 +9,7 @@ Boolean adalah tipe data untuk merepresentasikan dua keadaan logis: `true` dan `
 
 Boolean biasanya digunakan untuk menyatakan hasil pemeriksaan, status, kondisi, pilihan, dan keputusan alur program.
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {

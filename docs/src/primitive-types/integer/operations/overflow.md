@@ -13,7 +13,7 @@ Menambahkan `1` ke `255` menghasilkan nilai matematis `256`, tetapi `256` tidak 
 
 ## Operasi biasa
 
-```zig
+```c
 var value: u8 = 255;
 value += 1;
 ```
@@ -30,7 +30,7 @@ Karena itu, jangan menganggap operasi biasa otomatis wrap seperti pada beberapa 
 
 ## Contoh compile-time overflow
 
-```zig
+```c
 comptime {
     var byte: u8 = 255;
     byte += 1; // Compile error: hasil 256 tidak muat pada u8.
@@ -39,7 +39,7 @@ comptime {
 
 ## Contoh runtime overflow
 
-```zig
+```c
 pub fn main() void {
     var byte: u8 = 255;
     byte += 1; // Runtime safety check dapat melaporkan integer overflow.

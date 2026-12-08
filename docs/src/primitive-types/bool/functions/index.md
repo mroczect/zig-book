@@ -8,7 +8,7 @@ Boolean sering digunakan sebagai parameter dan nilai balik fungsi.
 
 ## Contoh Singkat
 
-```zig
+```c
 fn isEven(value: u32) bool {
     return value % 2 == 0;
 }

@@ -11,7 +11,7 @@ Di Zig, tipe integer menyatakan dua informasi utama:
 
 Contoh:
 
-```zig
+```c
 const unsigned_value: u8 = 200;
 const signed_value: i8 = -100;
 const larger_value: u64 = 1_000_000;
@@ -34,7 +34,7 @@ Pemilihan tipe yang tepat membantu:
 
 Integer merepresentasikan nilai bulat secara eksak selama nilainya berada di dalam rentang tipe.
 
-```zig
+```c
 const count: u32 = 42;
 const ratio: f64 = 42.5;
 ```
@@ -47,7 +47,7 @@ Nama `u32` menyatakan lebar integer 32 bit. Namun, untuk tipe dengan lebar non-b
 
 ## Contoh lengkap
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {

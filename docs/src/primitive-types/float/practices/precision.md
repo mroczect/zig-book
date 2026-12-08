@@ -23,7 +23,7 @@ Floating-point tidak dapat merepresentasikan setiap integer besar secara berurut
 
 Ketika jarak nilai representable lebih besar daripada perubahan yang ditambahkan, hasil dapat tidak berubah.
 
-```zig
+```c
 const large: f64 = 1.0e20;
 const updated = large + 1.0;
 ```

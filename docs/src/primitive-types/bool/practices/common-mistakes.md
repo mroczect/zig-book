@@ -4,13 +4,13 @@
 
 Salah:
 
-```zig
+```c
 const result = a && b;
 ```
 
 Benar:
 
-```zig
+```c
 const result = a and b;
 ```
 
@@ -20,14 +20,14 @@ Untuk OR, gunakan `or`.
 
 Salah:
 
-```zig
+```c
 const count: u32 = 10;
 if (count) {}
 ```
 
 Benar:
 
-```zig
+```c
 if (count != 0) {}
 ```
 
@@ -37,13 +37,13 @@ Zig mengharuskan kondisi bertipe `bool`.
 
 Salah secara konsep:
 
-```zig
+```c
 const enabled: bool = 1;
 ```
 
 Benar:
 
-```zig
+```c
 const enabled: bool = true;
 const bit: u1 = @intFromBool(enabled);
 ```
@@ -60,7 +60,7 @@ Keyword `and` dan `or` adalah operator logika short-circuit dan tidak berlaku pa
 
 Tidak valid:
 
-```zig
+```c
 const result = true > false;
 ```
 

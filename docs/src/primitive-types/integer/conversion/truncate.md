@@ -6,7 +6,7 @@
 
 ## Sintaks
 
-```zig
+```c
 @truncate(value)
 ```
 
@@ -14,7 +14,7 @@ Tipe hasil diinferensikan dari konteks.
 
 ## Contoh
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {

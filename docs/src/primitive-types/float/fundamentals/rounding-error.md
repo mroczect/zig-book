@@ -41,7 +41,7 @@ Error absolut berguna ketika skala nilai sudah diketahui. Error relatif berguna 
 
 ## Contoh akumulasi
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {

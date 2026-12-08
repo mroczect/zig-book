@@ -8,7 +8,7 @@ Zig menyediakan builtin untuk menganalisis pola bit integer.
 
 `@clz(value)` menghitung jumlah nol di depan (leading zeroes) pada lebar tipe operand.
 
-```zig
+```c
 const value: u8 = 0b0010_1100;
 const count = @clz(value); // 2
 ```
@@ -19,7 +19,7 @@ Jika operand bernilai nol, hasilnya sama dengan bit width tipe operand.
 
 `@ctz(value)` menghitung jumlah nol di belakang (trailing zeroes).
 
-```zig
+```c
 const value: u8 = 0b0010_1100;
 const count = @ctz(value); // 2
 ```
@@ -30,7 +30,7 @@ Jika operand bernilai nol, hasilnya sama dengan bit width tipe operand.
 
 `@popCount(value)` menghitung jumlah bit yang bernilai `1`.
 
-```zig
+```c
 const value: u8 = 0b0010_1100;
 const count = @popCount(value); // 3
 ```
@@ -41,7 +41,7 @@ Nama lain konsep ini adalah population count atau Hamming weight.
 
 `@bitReverse(value)` membalik urutan bit.
 
-```zig
+```c
 const value: u8 = 0b1011_0110;
 const reversed = @bitReverse(value); // 0b0110_1101
 ```
@@ -52,7 +52,7 @@ Operasi ini membalik pola bit, termasuk sign bit apabila operand signed.
 
 `@byteSwap(value)` menukar urutan byte sebuah integer. Tipe operand harus memiliki jumlah bit yang habis dibagi delapan.
 
-```zig
+```c
 const value: u32 = 0x12_34_56_78;
 const swapped = @byteSwap(value); // 0x78_56_34_12
 ```
@@ -61,7 +61,7 @@ Perhatikan catatan penting untuk integer dengan lebar non-byte seperti `u24`: la
 
 ## Contoh ringkas
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {

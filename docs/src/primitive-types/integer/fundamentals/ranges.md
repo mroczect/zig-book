@@ -49,7 +49,7 @@ Signed 8-bit memiliki 256 pola bit. Rentangnya memerlukan satu nilai negatif leb
 
 Standard library menyediakan cara memperoleh batas tipe:
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {
@@ -68,7 +68,7 @@ Untuk `i8`, nilai minimum adalah `-128`, tetapi nilai positif `128` tidak dapat 
 
 Karena itu, operasi seperti negasi nilai minimum dapat overflow:
 
-```zig
+```c
 const value: i8 = -128;
 // -value tidak dapat direpresentasikan sebagai i8.
 ```

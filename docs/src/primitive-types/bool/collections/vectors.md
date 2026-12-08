@@ -4,7 +4,7 @@ Zig mendukung vector yang elemennya bertipe `bool`.
 
 Syntax umum:
 
-```zig
+```c
 @Vector(N, bool)
 ```
 
@@ -12,7 +12,7 @@ Vector boolean berguna sebagai kumpulan mask atau hasil perbandingan yang dipros
 
 ## Membuat Boolean Vector
 
-```zig
+```c
 const Mask4 = @Vector(4, bool);
 
 const mask: Mask4 = .{ true, false, true, false };
@@ -22,7 +22,7 @@ const mask: Mask4 = .{ true, false, true, false };
 
 Operator `!` dapat diterapkan pada vector boolean secara element-wise.
 
-```zig
+```c
 const Mask4 = @Vector(4, bool);
 
 const mask: Mask4 = .{ true, false, true, false };
@@ -40,7 +40,7 @@ inverted: { false, true, false, true }
 
 Operator bitwise seperti `&` dan `|` bekerja element-wise pada vector. Namun keyword `and` dan `or` tidak digunakan pada vector boolean karena keduanya merupakan operator logika short-circuit yang memengaruhi control flow.
 
-```zig
+```c
 const Mask4 = @Vector(4, bool);
 
 const a: Mask4 = .{ true, false, true, false };
@@ -54,7 +54,7 @@ const either = a | b;
 
 Builtin `@select` menggunakan vector predicate bertipe `@Vector(N, bool)` untuk memilih elemen dari dua vector.
 
-```zig
+```c
 const Mask4 = @Vector(4, bool);
 const Values4 = @Vector(4, u8);
 

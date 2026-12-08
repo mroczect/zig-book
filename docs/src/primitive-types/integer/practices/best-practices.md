@@ -21,7 +21,7 @@ Tipe lebih kecil tidak selalu membuat program lebih cepat atau lebih hemat secar
 
 ## 3. Tulis tipe eksplisit untuk variabel runtime
 
-```zig
+```c
 var attempts: u32 = 0;
 var temperature_delta: i16 = -5;
 ```

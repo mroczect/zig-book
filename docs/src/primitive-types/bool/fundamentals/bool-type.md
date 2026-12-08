@@ -2,7 +2,7 @@
 
 `bool` adalah tipe primitif Zig untuk nilai logis. Nilai yang valid hanya `true` dan `false`.
 
-```zig
+```c
 const enabled: bool = true;
 const disabled: bool = false;
 ```
@@ -18,7 +18,7 @@ Program sering perlu menyimpan jawaban atas pertanyaan yang hanya memiliki dua h
 
 Contoh:
 
-```zig
+```c
 const age: u8 = 20;
 const is_adult: bool = age >= 18;
 ```
@@ -27,13 +27,13 @@ Ekspresi `age >= 18` menghasilkan boolean. Karena umur adalah 20, `is_adult` ber
 
 ## Boolean Bukan String
 
-```zig
+```c
 const active: bool = true;
 ```
 
 Berbeda dengan:
 
-```zig
+```c
 const active_text = "true";
 ```
 
@@ -41,7 +41,7 @@ Yang pertama adalah boolean. Yang kedua adalah string literal. Keduanya bukan ti
 
 ## Boolean Bukan Integer
 
-```zig
+```c
 const flag: bool = true;
 const bit: u1 = 1;
 ```
@@ -50,7 +50,7 @@ const bit: u1 = 1;
 
 ## Memeriksa Tipe
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {

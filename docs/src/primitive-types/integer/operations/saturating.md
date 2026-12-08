@@ -8,7 +8,7 @@ Zig menggunakan operator `|` pada operasi saturating.
 
 ## Saturating addition: `+|`
 
-```zig
+```c
 const value: u8 = 250;
 const result = value +| 20;
 ```
@@ -17,7 +17,7 @@ Hasilnya `255`, bukan wrapping ke angka kecil.
 
 ## Saturating subtraction: `-|`
 
-```zig
+```c
 const value: u8 = 3;
 const result = value -| 10;
 ```
@@ -26,7 +26,7 @@ Hasilnya `0`.
 
 ## Saturating multiplication: `*|`
 
-```zig
+```c
 const value: u8 = 200;
 const result = value *| 2;
 ```
@@ -43,7 +43,7 @@ Hasilnya `255`.
 
 ## Contoh program
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {

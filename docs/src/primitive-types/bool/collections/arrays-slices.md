@@ -4,7 +4,7 @@ Array dan slice dapat menggunakan `bool` sebagai tipe elemen.
 
 ## Array Boolean
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {
@@ -20,7 +20,7 @@ Array memiliki panjang tetap yang diketahui dari tipe atau initializer.
 
 ## Mutable Array
 
-```zig
+```c
 var flags = [_]bool{ false, false, false };
 flags[1] = true;
 ```
@@ -29,7 +29,7 @@ Elemen kedua sekarang bernilai `true`.
 
 ## Slice Boolean
 
-```zig
+```c
 var flags = [_]bool{ true, false, true };
 const active_flags: []bool = flags[0..];
 
@@ -40,7 +40,7 @@ Slice memberikan akses ke data yang sama, bukan membuat salinan elemen secara ot
 
 ## Menghitung Jumlah Flag Aktif
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {

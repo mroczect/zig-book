@@ -10,7 +10,7 @@ Sumber dan tujuan harus memiliki ukuran penyimpanan yang sama.
 
 `f32` dan `u32` sama-sama berukuran 32 bit pada target yang mendukung tipe tersebut.
 
-```zig
+```c
 const value: f32 = 1.0;
 const bits: u32 = @bitCast(value);
 ```
@@ -19,7 +19,7 @@ const bits: u32 = @bitCast(value);
 
 ## u32 ke f32
 
-```zig
+```c
 const bits: u32 = 0x3F80_0000;
 const value: f32 = @bitCast(bits);
 ```
@@ -35,7 +35,7 @@ Pola bit tersebut merupakan representasi IEEE 754 binary32 untuk `1.0`.
 
 Contoh:
 
-```zig
+```c
 const source: f64 = 1.5;
 const narrowed: f32 = @floatCast(source);
 ```
@@ -44,7 +44,7 @@ Ini mengonversi nilai numerik.
 
 Sebaliknya:
 
-```zig
+```c
 const source: f32 = 1.0;
 const bits: u32 = @bitCast(source);
 ```

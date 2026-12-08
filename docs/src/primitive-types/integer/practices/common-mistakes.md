@@ -8,7 +8,7 @@ Kesalahan yang sering muncul ketika baru mempelajari integer Zig.
 
 Salah:
 
-```zig
+```c
 const value: u8 = 256;
 ```
 
@@ -22,7 +22,7 @@ Benar: pilih tipe yang rentangnya cukup, misalnya `u16`.
 
 Tentukan tipe runtime:
 
-```zig
+```c
 var value: u32 = 1;
 ```
 

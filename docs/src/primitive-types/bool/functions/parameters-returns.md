@@ -4,7 +4,7 @@ Boolean dapat digunakan sebagai parameter maupun return type fungsi.
 
 ## Boolean sebagai Return Type
 
-```zig
+```c
 fn isAdult(age: u8) bool {
     return age >= 18;
 }
@@ -14,7 +14,7 @@ Fungsi menerima umur dan mengembalikan hasil pemeriksaan.
 
 ## Menggunakan Return Value
 
-```zig
+```c
 const std = @import("std");
 
 fn isEven(value: u32) bool {
@@ -32,7 +32,7 @@ pub fn main() void {
 
 ## Boolean sebagai Parameter
 
-```zig
+```c
 fn setFeature(enabled: bool) void {
     if (enabled) {
         // Aktifkan perilaku fitur.
@@ -44,7 +44,7 @@ fn setFeature(enabled: bool) void {
 
 Pemanggilan:
 
-```zig
+```c
 setFeature(true);
 setFeature(false);
 ```

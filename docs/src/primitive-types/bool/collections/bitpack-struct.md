@@ -4,7 +4,7 @@
 
 ## Contoh
 
-```zig
+```c
 const std = @import("std");
 
 const DeviceFlags = bitpack struct(u8) {

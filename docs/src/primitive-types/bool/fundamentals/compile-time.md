@@ -4,7 +4,7 @@ Nilai boolean dapat diketahui saat compile time maupun runtime.
 
 ## Boolean yang Diketahui saat Compile Time
 
-```zig
+```c
 const feature_enabled = true;
 ```
 
@@ -12,7 +12,7 @@ Nilai tersebut merupakan konstanta yang diketahui compiler.
 
 Zig juga mendukung parameter `comptime` bertipe `bool`:
 
-```zig
+```c
 fn featureValue(comptime enabled: bool) u8 {
     if (enabled) {
         return 1;
@@ -28,7 +28,7 @@ Parameter `enabled` wajib diketahui ketika fungsi dianalisis pada compile time.
 
 ## Boolean yang Diketahui saat Runtime
 
-```zig
+```c
 fn isPositive(value: i32) bool {
     return value > 0;
 }
@@ -38,7 +38,7 @@ Jika `value` baru diketahui ketika program berjalan, hasil pemeriksaan juga dite
 
 ## `comptime` Block
 
-```zig
+```c
 comptime {
     const debug_enabled = true;
     if (debug_enabled) {

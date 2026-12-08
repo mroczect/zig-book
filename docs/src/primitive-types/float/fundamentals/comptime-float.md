@@ -8,7 +8,7 @@ Zig Language Reference menyatakan bahwa `comptime_float` memiliki precision dan 
 
 ## Contoh literal
 
-```zig
+```c
 const a = 1.25;
 const b = 3.141592653589793;
 ```
@@ -17,7 +17,7 @@ Keduanya merupakan nilai compile-time dengan tipe `comptime_float` selama belum 
 
 ## Memberi tipe runtime
 
-```zig
+```c
 const a: f32 = 1.25;
 const b: f64 = 3.141592653589793;
 ```
@@ -26,7 +26,7 @@ Anotasi tipe membuat nilai disimpan sebagai tipe float runtime yang ditentukan.
 
 ## Memeriksa tipe
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {
@@ -44,7 +44,7 @@ Output nama tipe pertama adalah `comptime_float`, sedangkan yang kedua adalah `f
 
 Kamu tidak dapat menggunakan `comptime_float` sebagai tipe penyimpanan runtime biasa:
 
-```zig
+```c
 // Tidak valid sebagai runtime variable:
 var value: comptime_float = 1.25;
 ```

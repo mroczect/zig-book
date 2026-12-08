@@ -19,4 +19,3 @@ mathjax-support = true
 git-repository-url = "https://github.com/mroczect/zig-book"
 edit-url-template = "https://github.com/mroczect/zig-boik/edit/main/src/{path}"
 site-url = "/zig-biok/"
-additional-js = ["custom/js/zig-fix.js"]

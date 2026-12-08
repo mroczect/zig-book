@@ -6,7 +6,7 @@ Halaman ini menggabungkan konsep float dalam contoh program yang lebih utuh.
 
 ## 1. Menghitung rata-rata
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {
@@ -23,7 +23,7 @@ Jumlah item secara domain sebenarnya integer. Contoh ini mengubahnya ke float ka
 
 ## 2. Menghitung jarak dua titik satu dimensi
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {
@@ -44,7 +44,7 @@ Untuk titik `(x, y)`, panjang dari origin adalah:
 length = \sqrt{x^2 + y^2}
 \]
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {
@@ -61,7 +61,7 @@ Hasilnya `5.0`.
 
 ## 4. Konversi integer ke float untuk rata-rata
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {
@@ -81,7 +81,7 @@ Perlu diingat, konversi integer besar ke float dapat kehilangan precision.
 
 ## 5. Perbandingan dengan tolerance
 
-```zig
+```c
 const std = @import("std");
 
 fn approxEqual(a: f64, b: f64, tolerance: f64) bool {
@@ -102,7 +102,7 @@ Tolerance harus dipilih berdasarkan kebutuhan masalah, bukan disalin mentah dari
 
 ## 6. Memisahkan pembulatan dan formatting
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {

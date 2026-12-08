@@ -6,7 +6,7 @@
 
 ## Sintaks
 
-```zig
+```c
 @intCast(value)
 ```
 
@@ -14,7 +14,7 @@ Tipe tujuan diinferensikan dari konteks hasil. Karena itu, tipe hasil biasanya d
 
 ## Contoh
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {
@@ -29,7 +29,7 @@ Nilai `200` muat di dalam `u8`, sehingga cast valid.
 
 ## Cast yang tidak muat
 
-```zig
+```c
 const source: u16 = 300;
 const destination: u8 = @intCast(source);
 ```
@@ -38,7 +38,7 @@ const destination: u8 = @intCast(source);
 
 ## Signed ke unsigned
 
-```zig
+```c
 const signed_value: i32 = -1;
 const unsigned_value: u32 = @intCast(signed_value);
 ```

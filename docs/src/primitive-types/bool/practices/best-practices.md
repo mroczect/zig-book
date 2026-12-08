@@ -4,7 +4,7 @@
 
 Lebih mudah dibaca:
 
-```zig
+```c
 const is_authenticated = true;
 const has_access = false;
 const should_retry = true;
@@ -12,7 +12,7 @@ const should_retry = true;
 
 Kurang jelas:
 
-```zig
+```c
 const x = true;
 const flag = false;
 ```
@@ -21,7 +21,7 @@ Nama yang baik membantu pembaca memahami arti nilai tanpa menelusuri semua pemak
 
 ## 2. Simpan Ekspresi yang Digunakan Berulang
 
-```zig
+```c
 const is_valid_user = user_is_active and user_has_permission;
 ```
 
@@ -37,7 +37,7 @@ Namun, jangan membuat variabel boolean untuk setiap ekspresi satu baris jika jus
 
 ## 4. Parenthesize Ekspresi Campuran
 
-```zig
+```c
 const can_view = (is_admin or is_owner) and account_is_active;
 ```
 
@@ -49,7 +49,7 @@ Jika status memiliki tiga atau lebih keadaan yang saling berbeda, pertimbangkan 
 
 Contoh:
 
-```zig
+```c
 const ConnectionState = enum {
     disconnected,
     connecting,
@@ -61,7 +61,7 @@ Satu boolean seperti `is_connected` tidak dapat membedakan `connecting` dari `di
 
 ## 6. Gunakan Boolean Langsung untuk Kondisi
 
-```zig
+```c
 if (has_permission) {
     // ...
 }
@@ -69,7 +69,7 @@ if (has_permission) {
 
 Tidak perlu membandingkan boolean dengan `true`:
 
-```zig
+```c
 if (has_permission == true) {
     // Biasanya lebih bertele-tele.
 }

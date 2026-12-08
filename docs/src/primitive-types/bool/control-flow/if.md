@@ -4,7 +4,7 @@
 
 ## `if` Dasar
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {
@@ -20,7 +20,7 @@ Jika kondisi `true`, blok dijalankan. Jika `false`, blok dilewati.
 
 ## `if ... else`
 
-```zig
+```c
 const is_online = false;
 
 if (is_online) {
@@ -32,7 +32,7 @@ if (is_online) {
 
 ## `else if`
 
-```zig
+```c
 const score: u8 = 85;
 
 if (score >= 90) {
@@ -52,7 +52,7 @@ Setiap kondisi perbandingan menghasilkan `bool`.
 
 `if` dapat menghasilkan nilai jika semua cabang yang relevan menghasilkan tipe yang kompatibel.
 
-```zig
+```c
 const is_member = true;
 const fee: u32 = if (is_member) 0 else 10;
 ```
@@ -63,7 +63,7 @@ const fee: u32 = if (is_member) 0 else 10;
 
 Tidak valid:
 
-```zig
+```c
 const count: u32 = 5;
 
 if (count) {
@@ -73,7 +73,7 @@ if (count) {
 
 Benar:
 
-```zig
+```c
 if (count != 0) {
     // Sekarang kondisi bertipe bool.
 }

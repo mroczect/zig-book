@@ -6,7 +6,7 @@ Wrapping arithmetic adalah operasi integer yang melingkar kembali ketika hasilny
 
 ## Wrapping addition: `+%`
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {
@@ -21,7 +21,7 @@ Hasilnya `0` karena nilai unsigned 8-bit berputar setelah `255`.
 
 ## Wrapping subtraction: `-%`
 
-```zig
+```c
 const value: u8 = 0;
 const result = value -% 1;
 ```
@@ -30,7 +30,7 @@ Hasilnya `255`.
 
 ## Wrapping multiplication: `*%`
 
-```zig
+```c
 const value: u8 = 200;
 const result = value *% 2;
 ```
@@ -41,7 +41,7 @@ Hasilnya `144`, yaitu bagian bit yang tersisa pada lebar `u8`.
 
 Operator unary wrapping negation menggunakan bentuk `-%` sebelum operand.
 
-```zig
+```c
 const value: i8 = -128;
 const result = -%value;
 ```

@@ -15,7 +15,7 @@ Operator utama:
 
 ## AND (`&`)
 
-```zig
+```c
 const a: u8 = 0b1100;
 const b: u8 = 0b1010;
 const result = a & b; // 0b1000
@@ -23,7 +23,7 @@ const result = a & b; // 0b1000
 
 ## OR (`|`)
 
-```zig
+```c
 const a: u8 = 0b1100;
 const b: u8 = 0b1010;
 const result = a | b; // 0b1110
@@ -31,7 +31,7 @@ const result = a | b; // 0b1110
 
 ## XOR (`^`)
 
-```zig
+```c
 const a: u8 = 0b1100;
 const b: u8 = 0b1010;
 const result = a ^ b; // 0b0110
@@ -39,7 +39,7 @@ const result = a ^ b; // 0b0110
 
 ## NOT (`~`)
 
-```zig
+```c
 const value: u8 = 0b1010_1111;
 const result = ~value; // 0b0101_0000
 ```
@@ -50,7 +50,7 @@ Hasil `~` bergantung pada lebar tipe operand. Itulah sebabnya tipe eksplisit ber
 
 Bit mask adalah nilai integer yang digunakan untuk memeriksa, mengaktifkan, mematikan, atau membalik bit tertentu.
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {
@@ -69,7 +69,7 @@ pub fn main() void {
 
 ## Pola umum
 
-```zig
+```c
 // Set bit
 value |= mask;
 

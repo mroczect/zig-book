@@ -8,7 +8,7 @@ Zig menyediakan builtin dan standard library untuk mengetahui properti tipe inte
 
 Mengetahui tipe suatu ekspresi:
 
-```zig
+```c
 const value: u16 = 500;
 const ValueType = @TypeOf(value);
 ```
@@ -17,7 +17,7 @@ const ValueType = @TypeOf(value);
 
 Menghasilkan nama tipe sebagai string compile-time:
 
-```zig
+```c
 const name = @typeName(@TypeOf(value));
 ```
 
@@ -25,7 +25,7 @@ const name = @typeName(@TypeOf(value));
 
 Mengambil jumlah bit tipe dalam konteks bit-level:
 
-```zig
+```c
 const bits = @bitSizeOf(u24);
 ```
 
@@ -33,7 +33,7 @@ const bits = @bitSizeOf(u24);
 
 Mengambil ukuran tipe dalam byte untuk target saat ini:
 
-```zig
+```c
 const bytes = @sizeOf(u24);
 ```
 
@@ -43,7 +43,7 @@ Jangan menyamakan kedua hasil tersebut untuk tipe dengan lebar non-byte.
 
 Standard library menyediakan fungsi untuk batas integer:
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {
@@ -59,7 +59,7 @@ pub fn main() void {
 
 Builtin `@min` dan `@max` memilih nilai paling kecil atau paling besar dari argumennya.
 
-```zig
+```c
 const lower = @min(@as(i32, 10), 20);
 const higher = @max(@as(i32, 10), 20);
 ```
@@ -70,7 +70,7 @@ Builtin tersebut juga mendukung tipe lain yang didokumentasikan, termasuk float 
 
 Untuk integer signed, `@abs` menghasilkan unsigned integer dengan lebar bit yang sama. Ini memungkinkan nilai absolut dari signed minimum direpresentasikan pada unsigned type dengan lebar sama.
 
-```zig
+```c
 const value: i8 = -128;
 const magnitude: u8 = @abs(value); // 128
 ```

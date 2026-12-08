@@ -12,7 +12,7 @@ Banyak pecahan desimal tidak memiliki representasi biner berhingga.
 
 ## 2. Membandingkan hasil komputasi dengan `==`
 
-```zig
+```c
 const result = 0.1 + 0.2;
 const same = result == 0.3;
 ```

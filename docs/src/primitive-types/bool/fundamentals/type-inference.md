@@ -4,7 +4,7 @@ Zig dapat menyimpulkan tipe boolean berdasarkan ekspresi yang digunakan.
 
 ## Inferensi dari Literal
 
-```zig
+```c
 const enabled = true;
 const disabled = false;
 ```
@@ -13,7 +13,7 @@ Keduanya disimpulkan sebagai `bool`.
 
 ## Inferensi dari Perbandingan
 
-```zig
+```c
 const age: u8 = 21;
 const is_adult = age >= 18;
 ```
@@ -22,7 +22,7 @@ const is_adult = age >= 18;
 
 ## Memeriksa Tipe dengan `@TypeOf`
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {
@@ -40,13 +40,13 @@ Keduanya mencetak `bool`.
 
 Gunakan anotasi eksplisit ketika memperjelas maksud atau ketika konteks tipe tidak cukup jelas:
 
-```zig
+```c
 const is_valid: bool = input_length > 0;
 ```
 
 Type inference lebih ringkas ketika jenis ekspresi sudah jelas:
 
-```zig
+```c
 const is_valid = input_length > 0;
 ```
 

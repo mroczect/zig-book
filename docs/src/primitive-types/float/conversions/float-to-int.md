@@ -6,7 +6,7 @@ Float ke integer memerlukan keputusan tentang bagian pecahan. Zig menyediakan bu
 
 ## Gunakan konteks integer
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {

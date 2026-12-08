@@ -15,7 +15,7 @@ Float mendukung operator perbandingan:
 
 ## Perbandingan biasa
 
-```zig
+```c
 const a: f64 = 10.5;
 const b: f64 = 20.0;
 
@@ -29,7 +29,7 @@ Hasil operasi floating-point dapat memiliki rounding error.
 
 Contoh yang perlu diwaspadai:
 
-```zig
+```c
 const a: f64 = 0.1;
 const b: f64 = 0.2;
 const result = a + b;

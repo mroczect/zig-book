@@ -6,7 +6,7 @@ Boolean dapat diuji menggunakan test declaration Zig dan fungsi pada `std.testin
 
 `expect` menerima kondisi `bool` dan melaporkan kegagalan jika hasilnya `false`.
 
-```zig
+```c
 const std = @import("std");
 
 test "logical and" {
@@ -19,7 +19,7 @@ test "logical and" {
 
 Gunakan `expectEqual` ketika ingin membandingkan nilai aktual dan nilai yang diharapkan.
 
-```zig
+```c
 const std = @import("std");
 
 test "boolean equality" {
@@ -30,7 +30,7 @@ test "boolean equality" {
 
 ## Menguji Fungsi Predikat
 
-```zig
+```c
 const std = @import("std");
 
 fn isAdult(age: u8) bool {
@@ -48,7 +48,7 @@ test "adult boundary" {
 
 Uji kombinasi semua input untuk fungsi logika kecil:
 
-```zig
+```c
 const std = @import("std");
 
 fn canAccess(is_logged_in: bool, has_permission: bool) bool {

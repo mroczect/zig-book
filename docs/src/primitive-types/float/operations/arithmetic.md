@@ -14,7 +14,7 @@ Floating-point mendukung operasi aritmetika dasar.
 
 ## Addition
 
-```zig
+```c
 const a: f64 = 12.5;
 const b: f64 = 7.25;
 
@@ -23,7 +23,7 @@ const result = a + b;
 
 ## Subtraction
 
-```zig
+```c
 const a: f64 = 12.5;
 const b: f64 = 7.25;
 
@@ -32,7 +32,7 @@ const result = a - b;
 
 ## Multiplication
 
-```zig
+```c
 const width: f64 = 12.5;
 const height: f64 = 7.25;
 
@@ -41,7 +41,7 @@ const area = width * height;
 
 ## Division
 
-```zig
+```c
 const distance: f64 = 150.0;
 const duration: f64 = 2.5;
 
@@ -52,7 +52,7 @@ Pembagian float dapat menghasilkan pecahan. Perilaku pembagian nol perlu dipaham
 
 ## Compound assignment
 
-```zig
+```c
 var total: f64 = 10.0;
 
 total += 2.5;
@@ -63,7 +63,7 @@ total /= 2.0;
 
 ## Contoh lengkap
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {

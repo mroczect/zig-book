@@ -6,7 +6,7 @@ Zig menyediakan builtin matematika yang menerima floating-point. Builtin ini dap
 
 ## Akar kuadrat: `@sqrt`
 
-```zig
+```c
 const value: f64 = 81.0;
 const result = @sqrt(value); // 9.0
 ```
@@ -15,7 +15,7 @@ const result = @sqrt(value); // 9.0
 
 `@sin`, `@cos`, dan `@tan` menerima sudut dalam radian.
 
-```zig
+```c
 const angle: f64 = 0.0;
 
 const sine = @sin(angle);
@@ -27,7 +27,7 @@ Konversi derajat ke radian jika input aplikasi menggunakan derajat.
 
 ## Eksponensial
 
-```zig
+```c
 const natural_exponential = @exp(@as(f64, 1.0));
 const power_of_two = @exp2(@as(f64, 4.0));
 ```
@@ -37,7 +37,7 @@ const power_of_two = @exp2(@as(f64, 4.0));
 
 ## Logarithm
 
-```zig
+```c
 const natural_log = @log(@as(f64, 10.0));
 const binary_log = @log2(@as(f64, 8.0));
 const decimal_log = @log10(@as(f64, 100.0));
@@ -49,7 +49,7 @@ const decimal_log = @log10(@as(f64, 100.0));
 
 ## Contoh gabungan
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {

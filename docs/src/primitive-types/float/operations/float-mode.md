@@ -17,7 +17,7 @@ Untuk menjaga perilaku numerik yang sesuai strict semantics, jangan menambahkan 
 
 ## Optimized mode
 
-```zig
+```c
 @setFloatMode(.optimized);
 ```
 
@@ -34,7 +34,7 @@ Mode ini setara secara konsep dengan `-ffast-math` pada GCC.
 
 ## Contoh
 
-```zig
+```c
 const big: f64 = 1 << 40;
 
 export fn strictCalculation(x: f64) f64 {

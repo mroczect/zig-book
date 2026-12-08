@@ -6,7 +6,7 @@ Integer mendukung operasi aritmetika dasar: penjumlahan, pengurangan, perkalian,
 
 ## Addition
 
-```zig
+```c
 const a: u32 = 10;
 const b: u32 = 20;
 const result = a + b;
@@ -14,14 +14,14 @@ const result = a + b;
 
 Operator assignment:
 
-```zig
+```c
 var total: u32 = 10;
 total += 5;
 ```
 
 ## Subtraction
 
-```zig
+```c
 const a: i32 = 20;
 const b: i32 = 8;
 const result = a - b;
@@ -29,7 +29,7 @@ const result = a - b;
 
 Operator assignment:
 
-```zig
+```c
 var total: i32 = 20;
 total -= 5;
 ```
@@ -38,7 +38,7 @@ Signed integer cocok ketika hasil pengurangan dapat negatif.
 
 ## Multiplication
 
-```zig
+```c
 const width: u32 = 12;
 const height: u32 = 8;
 const area = width * height;
@@ -46,7 +46,7 @@ const area = width * height;
 
 Operator assignment:
 
-```zig
+```c
 var product: u32 = 4;
 product *= 3;
 ```
@@ -55,7 +55,7 @@ product *= 3;
 
 Negasi mengubah tanda nilai signed integer.
 
-```zig
+```c
 const value: i32 = 12;
 const negative = -value;
 ```
@@ -64,7 +64,7 @@ Negasi terhadap nilai minimum signed dapat overflow karena pasangan positifnya t
 
 ## Contoh lengkap
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {

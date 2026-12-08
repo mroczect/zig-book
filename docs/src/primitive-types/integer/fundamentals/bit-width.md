@@ -6,7 +6,7 @@ Bit width adalah jumlah bit yang digunakan untuk merepresentasikan nilai integer
 
 Contoh:
 
-```zig
+```c
 u8   // unsigned, 8 bit
 u16  // unsigned, 16 bit
 i32  // signed, 32 bit
@@ -19,7 +19,7 @@ Zig mendukung integer dengan lebar bit yang ditentukan programmer, bukan hanya k
 
 Contoh:
 
-```zig
+```c
 const a: u7 = 100;
 const b: i7 = -50;
 const c: u24 = 0xAB_CDEF;
@@ -32,7 +32,7 @@ Pola `uN` dan `iN` dapat digunakan dengan lebar bit yang didukung. Batas maksimu
 
 Builtin `@Int` membangun tipe integer berdasarkan signedness dan bit width.
 
-```zig
+```c
 const SmallUnsigned = @Int(.unsigned, 7);
 const SmallSigned = @Int(.signed, 13);
 
@@ -46,7 +46,7 @@ Gunakan pendekatan ini ketika lebar integer merupakan parameter compile-time.
 
 Bedakan dua builtin:
 
-```zig
+```c
 @bitSizeOf(T)
 @sizeOf(T)
 ```
@@ -56,7 +56,7 @@ Bedakan dua builtin:
 
 Contoh yang dijelaskan Zig Language Reference Master:
 
-```zig
+```c
 const logical_bits = @bitSizeOf(u24); // 24
 const storage_bytes = @sizeOf(u24);   // 4
 ```

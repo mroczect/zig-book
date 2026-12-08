@@ -10,7 +10,7 @@ Zig mendukung beberapa basis bilangan.
 
 Decimal adalah basis yang paling umum.
 
-```zig
+```c
 const decimal = 98222;
 const population = 280_000_000;
 ```
@@ -19,7 +19,7 @@ const population = 280_000_000;
 
 Gunakan prefix `0b`.
 
-```zig
+```c
 const flags = 0b1010;
 const mask = 0b1111_0000;
 ```
@@ -30,7 +30,7 @@ Binary berguna untuk melihat bit secara langsung.
 
 Gunakan prefix `0o`.
 
-```zig
+```c
 const permissions = 0o755;
 const octal_value = 0o17;
 ```
@@ -39,7 +39,7 @@ const octal_value = 0o17;
 
 Gunakan prefix `0x`.
 
-```zig
+```c
 const color = 0xFF_80_00;
 const address_like_value = 0xFF80_0000_0000_0000;
 ```
@@ -50,7 +50,7 @@ Huruf hexadecimal boleh ditulis dengan huruf kecil atau besar.
 
 Underscore dapat digunakan di antara digit untuk membuat angka lebih mudah dibaca.
 
-```zig
+```c
 const one_million = 1_000_000;
 const binary_mask = 0b1111_0000;
 const permissions = 0o7_5_5;
@@ -63,7 +63,7 @@ Underscore hanya pemisah visual. Ia tidak mengubah nilai angka.
 
 Integer literal pada awalnya bertipe `comptime_int`. Tipe target dapat ditentukan oleh konteks.
 
-```zig
+```c
 const byte: u8 = 255;
 const counter: i32 = 1_000;
 ```
@@ -72,7 +72,7 @@ Lihat [`comptime_int`](comptime-int.md) untuk penjelasan lengkap.
 
 ## Contoh penggunaan berbagai basis
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {

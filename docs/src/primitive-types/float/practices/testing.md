@@ -16,7 +16,7 @@ Dua nilai dianggap cukup dekat jika:
 
 Contoh:
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {
@@ -52,7 +52,7 @@ Kriteria umum:
 
 Contoh:
 
-```zig
+```c
 fn approxEqual(a: f64, b: f64, abs_tol: f64, rel_tol: f64) bool {
     const difference = @abs(a - b);
     const scale = @max(@abs(a), @abs(b));
@@ -66,7 +66,7 @@ Fungsi contoh ini mengasumsikan input finite dan bukan NaN. Tentukan penanganan 
 
 ## Test Zig
 
-```zig
+```c
 const std = @import("std");
 
 test "floating point result is close" {

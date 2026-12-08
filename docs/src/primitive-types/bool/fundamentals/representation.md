@@ -4,7 +4,7 @@ Secara konseptual, boolean memiliki satu bit informasi: dua kemungkinan nilai, `
 
 Zig menyediakan `@bitSizeOf` untuk mengetahui jumlah bit yang dibutuhkan sebuah tipe ketika menjadi field pada `bitpack struct` atau `bitpack union`.
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {

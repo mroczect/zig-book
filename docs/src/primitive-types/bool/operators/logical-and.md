@@ -13,7 +13,7 @@ Operator `and` menghasilkan `true` hanya ketika kedua operand bernilai `true`.
 
 ## Contoh Dasar
 
-```zig
+```c
 const is_logged_in = true;
 const has_permission = true;
 
@@ -24,7 +24,7 @@ const can_open_dashboard = is_logged_in and has_permission;
 
 ## Contoh Program
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {
@@ -39,7 +39,7 @@ pub fn main() void {
 
 ## Lebih dari Dua Kondisi
 
-```zig
+```c
 const is_logged_in = true;
 const has_permission = true;
 const account_is_active = false;

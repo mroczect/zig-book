@@ -8,7 +8,7 @@ Hexadecimal float menggunakan prefix `0x` dan exponent bertanda `p` atau `P`. Ex
 
 ## Contoh
 
-```zig
+```c
 const a = 0x1.0p+1; // 2.0
 const b = 0x1.8p+2; // 6.0
 const c = 0x1.0p-1; // 0.5
@@ -24,7 +24,7 @@ Penjelasan `0x1.8p+2`:
 
 ## Contoh dengan underscore
 
-```zig
+```c
 const value = 0x1234_5678.9ABC_CDEFp-10;
 ```
 

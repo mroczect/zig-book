@@ -10,13 +10,13 @@ Ukuran dan representasi `long double` ditentukan oleh platform dan ABI. Pada sat
 
 Karena itu, jangan mengasumsikan:
 
-```zig
+```c
 c_longdouble == f80
 ```
 
 atau:
 
-```zig
+```c
 c_longdouble == f128
 ```
 

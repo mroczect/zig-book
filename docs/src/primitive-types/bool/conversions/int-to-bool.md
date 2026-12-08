@@ -6,7 +6,7 @@ Jika ingin membuat boolean dari integer, tentukan arti kondisi yang dibutuhkan.
 
 ## Apakah Nilainya Bukan Nol?
 
-```zig
+```c
 const count: u32 = 12;
 const has_items: bool = count != 0;
 ```
@@ -15,7 +15,7 @@ const has_items: bool = count != 0;
 
 ## Apakah Nilainya Tepat Satu?
 
-```zig
+```c
 const status_code: u8 = 1;
 const is_enabled: bool = status_code == 1;
 ```
@@ -34,7 +34,7 @@ Zig meminta programmer menyatakan aturan tersebut secara eksplisit.
 
 ## Validasi Nilai 0 atau 1
 
-```zig
+```c
 const raw: u8 = 1;
 
 if (raw == 0 or raw == 1) {

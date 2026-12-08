@@ -36,7 +36,7 @@ Format float dengan precision terbatas harus menyimpan pendekatan nilai tersebut
 
 ## Contoh Zig
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {

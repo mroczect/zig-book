@@ -6,7 +6,7 @@
 
 ## Syntax
 
-```zig
+```c
 @floatCast(value)
 ```
 
@@ -14,7 +14,7 @@ Tipe tujuan diinferensikan dari konteks.
 
 ## Contoh f64 ke f32
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {
@@ -30,7 +30,7 @@ Konversi ke tipe yang lebih sempit dapat kehilangan precision karena tipe tujuan
 
 ## Contoh f32 ke f64
 
-```zig
+```c
 const source: f32 = 1.25;
 const destination: f64 = @floatCast(source);
 ```
@@ -45,7 +45,7 @@ Jangan menyamakan safe cast dengan jaminan bahwa digit desimal sumber akan tetap
 
 ## Tipe tujuan harus jelas
 
-```zig
+```c
 const source: f64 = 12.5;
 const target: f32 = @floatCast(source);
 ```

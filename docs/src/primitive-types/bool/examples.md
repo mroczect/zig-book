@@ -4,7 +4,7 @@ Kumpulan contoh ini merangkum penggunaan `bool` dalam program kecil.
 
 ## 1. Validasi Umur
 
-```zig
+```c
 const std = @import("std");
 
 fn isAdult(age: u8) bool {
@@ -19,7 +19,7 @@ pub fn main() void {
 
 ## 2. Validasi Akses
 
-```zig
+```c
 const std = @import("std");
 
 fn canAccess(is_logged_in: bool, has_permission: bool, account_active: bool) bool {
@@ -34,7 +34,7 @@ pub fn main() void {
 
 ## 3. Pilihan Alternatif
 
-```zig
+```c
 const has_card = false;
 const has_cash = true;
 const can_pay = has_card or has_cash;
@@ -42,21 +42,21 @@ const can_pay = has_card or has_cash;
 
 ## 4. Membalik Flag
 
-```zig
+```c
 var is_enabled = false;
 is_enabled = !is_enabled;
 ```
 
 ## 5. Boolean ke Bit
 
-```zig
+```c
 const is_ready: bool = true;
 const ready_bit: u1 = @intFromBool(is_ready);
 ```
 
 ## 6. Jumlah Flag Aktif
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {
@@ -73,7 +73,7 @@ pub fn main() void {
 
 ## 7. Hasil Perbandingan
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {
@@ -88,14 +88,14 @@ pub fn main() void {
 
 ## 8. Boolean pada `if` Expression
 
-```zig
+```c
 const has_discount = true;
 const price: u32 = if (has_discount) 80_000 else 100_000;
 ```
 
 ## 9. Fungsi Menghasilkan Boolean
 
-```zig
+```c
 fn isEven(value: u32) bool {
     return value % 2 == 0;
 }
@@ -103,7 +103,7 @@ fn isEven(value: u32) bool {
 
 ## 10. Menguji Semua Kombinasi AND
 
-```zig
+```c
 const std = @import("std");
 
 fn both(a: bool, b: bool) bool {

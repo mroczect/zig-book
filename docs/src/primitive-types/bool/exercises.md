@@ -54,7 +54,7 @@ Kerjakan latihan berikut dengan Zig Master. Usahakan menulis kode sendiri sebelu
 
 Buat fungsi berikut:
 
-```zig
+```c
 fn canAccess(
     is_authenticated: bool,
     has_permission: bool,

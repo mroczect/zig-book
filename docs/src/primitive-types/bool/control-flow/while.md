@@ -2,7 +2,7 @@
 
 `while` menggunakan kondisi bertipe `bool`. Perulangan berjalan selama kondisi bernilai `true`.
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {
@@ -26,7 +26,7 @@ Ekspresi `count < 3` menghasilkan `bool`.
 
 ## Boolean sebagai Flag Perulangan
 
-```zig
+```c
 var running = true;
 var steps: u8 = 0;
 
@@ -43,7 +43,7 @@ while (running) {
 
 ## Infinite Loop
 
-```zig
+```c
 while (true) {
     // Berjalan terus sampai break, return, atau kondisi lain mengakhiri alur.
     break;

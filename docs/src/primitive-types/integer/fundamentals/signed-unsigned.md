@@ -10,7 +10,7 @@ Unsigned integer hanya merepresentasikan nilai nol dan positif.
 
 Contoh tipe bawaan:
 
-```zig
+```c
 const a: u8 = 255;
 const b: u16 = 65_535;
 const c: u32 = 4_000_000_000;
@@ -26,7 +26,7 @@ Pola nama `uN`:
 
 Signed integer dapat merepresentasikan nilai negatif, nol, dan positif.
 
-```zig
+```c
 const a: i8 = -128;
 const b: i16 = -32_000;
 const c: i32 = 2_000_000;
@@ -75,7 +75,7 @@ Gunakan signed ketika nilai negatif merupakan bagian dari domain, misalnya:
 
 Pertimbangkan seluruh operasi. Misalnya, selisih dua angka non-negatif dapat menjadi negatif:
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {

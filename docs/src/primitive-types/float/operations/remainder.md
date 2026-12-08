@@ -16,7 +16,7 @@ Untuk signed atau floating-point operands, operator `%` memiliki batasan: operan
 
 ## Contoh integer sebagai ilustrasi perbedaan
 
-```zig
+```c
 const a: i32 = -5;
 const b: i32 = 3;
 
@@ -28,7 +28,7 @@ Builtin tersebut bersifat generic dan dapat digunakan pada tipe numerik yang did
 
 ## Contoh float
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {

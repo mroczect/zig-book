@@ -8,7 +8,7 @@ Tiga builtin ini berguna untuk memilih batas nilai dan memperoleh magnitudo.
 
 Mengembalikan nilai paling kecil dari dua atau lebih argumen yang kompatibel.
 
-```zig
+```c
 const smaller = @min(@as(f64, 10.5), 20.0);
 ```
 
@@ -16,7 +16,7 @@ const smaller = @min(@as(f64, 10.5), 20.0);
 
 Mengembalikan nilai paling besar dari dua atau lebih argumen yang kompatibel.
 
-```zig
+```c
 const larger = @max(@as(f64, 10.5), 20.0);
 ```
 
@@ -33,7 +33,7 @@ Jangan menyamakan perilaku ini dengan operator `<` atau `>` biasa.
 
 `@abs` menghasilkan nilai absolut/magnitudo.
 
-```zig
+```c
 const value: f64 = -12.5;
 const magnitude = @abs(value); // 12.5
 ```
@@ -44,7 +44,7 @@ Untuk integer, aturan tipe hasil berbeda: hasilnya unsigned integer dengan bit w
 
 ## Contoh
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {

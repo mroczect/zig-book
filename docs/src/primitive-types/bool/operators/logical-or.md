@@ -13,7 +13,7 @@ Operator `or` menghasilkan `true` jika setidaknya salah satu operand bernilai `t
 
 ## Contoh Dasar
 
-```zig
+```c
 const is_admin = false;
 const is_moderator = true;
 
@@ -24,7 +24,7 @@ Hasilnya `true`, karena salah satu kondisi terpenuhi.
 
 ## Contoh Program
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {
@@ -39,7 +39,7 @@ pub fn main() void {
 
 ## Lebih dari Dua Kondisi
 
-```zig
+```c
 const has_card = false;
 const has_cash = true;
 const has_digital_wallet = false;

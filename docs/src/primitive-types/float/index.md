@@ -8,7 +8,7 @@ Floating-point adalah tipe numerik yang digunakan untuk merepresentasikan bilang
 
 Contohnya:
 
-```zig
+```c
 const temperature: f32 = 36.5;
 const ratio: f64 = 0.125;
 const distance: f64 = 299_792_458.0;

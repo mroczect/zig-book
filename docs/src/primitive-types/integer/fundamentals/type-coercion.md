@@ -8,7 +8,7 @@ Untuk integer, literal sering kali dapat mengikuti tipe yang diberikan oleh kont
 
 ## Contextual coercion pada literal
 
-```zig
+```c
 const a: u8 = 10;
 const b: u16 = 500;
 const c: i32 = -20;
@@ -20,7 +20,7 @@ Tidak perlu memanggil `@intCast` untuk setiap literal karena compiler mengetahui
 
 `@as` melakukan type coercion dengan tipe tujuan eksplisit.
 
-```zig
+```c
 const value = @as(u16, 100);
 ```
 
@@ -28,7 +28,7 @@ const value = @as(u16, 100);
 
 Contoh yang tidak valid:
 
-```zig
+```c
 const too_large = @as(u8, 300);
 ```
 
@@ -40,7 +40,7 @@ Ketika sebuah operator menerima dua operand, Zig menentukan tipe hasil/operand b
 
 Contoh sederhana dengan tipe sama:
 
-```zig
+```c
 const a: u16 = 100;
 const b: u16 = 200;
 const sum = a + b;
@@ -48,7 +48,7 @@ const sum = a + b;
 
 Untuk operand dengan tipe berbeda, jangan menebak tipe yang akan dipilih. Periksa apakah coercion diizinkan. Bila maksud tipe perlu jelas, lakukan konversi eksplisit.
 
-```zig
+```c
 const small: u8 = 10;
 const large: u16 = 500;
 const sum: u16 = @as(u16, small) + large;
@@ -65,7 +65,7 @@ const sum: u16 = @as(u16, small) + large;
 
 Contoh:
 
-```zig
+```c
 const literal: u16 = @as(u16, 500);
 const source: u16 = 200;
 const destination: u8 = @intCast(source);

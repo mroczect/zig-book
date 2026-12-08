@@ -8,7 +8,7 @@ Tipe ini berbeda dari `u8`, `i32`, atau `u64` yang memiliki lebar bit tertentu.
 
 ## Integer literal menggunakan `comptime_int`
 
-```zig
+```c
 const value = 123;
 ```
 
@@ -16,7 +16,7 @@ Tanpa tipe target lain, tipe literal integer ini adalah `comptime_int`.
 
 Periksa menggunakan:
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {
@@ -29,7 +29,7 @@ pub fn main() void {
 
 Ketika konteks menentukan tipe tujuan, literal dapat dikonversi ke tipe tersebut selama nilainya dapat direpresentasikan.
 
-```zig
+```c
 const byte: u8 = 123;
 const signed: i32 = -123;
 ```
@@ -40,7 +40,7 @@ Tipe hasil masing-masing adalah `u8` dan `i32`.
 
 Contoh berikut tidak valid untuk variabel runtime:
 
-```zig
+```c
 pub fn main() void {
     var value = 1;
     value += 1;
@@ -51,7 +51,7 @@ Karena inferensi literal tersebut menghasilkan `comptime_int`, sedangkan `compti
 
 Tulis tipe eksplisit:
 
-```zig
+```c
 pub fn main() void {
     var value: u32 = 1;
     value += 1;
@@ -60,7 +60,7 @@ pub fn main() void {
 
 ## `const` dan `var`
 
-```zig
+```c
 const compile_time_value = 42;
 var runtime_value: u32 = 42;
 ```
@@ -75,7 +75,7 @@ Jangan membuat kesimpulan bahwa semua `const` selalu compile-time dalam semua ko
 
 ## Contoh operasi saat compile time
 
-```zig
+```c
 const result = 1_000 * 2 + 50;
 const number: u16 = result;
 ```

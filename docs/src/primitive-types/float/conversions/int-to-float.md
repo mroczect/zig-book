@@ -6,7 +6,7 @@
 
 ## Syntax
 
-```zig
+```c
 @floatFromInt(value)
 ```
 
@@ -14,7 +14,7 @@ Tipe hasil diinferensikan dari konteks.
 
 ## Contoh
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {
@@ -35,7 +35,7 @@ Floating-point memiliki precision significand yang terbatas. Ketika integer terl
 
 Contoh konsep:
 
-```zig
+```c
 const large_integer: u64 = 9_007_199_254_740_993;
 const approximate: f64 = @floatFromInt(large_integer);
 ```

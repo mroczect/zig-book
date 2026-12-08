@@ -11,7 +11,7 @@ Keduanya memiliki nilai numerik yang sama saat dibandingkan dengan `==`, tetapi 
 
 ## Membuat signed zero
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {
@@ -30,7 +30,7 @@ Perbandingan `positive_zero == negative_zero` bernilai true.
 
 Untuk `f32`, pola bit dapat diperiksa dengan `@bitCast` ke `u32` karena ukuran kedua tipe sama.
 
-```zig
+```c
 const positive_zero: f32 = 0.0;
 const negative_zero: f32 = -0.0;
 

@@ -11,7 +11,7 @@ Boolean merupakan tipe kondisi untuk percabangan dan perulangan.
 
 Kondisi `if` dan `while` harus berupa ekspresi bertipe `bool`.
 
-```zig
+```c
 const age: u8 = 20;
 
 if (age >= 18) {
@@ -23,7 +23,7 @@ Zig tidak menggunakan konsep implicit truthiness seperti beberapa bahasa lain. I
 
 Buat kondisi eksplisit:
 
-```zig
+```c
 if (count != 0) {
     // Ada item.
 }

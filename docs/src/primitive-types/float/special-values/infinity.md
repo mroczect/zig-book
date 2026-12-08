@@ -13,7 +13,7 @@ Ada dua bentuk:
 
 Zig tidak menyediakan literal `inf` langsung. Gunakan standard library:
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {

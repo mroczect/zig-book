@@ -10,7 +10,7 @@ Operator `%` merupakan remainder division. Untuk signed integer atau floating-po
 
 Contoh unsigned:
 
-```zig
+```c
 const remainder = 10 % 3; // 1
 ```
 
@@ -18,7 +18,7 @@ const remainder = 10 % 3; // 1
 
 `@rem(a, b)` menggunakan aturan remainder yang selaras dengan pembagian truncating. Tanda hasil mengikuti pembilang.
 
-```zig
+```c
 const result = @rem(-5, 3); // -2
 ```
 
@@ -32,7 +32,7 @@ Relasi yang berlaku:
 
 `@mod(a, b)` menghasilkan modulus yang mengikuti pembagian floor. Untuk penyebut positif, hasilnya tidak negatif.
 
-```zig
+```c
 const result = @mod(-5, 3); // 1
 ```
 
@@ -44,7 +44,7 @@ Relasi yang berlaku:
 
 ## Perbandingan nilai negatif
 
-```zig
+```c
 const rem = @rem(-5, 3); // -2
 const modulo = @mod(-5, 3); // 1
 ```

@@ -8,7 +8,7 @@ Nilai runtime harus memiliki tipe integer dengan lebar yang diketahui.
 
 ## Contoh nilai runtime
 
-```zig
+```c
 const std = @import("std");
 
 fn calculate(a: i32, b: i32) i32 {
@@ -39,7 +39,7 @@ Nilai parameter `a` dan `b` diketahui ketika fungsi dijalankan, sehingga operasi
 
 ## Overflow pada runtime
 
-```zig
+```c
 pub fn main() void {
     var value: u8 = 255;
     value += 1;

@@ -38,7 +38,7 @@ Contohnya, `f80` dan `f128` memiliki exponent field 15-bit pada format yang dije
 
 Jarak antara dua nilai representable bertambah ketika magnitudo nilai bertambah. Akibatnya, menambahkan bilangan kecil ke bilangan sangat besar mungkin tidak mengubah nilai yang tersimpan.
 
-```zig
+```c
 const large: f64 = 1.0e20;
 const result = large + 1.0;
 

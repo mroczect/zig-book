@@ -23,7 +23,7 @@ Lebar bit keduanya tidak harus sama pada semua target.
 
 Contoh:
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {

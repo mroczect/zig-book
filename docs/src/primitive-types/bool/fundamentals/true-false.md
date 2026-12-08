@@ -11,14 +11,14 @@ Keduanya merupakan nilai primitif Zig.
 
 ## Deklarasi Eksplisit
 
-```zig
+```c
 const is_open: bool = true;
 const is_closed: bool = false;
 ```
 
 ## Deklarasi dengan Type Inference
 
-```zig
+```c
 const is_open = true;
 const is_closed = false;
 ```
@@ -27,7 +27,7 @@ Compiler menyimpulkan kedua variabel bertipe `bool`.
 
 ## Mengubah Nilai Mutable
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {
@@ -54,7 +54,7 @@ Gunakan `var` hanya ketika binding memang akan diubah. Jika nilainya tidak berub
 
 Boolean tidak harus ditulis langsung sebagai literal. Banyak operasi menghasilkan boolean:
 
-```zig
+```c
 const has_items = items_count > 0;
 const passwords_match = password == confirmation;
 const is_valid = age >= 18;

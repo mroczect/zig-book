@@ -6,7 +6,7 @@
 
 ## Sintaks
 
-```zig
+```c
 @bitCast(value)
 ```
 
@@ -16,7 +16,7 @@ Tipe tujuan diinferensikan dari konteks.
 
 Ukuran sumber dan tujuan harus sama:
 
-```zig
+```c
 @sizeOf(@TypeOf(value)) == @sizeOf(DestinationType)
 ```
 
@@ -24,7 +24,7 @@ Ukuran sumber dan tujuan harus sama:
 
 ## Contoh signed ke unsigned
 
-```zig
+```c
 const signed: i8 = -1;
 const bits: u8 = @bitCast(signed);
 ```
@@ -33,7 +33,7 @@ Pola two's-complement `1111_1111` ditafsirkan sebagai `255` ketika dibaca sebaga
 
 ## Contoh unsigned ke signed
 
-```zig
+```c
 const bits: u8 = 0b1111_1111;
 const signed: i8 = @bitCast(bits);
 ```

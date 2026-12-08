@@ -8,7 +8,7 @@ NaN adalah singkatan dari *Not a Number*. NaN digunakan untuk mewakili hasil flo
 
 Zig tidak menyediakan syntax literal khusus untuk NaN. Gunakan standard library:
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {
@@ -22,7 +22,7 @@ pub fn main() void {
 
 NaN memiliki perilaku perbandingan khusus:
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {

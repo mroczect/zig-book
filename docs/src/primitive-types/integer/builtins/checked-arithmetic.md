@@ -20,7 +20,7 @@ Hasilnya berupa tuple dengan dua elemen:
 
 ## Contoh `@addWithOverflow`
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {

@@ -11,7 +11,7 @@ Boolean dapat dibandingkan menggunakan `==` dan `!=`.
 
 Contoh:
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {
@@ -27,7 +27,7 @@ pub fn main() void {
 
 `a == b` memeriksa apakah dua nilai sama. `a and b` memeriksa apakah keduanya benar.
 
-```zig
+```c
 const a = true;
 const b = false;
 
@@ -43,7 +43,7 @@ Operator urutan seperti `<`, `>`, `<=`, dan `>=` tidak berlaku untuk `bool`.
 
 Kode seperti ini tidak valid:
 
-```zig
+```c
 const result = true > false;
 ```
 

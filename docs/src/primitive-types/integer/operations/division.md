@@ -8,7 +8,7 @@ Pembagian integer menghasilkan nilai integer. Bagian pecahan tidak disimpan.
 
 Contoh sederhana:
 
-```zig
+```c
 const quotient = 20 / 5;
 ```
 
@@ -18,7 +18,7 @@ Untuk signed integer, operator `/` dibatasi: operand harus diketahui saat compil
 
 `@divTrunc(a, b)` membulatkan hasil menuju nol.
 
-```zig
+```c
 const result = @divTrunc(-7, 3); // -2
 ```
 
@@ -26,7 +26,7 @@ const result = @divTrunc(-7, 3); // -2
 
 `@divFloor(a, b)` membulatkan menuju negative infinity.
 
-```zig
+```c
 const result = @divFloor(-7, 3); // -3
 ```
 
@@ -34,7 +34,7 @@ const result = @divFloor(-7, 3); // -3
 
 `@divCeil(a, b)` membulatkan menuju positive infinity.
 
-```zig
+```c
 const result = @divCeil(-7, 3); // -2
 ```
 
@@ -42,7 +42,7 @@ const result = @divCeil(-7, 3); // -2
 
 `@divExact(a, b)` digunakan ketika pembagian dijamin tepat. Pemanggil menjamin bahwa penyebut bukan nol dan hasil pembagian truncating dikalikan kembali dengan penyebut menghasilkan pembilang.
 
-```zig
+```c
 const result = @divExact(21, 3); // 7
 ```
 
@@ -64,7 +64,7 @@ Penyebut `0` tidak valid. Pembagian signed minimum dengan `-1` juga dapat overfl
 
 Contoh minimum `i8`:
 
-```zig
+```c
 const min_value: i8 = -128;
 // min_value / -1 tidak dapat direpresentasikan dalam i8.
 ```

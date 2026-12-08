@@ -2,7 +2,7 @@
 
 Builtin `@intFromBool` mengubah nilai boolean menjadi integer `u1`.
 
-```zig
+```c
 @intFromBool(value: bool) u1
 ```
 
@@ -15,7 +15,7 @@ Aturannya:
 
 ## Contoh
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {
@@ -39,7 +39,7 @@ failed: 0
 
 ## Menggunakan Hasil untuk Integer yang Lebih Lebar
 
-```zig
+```c
 const enabled: bool = true;
 const enabled_byte: u8 = @intFromBool(enabled);
 ```

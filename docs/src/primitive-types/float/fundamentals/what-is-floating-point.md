@@ -6,7 +6,7 @@ Floating-point adalah cara merepresentasikan bilangan real menggunakan jumlah bi
 
 Contoh:
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {

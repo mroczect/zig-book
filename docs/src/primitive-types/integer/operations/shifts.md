@@ -8,7 +8,7 @@ Bit shifting menggeser posisi bit di dalam integer.
 
 Left shift menggeser bit ke kiri dan memasukkan nol pada sisi least-significant bit.
 
-```zig
+```c
 const value: u8 = 0b0000_0011;
 const result = value << 2; // 0b0000_1100
 ```
@@ -22,7 +22,7 @@ Perilaku right shift bergantung pada signedness operand kiri:
 - unsigned: logical right shift, bit nol dimasukkan dari sisi paling signifikan;
 - signed: arithmetic right shift, bit paling signifikan diperluas sesuai sign bit.
 
-```zig
+```c
 const unsigned_value: u8 = 0b1000_0000;
 const unsigned_result = unsigned_value >> 2;
 
@@ -38,7 +38,7 @@ Operand shift harus compile-time known atau memiliki tipe dengan jumlah bit yang
 
 Contoh shift dengan jumlah compile-time:
 
-```zig
+```c
 const value: u8 = 1;
 const result = value << 3;
 ```
@@ -47,7 +47,7 @@ const result = value << 3;
 
 Zig juga menyediakan left shift saturating:
 
-```zig
+```c
 const value: u8 = 1;
 const result = value <<| 8; // 255
 ```

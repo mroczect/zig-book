@@ -9,7 +9,7 @@ Operator `!` membalik nilai boolean.
 
 Contoh:
 
-```zig
+```c
 const std = @import("std");
 
 pub fn main() void {
@@ -30,7 +30,7 @@ Logged out: false
 
 ## Negasi pada Variabel Mutable
 
-```zig
+```c
 var enabled = false;
 enabled = !enabled;
 ```
@@ -41,14 +41,14 @@ Setelah assignment, `enabled` menjadi `true`.
 
 `!` adalah logical NOT untuk boolean. Operator `~` merupakan bitwise complement untuk integer. Jangan menukar kedua operator tersebut.
 
-```zig
+```c
 const is_valid = !is_empty;
 const inverted_bits = ~@as(u8, 0b0000_1111);
 ```
 
 ## Double Negation
 
-```zig
+```c
 !!value
 ```
 
