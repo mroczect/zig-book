@@ -28,10 +28,10 @@ Pola bit tersebut merupakan representasi IEEE 754 binary32 untuk `1.0`.
 
 ## `@bitCast` vs `@floatCast`
 
-| Builtin | Tujuan |
-|---|---|
-| `@floatCast` | Mengonversi nilai numerik ke tipe float lain |
-| `@bitCast` | Mempertahankan pola bit dan mengubah cara bit ditafsirkan |
+| Builtin      | Tujuan                                                    |
+| ------------ | --------------------------------------------------------- |
+| `@floatCast` | Mengonversi nilai numerik ke tipe float lain              |
+| `@bitCast`   | Mempertahankan pola bit dan mengubah cara bit ditafsirkan |
 
 Contoh:
 

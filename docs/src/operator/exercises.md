@@ -1,6 +1,6 @@
 # Operator Exercises
 
-[← Kembali ke Operator](index.md)
+[← Kembali ke Operator][1]
 
 Kerjakan latihan dengan memprediksi hasil terlebih dahulu, lalu validasi dengan compiler Zig. Untuk setiap operasi integer, perhatikan tipe operand dan kemungkinan overflow.
 
@@ -13,47 +13,47 @@ Kerjakan latihan dengan memprediksi hasil terlebih dahulu, lalu validasi dengan 
 
 ## Level 2 — Pembagian
 
-5. Bandingkan `@divTrunc(-10, 3)`, `@divFloor(-10, 3)`, dan `@divCeil(-10, 3)`.
-6. Gunakan `@divExact` pada dua nilai yang hasil baginya eksak.
-7. Buat fungsi pembagian yang menangani denominator nol.
-8. Jelaskan batasan `/` pada signed integer runtime.
+1. Bandingkan `@divTrunc(-10, 3)`, `@divFloor(-10, 3)`, dan `@divCeil(-10, 3)`.
+2. Gunakan `@divExact` pada dua nilai yang hasil baginya eksak.
+3. Buat fungsi pembagian yang menangani denominator nol.
+4. Jelaskan batasan `/` pada signed integer runtime.
 
 ## Level 3 — Remainder dan overflow
 
-9. Bandingkan `@rem(-10, 3)` dan `@mod(-10, 3)`.
-10. Buat overflow `u8` menggunakan `+` dan periksa perilaku pada build dengan safety.
-11. Perbaiki contoh tersebut menggunakan `+%` dan `+|`.
-12. Gunakan `@addWithOverflow` dan periksa bit overflow.
+1. Bandingkan `@rem(-10, 3)` dan `@mod(-10, 3)`.
+2. Buat overflow `u8` menggunakan `+` dan periksa perilaku pada build dengan safety.
+3. Perbaiki contoh tersebut menggunakan `+%` dan `+|`.
+4. Gunakan `@addWithOverflow` dan periksa bit overflow.
 
 ## Level 4 — Logika
 
-13. Gunakan `and`, `or`, dan `!` pada kondisi boolean.
-14. Buat guard optional menggunakan short-circuit.
-15. Buat guard pembagi nol dengan `and`.
-16. Jelaskan mengapa integer tidak otomatis dianggap boolean.
+1.  Gunakan `and`, `or`, dan `!` pada kondisi boolean.
+2.  Buat guard optional menggunakan short-circuit.
+3.  Buat guard pembagi nol dengan `and`.
+4.  Jelaskan mengapa integer tidak otomatis dianggap boolean.
 
 ## Level 5 — Bitwise dan shift
 
-17. Lakukan AND, OR, XOR, dan NOT pada dua nilai `u8`.
-18. Buat tiga bit flag, set flag dengan `|=`, dan periksa dengan `&`.
-19. Hapus satu flag menggunakan mask.
-20. Geser nilai `u8` ke kiri dan kanan dengan shift amount `u3`.
-21. Bandingkan `<<`, `<<|`, `@shlExact`, dan `@shlWithOverflow`.
+1.  Lakukan AND, OR, XOR, dan NOT pada dua nilai `u8`.
+2.  Buat tiga bit flag, set flag dengan `|=`, dan periksa dengan `&`.
+3.  Hapus satu flag menggunakan mask.
+4.  Geser nilai `u8` ke kiri dan kanan dengan shift amount `u3`.
+5.  Bandingkan `<<`, `<<|`, `@shlExact`, dan `@shlWithOverflow`.
 
 ## Level 6 — Special expressions
 
-22. Gabungkan dua array dengan `++`.
-23. Buat pola berulang menggunakan concatenation compile-time.
-24. Unwrap optional dengan `.?`, lalu bandingkan dengan `orelse`.
-25. Buat fungsi yang meneruskan error menggunakan `try`.
-26. Tangani error menggunakan `catch |err|`.
-27. Gabungkan dua error set menggunakan `||`.
+1.  Gabungkan dua array dengan `++`.
+2.  Buat pola berulang menggunakan concatenation compile-time.
+3.  Unwrap optional dengan `.?`, lalu bandingkan dengan `orelse`.
+4.  Buat fungsi yang meneruskan error menggunakan `try`.
+5.  Tangani error menggunakan `catch |err|`.
+6.  Gabungkan dua error set menggunakan `||`.
 
 ## Level 7 — Kombinasi
 
-28. Buat kalkulasi indeks siklik untuk rentang positif dengan `@mod`.
-29. Buat parser bilangan yang mengembalikan error union.
-30. Buat permission byte menggunakan bit flags.
+1.  Buat kalkulasi indeks siklik untuk rentang positif dengan `@mod`.
+2.  Buat parser bilangan yang mengembalikan error union.
+3.  Buat permission byte menggunakan bit flags.
 
 ## Challenge — Kalkulator integer
 
@@ -68,3 +68,7 @@ Buat program yang:
 - menampilkan hasil atau pesan error.
 
 Tuliskan alasan pemilihan tipe integer dan kebijakan overflow pada komentar singkat.
+
+# References
+
+[1]: index.md

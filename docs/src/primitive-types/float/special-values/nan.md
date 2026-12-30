@@ -2,7 +2,7 @@
 
 [← Kembali ke Special Values](index.md)
 
-NaN adalah singkatan dari *Not a Number*. NaN digunakan untuk mewakili hasil floating-point yang bukan bilangan biasa.
+NaN adalah singkatan dari _Not a Number_. NaN digunakan untuk mewakili hasil floating-point yang bukan bilangan biasa.
 
 ## Membuat NaN
 

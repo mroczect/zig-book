@@ -4,12 +4,12 @@ Operator `or` menghasilkan `true` jika setidaknya salah satu operand bernilai `t
 
 ## Truth Table
 
-| A | B | `A or B` |
-|---|---|---|
-| false | false | false |
-| false | true | true |
-| true | false | true |
-| true | true | true |
+| A     | B     | `A or B` |
+| ----- | ----- | -------- |
+| false | false | false    |
+| false | true  | true     |
+| true  | false | true     |
+| true  | true  | true     |
 
 ## Contoh Dasar
 

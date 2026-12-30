@@ -75,10 +75,10 @@ Jika tipe perlu eksplisit, gunakan anotasi atau `@as` pada salah satu operand.
 
 ## Ringkasan
 
-| Operator | Makna | Tipe utama |
-|---|---|---|
-| `+` | Penjumlahan | Integer, float |
-| `-` | Pengurangan | Integer, float |
-| `-x` | Negasi | Integer, float |
-| `*` | Perkalian | Integer, float |
-| `/` | Pembagian | Integer dengan batasan, float |
+| Operator | Makna       | Tipe utama                    |
+| -------- | ----------- | ----------------------------- |
+| `+`      | Penjumlahan | Integer, float                |
+| `-`      | Pengurangan | Integer, float                |
+| `-x`     | Negasi      | Integer, float                |
+| `*`      | Perkalian   | Integer, float                |
+| `/`      | Pembagian   | Integer dengan batasan, float |

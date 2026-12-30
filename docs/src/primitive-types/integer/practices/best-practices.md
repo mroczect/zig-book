@@ -38,12 +38,12 @@ Jangan memilih salah satunya secara kebiasaan tanpa memikirkan makna data.
 
 ## 5. Gunakan cast yang sesuai
 
-| Tujuan | Gunakan |
-|---|---|
-| Coercion aman dan jelas | `@as` atau contextual coercion |
-| Mengubah integer sambil mempertahankan nilai | `@intCast` |
-| Membuang bit signifikan | `@truncate` |
-| Menafsirkan ulang pola bit dengan ukuran sama | `@bitCast` |
+| Tujuan                                        | Gunakan                        |
+| --------------------------------------------- | ------------------------------ |
+| Coercion aman dan jelas                       | `@as` atau contextual coercion |
+| Mengubah integer sambil mempertahankan nilai  | `@intCast`                     |
+| Membuang bit signifikan                       | `@truncate`                    |
+| Menafsirkan ulang pola bit dengan ukuran sama | `@bitCast`                     |
 
 ## 6. Validasi sebelum mempersempit nilai eksternal
 

@@ -57,13 +57,13 @@ pub fn main() void {
 
 Pilih sesuai kebutuhan:
 
-| Kebutuhan | Pilihan |
-|---|---|
-| Overflow seharusnya menunjukkan bug | Operasi biasa dengan runtime safety checks |
-| Hasil harus wrap | `+%`, `-%`, `*%` |
-| Hasil harus berhenti pada batas tipe | `+|`, `-|`, `*|` |
-| Perlu mengetahui apakah overflow terjadi | `@addWithOverflow`, `@subWithOverflow`, `@mulWithOverflow` |
-| Menginginkan error union dari standard library | Fungsi terkait di `std.math`, misalnya `std.math.add` |
+| Kebutuhan                                      | Pilihan                                                    |
+| ---------------------------------------------- | ---------------------------------------------------------- |
+| Overflow seharusnya menunjukkan bug            | Operasi biasa dengan runtime safety checks                 |
+| Hasil harus wrap                               | `+%`, `-%`, `*%`                                           |
+| Hasil harus berhenti pada batas tipe           | `+                                                         | `, `- | `, `* | `   |
+| Perlu mengetahui apakah overflow terjadi       | `@addWithOverflow`, `@subWithOverflow`, `@mulWithOverflow` |
+| Menginginkan error union dari standard library | Fungsi terkait di `std.math`, misalnya `std.math.add`      |
 
 ## Tips
 

@@ -30,12 +30,12 @@ Nilai parameter `a` dan `b` diketahui ketika fungsi dijalankan, sehingga operasi
 
 ## Perbedaan compile-time dan runtime
 
-| Compile-time | Runtime |
-|---|---|
-| Diketahui saat kompilasi | Diketahui saat program berjalan |
-| Dapat memakai `comptime_int` | Harus mempunyai tipe runtime berukuran tertentu |
+| Compile-time                                          | Runtime                                                  |
+| ----------------------------------------------------- | -------------------------------------------------------- |
+| Diketahui saat kompilasi                              | Diketahui saat program berjalan                          |
+| Dapat memakai `comptime_int`                          | Harus mempunyai tipe runtime berukuran tertentu          |
 | Kesalahan nilai yang diketahui dapat ditolak compiler | Beberapa kesalahan bergantung pada runtime safety checks |
-| Dapat dievaluasi ketika compile time diwajibkan | Dieksekusi ketika program berjalan |
+| Dapat dievaluasi ketika compile time diwajibkan       | Dieksekusi ketika program berjalan                       |
 
 ## Overflow pada runtime
 

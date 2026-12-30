@@ -2,9 +2,9 @@
 
 Zig menyediakan dua nilai literal untuk tipe boolean:
 
-| Literal | Makna |
-|---|---|
-| `true` | Kondisi benar atau terpenuhi |
+| Literal | Makna                              |
+| ------- | ---------------------------------- |
+| `true`  | Kondisi benar atau terpenuhi       |
 | `false` | Kondisi salah atau tidak terpenuhi |
 
 Keduanya merupakan nilai primitif Zig.

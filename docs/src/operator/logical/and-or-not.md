@@ -47,10 +47,10 @@ if (count != 0) {
 
 ## Logical vs bitwise
 
-| Operator | Jenis | Penggunaan |
-|---|---|---|
-| `and`, `or`, `!` | Logika | Boolean scalar |
-| `&`, `|`, `^`, `~` | Bitwise | Integer |
+| Operator         | Jenis       | Penggunaan     |
+| ---------------- | ----------- | -------------- |
+| `and`, `or`, `!` | Logika      | Boolean scalar |
+| `&`, `           | `, `^`, `~` | Bitwise        | Integer |
 
 Vektor boolean memiliki aturan operasi element-wise tersendiri. `and` dan `or` tidak digunakan pada vector bool karena keduanya mengatur control flow; gunakan operasi vector yang sesuai.
 

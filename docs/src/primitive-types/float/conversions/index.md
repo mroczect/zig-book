@@ -14,11 +14,11 @@ Bagian ini menjelaskan konversi antara tipe float, integer, dan representasi bit
 
 ## Perbedaan tujuan konversi
 
-| Operasi | Tujuan |
-|---|---|
-| `@floatCast` | Mengubah satu tipe float ke tipe float lain |
-| `@floatFromInt` | Mengubah integer menjadi float terdekat |
+| Operasi                               | Tujuan                                                                      |
+| ------------------------------------- | --------------------------------------------------------------------------- |
+| `@floatCast`                          | Mengubah satu tipe float ke tipe float lain                                 |
+| `@floatFromInt`                       | Mengubah integer menjadi float terdekat                                     |
 | `@trunc`, `@floor`, `@ceil`, `@round` | Menghasilkan nilai hasil pembulatan; dapat dikontekstualkan ke tipe integer |
-| `@bitCast` | Menafsirkan ulang bit pattern dengan ukuran sama |
+| `@bitCast`                            | Menafsirkan ulang bit pattern dengan ukuran sama                            |
 
 Jangan mencampur konversi numerik dengan reinterpretasi bit.

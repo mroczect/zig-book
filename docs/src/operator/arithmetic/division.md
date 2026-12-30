@@ -72,12 +72,12 @@ Jangan gunakan `@divExact` untuk pembagian yang mungkin memiliki remainder.
 
 Untuk `a = -10` dan `b = 3`:
 
-| Operasi | Hasil | Aturan |
-|---|---:|---|
-| `@divTrunc(a, b)` | `-3` | Menuju nol |
-| `@divFloor(a, b)` | `-4` | Menuju negatif tak hingga |
-| `@divCeil(a, b)` | `-3` | Menuju positif tak hingga |
-| `@divExact(a, b)` | Illegal Behavior | Hanya jika hasil eksak |
+| Operasi           |            Hasil | Aturan                    |
+| ----------------- | ---------------: | ------------------------- |
+| `@divTrunc(a, b)` |             `-3` | Menuju nol                |
+| `@divFloor(a, b)` |             `-4` | Menuju negatif tak hingga |
+| `@divCeil(a, b)`  |             `-3` | Menuju positif tak hingga |
+| `@divExact(a, b)` | Illegal Behavior | Hanya jika hasil eksak    |
 
 ## Pembagian dengan nol dan overflow
 

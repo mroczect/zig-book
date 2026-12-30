@@ -32,10 +32,10 @@ Underscore membantu keterbacaan dan tidak mengubah nilai.
 
 ## Bedanya `e` dan `p`
 
-| Notasi | Basis eksponen |
-|---|---|
-| `1.25e2` | Pangkat 10 |
-| `0x1.4p2` | Pangkat 2 |
+| Notasi    | Basis eksponen |
+| --------- | -------------- |
+| `1.25e2`  | Pangkat 10     |
+| `0x1.4p2` | Pangkat 2      |
 
 ## Kapan berguna?
 

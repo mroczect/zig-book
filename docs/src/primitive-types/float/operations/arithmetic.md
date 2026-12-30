@@ -4,13 +4,13 @@
 
 Floating-point mendukung operasi aritmetika dasar.
 
-| Operator | Operasi | Contoh |
-|---|---|---|
-| `+` | Penjumlahan | `a + b` |
-| `-` | Pengurangan | `a - b` |
-| `*` | Perkalian | `a * b` |
-| `/` | Pembagian | `a / b` |
-| `-x` | Negasi | `-value` |
+| Operator | Operasi     | Contoh   |
+| -------- | ----------- | -------- |
+| `+`      | Penjumlahan | `a + b`  |
+| `-`      | Pengurangan | `a - b`  |
+| `*`      | Perkalian   | `a * b`  |
+| `/`      | Pembagian   | `a / b`  |
+| `-x`     | Negasi      | `-value` |
 
 ## Addition
 

@@ -36,10 +36,10 @@ Hasilnya `255`.
 ## Assignment variants
 
 | Operasi | Assignment |
-|---|---|
-| `a +| b` | `a +|= b` |
-| `a -| b` | `a -|= b` |
-| `a *| b` | `a *|= b` |
+| ------- | ---------- |
+| `a +    | b`         | `a + | = b` |
+| `a -    | b`         | `a - | = b` |
+| `a *    | b`         | `a * | = b` |
 
 ## Contoh program
 
@@ -67,11 +67,11 @@ Output:
 
 ## Wrapping vs saturating
 
-| Input | Wrapping | Saturating |
-|---|---:|---:|
-| `u8(255) + 1` | 0 | 255 |
-| `u8(0) - 1` | 255 | 0 |
-| `u8(200) * 2` | 144 | 255 |
+| Input         | Wrapping | Saturating |
+| ------------- | -------: | ---------: |
+| `u8(255) + 1` |        0 |        255 |
+| `u8(0) - 1`   |      255 |          0 |
+| `u8(200) * 2` |      144 |        255 |
 
 ## Kapan digunakan?
 

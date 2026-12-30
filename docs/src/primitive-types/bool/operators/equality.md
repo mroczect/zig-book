@@ -2,11 +2,11 @@
 
 Boolean dapat dibandingkan menggunakan `==` dan `!=`.
 
-| Ekspresi | Hasil |
-|---|---|
-| `true == true` | `true` |
-| `true == false` | `false` |
-| `false != true` | `true` |
+| Ekspresi         | Hasil   |
+| ---------------- | ------- |
+| `true == true`   | `true`  |
+| `true == false`  | `false` |
+| `false != true`  | `true`  |
 | `false != false` | `false` |
 
 Contoh:

@@ -4,14 +4,14 @@
 
 Float mendukung operator perbandingan:
 
-| Operator | Makna |
-|---|---|
-| `==` | Sama dengan |
-| `!=` | Tidak sama dengan |
-| `<` | Lebih kecil |
-| `>` | Lebih besar |
-| `<=` | Lebih kecil atau sama |
-| `>=` | Lebih besar atau sama |
+| Operator | Makna                 |
+| -------- | --------------------- |
+| `==`     | Sama dengan           |
+| `!=`     | Tidak sama dengan     |
+| `<`      | Lebih kecil           |
+| `>`      | Lebih besar           |
+| `<=`     | Lebih kecil atau sama |
+| `>=`     | Lebih besar atau sama |
 
 ## Perbandingan biasa
 

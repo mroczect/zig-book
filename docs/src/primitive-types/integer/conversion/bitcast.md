@@ -42,11 +42,11 @@ Pola bit yang sama ditafsirkan sebagai `-1` dalam `i8`.
 
 ## `@bitCast` bukan `@intCast`
 
-| Builtin | Yang dipertahankan |
-|---|---|
-| `@intCast` | Nilai numerik |
-| `@truncate` | Bit signifikan yang muat pada tipe tujuan |
-| `@bitCast` | Pola bit dengan ukuran sumber dan tujuan sama |
+| Builtin     | Yang dipertahankan                            |
+| ----------- | --------------------------------------------- |
+| `@intCast`  | Nilai numerik                                 |
+| `@truncate` | Bit signifikan yang muat pada tipe tujuan     |
+| `@bitCast`  | Pola bit dengan ukuran sumber dan tujuan sama |
 
 ## Kapan digunakan?
 

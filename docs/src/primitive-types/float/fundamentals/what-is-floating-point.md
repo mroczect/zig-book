@@ -22,12 +22,12 @@ pub fn main() void {
 
 Integer menyimpan nilai bulat dalam rentang diskret. Floating-point menyimpan nilai dengan skala eksponen sehingga dapat mencakup nilai sangat besar dan sangat kecil, tetapi jarak antar nilai yang dapat direpresentasikan tidak selalu sama.
 
-| Integer | Floating-point |
-|---|---|
-| Bilangan bulat | Bilangan dengan pecahan |
-| Nilai dalam rentang tipe direpresentasikan secara eksak | Banyak nilai real dibulatkan ke representasi terdekat |
-| Tidak memiliki NaN atau infinity | Memiliki representasi khusus seperti NaN dan infinity |
-| Overflow integer mengikuti aturan operasi integer Zig | Perilaku float mengikuti aturan floating-point dan float mode |
+| Integer                                                 | Floating-point                                                |
+| ------------------------------------------------------- | ------------------------------------------------------------- |
+| Bilangan bulat                                          | Bilangan dengan pecahan                                       |
+| Nilai dalam rentang tipe direpresentasikan secara eksak | Banyak nilai real dibulatkan ke representasi terdekat         |
+| Tidak memiliki NaN atau infinity                        | Memiliki representasi khusus seperti NaN dan infinity         |
+| Overflow integer mengikuti aturan operasi integer Zig   | Perilaku float mengikuti aturan floating-point dan float mode |
 
 ## Mengapa disebut floating-point?
 
@@ -37,7 +37,7 @@ Secara konseptual, sebuah nilai ditulis dalam bentuk:
 (-1)^{sign} \times significand \times base^{exponent}
 \]
 
-Pada format biner, basisnya adalah 2. Posisi titik biner dapat berubah mengikuti exponent, sehingga disebut *floating point*.
+Pada format biner, basisnya adalah 2. Posisi titik biner dapat berubah mengikuti exponent, sehingga disebut _floating point_.
 
 ## Kapan digunakan?
 

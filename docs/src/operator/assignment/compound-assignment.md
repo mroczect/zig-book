@@ -13,8 +13,8 @@ value = 20;
 
 ## Aritmetika
 
-| Bentuk | Makna |
-|---|---|
+| Bentuk   | Makna       |
+| -------- | ----------- |
 | `x += y` | `x = x + y` |
 | `x -= y` | `x = x - y` |
 | `x *= y` | `x = x * y` |
@@ -25,24 +25,24 @@ Operator dasar mempertahankan batasan integer division, remainder, dan overflow.
 
 ## Wrapping dan saturating
 
-| Bentuk | Makna |
-|---|---|
-| `x +%= y` | Wrapping addition |
-| `x -%= y` | Wrapping subtraction |
+| Bentuk    | Makna                   |
+| --------- | ----------------------- |
+| `x +%= y` | Wrapping addition       |
+| `x -%= y` | Wrapping subtraction    |
 | `x *%= y` | Wrapping multiplication |
-| `x +|= y` | Saturating addition |
-| `x -|= y` | Saturating subtraction |
-| `x *|= y` | Saturating multiplication |
-| `x <<|= y` | Saturating left shift |
+| `x +      | = y`                    | Saturating addition       |
+| `x -      | = y`                    | Saturating subtraction    |
+| `x *      | = y`                    | Saturating multiplication |
+| `x <<     | = y`                    | Saturating left shift     |
 
 ## Bitwise dan shift
 
-| Bentuk | Makna |
-|---|---|
-| `x &= y` | Bitwise AND |
-| `x |= y` | Bitwise OR |
-| `x ^= y` | Bitwise XOR |
-| `x <<= y` | Left shift |
+| Bentuk    | Makna       |
+| --------- | ----------- |
+| `x &= y`  | Bitwise AND |
+| `x        | = y`        | Bitwise OR |
+| `x ^= y`  | Bitwise XOR |
+| `x <<= y` | Left shift  |
 | `x >>= y` | Right shift |
 
 ## Contoh

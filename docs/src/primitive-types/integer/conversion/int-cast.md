@@ -51,11 +51,11 @@ Periksa rentang terlebih dahulu jika nilai dapat negatif.
 
 Jika tujuanmu sengaja membuang bit yang lebih tinggi, gunakan [`@truncate`](truncate.md), bukan `@intCast`.
 
-| Builtin | Maksud |
-|---|---|
-| `@intCast` | Pertahankan nilai numerik; harus muat |
-| `@truncate` | Ambil bit signifikan yang muat pada tipe tujuan |
-| `@bitCast` | Pertahankan pola bit dengan ukuran sumber dan tujuan sama |
+| Builtin     | Maksud                                                    |
+| ----------- | --------------------------------------------------------- |
+| `@intCast`  | Pertahankan nilai numerik; harus muat                     |
+| `@truncate` | Ambil bit signifikan yang muat pada tipe tujuan           |
+| `@bitCast`  | Pertahankan pola bit dengan ukuran sumber dan tujuan sama |
 
 ## Tips
 

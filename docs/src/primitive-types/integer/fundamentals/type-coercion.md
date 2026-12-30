@@ -56,12 +56,12 @@ const sum: u16 = @as(u16, small) + large;
 
 ## Perbedaan `@as` dan `@intCast`
 
-| Fitur | `@as(T, value)` | `@intCast(value)` |
-|---|---|---|
-| Fungsi | Type coercion | Konversi integer-ke-integer |
-| Tipe tujuan | Ditulis sebagai argumen pertama | Diambil dari result type/context |
-| Validasi | Hanya coercion yang diizinkan | Memastikan nilai muat; out-of-range adalah safety-checked illegal behavior |
-| Kegunaan | Menyatakan tipe dalam ekspresi | Mempersempit atau mengubah integer runtime setelah memastikan range |
+| Fitur       | `@as(T, value)`                 | `@intCast(value)`                                                          |
+| ----------- | ------------------------------- | -------------------------------------------------------------------------- |
+| Fungsi      | Type coercion                   | Konversi integer-ke-integer                                                |
+| Tipe tujuan | Ditulis sebagai argumen pertama | Diambil dari result type/context                                           |
+| Validasi    | Hanya coercion yang diizinkan   | Memastikan nilai muat; out-of-range adalah safety-checked illegal behavior |
+| Kegunaan    | Menyatakan tipe dalam ekspresi  | Mempersempit atau mengubah integer runtime setelah memastikan range        |
 
 Contoh:
 

@@ -6,12 +6,12 @@ Saturating arithmetic membatasi hasil operasi integer pada batas tipe. Hasil tid
 
 ## Operator saturating
 
-| Operator | Operasi | Assignment |
-|---|---|---|
-| `+|` | Penjumlahan saturating | `+|=` |
-| `-|` | Pengurangan saturating | `-|=` |
-| `*|` | Perkalian saturating | `*|=` |
-| `<<|` | Left shift saturating | `<<|=` |
+| Operator | Operasi | Assignment             |
+| -------- | ------- | ---------------------- |
+| `+       | `       | Penjumlahan saturating | `+  | =`  |
+| `-       | `       | Pengurangan saturating | `-  | =`  |
+| `*       | `       | Perkalian saturating   | `*  | =`  |
+| `<<      | `       | Left shift saturating  | `<< | =`  |
 
 ## Penjumlahan
 
@@ -64,11 +64,11 @@ Shift amount harus tetap mengikuti ketentuan bahasa untuk tipe operand.
 
 ## Wrapping vs saturating
 
-| Operasi `u8` | Wrapping | Saturating |
-|---|---:|---:|
-| `250 + 10` | `4` dengan `+%` | `255` dengan `+|` |
-| `5 - 10` | `251` dengan `-%` | `0` dengan `-|` |
-| `200 * 2` | `144` dengan `*%` | `255` dengan `*|` |
+| Operasi `u8` |          Wrapping |      Saturating |
+| ------------ | ----------------: | --------------: |
+| `250 + 10`   |   `4` dengan `+%` | `255` dengan `+ | `   |
+| `5 - 10`     | `251` dengan `-%` |   `0` dengan `- | `   |
+| `200 * 2`    | `144` dengan `*%` | `255` dengan `* | `   |
 
 ## Kapan digunakan?
 

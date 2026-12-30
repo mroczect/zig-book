@@ -15,12 +15,12 @@ Keduanya saling berhubungan tetapi bukan istilah yang sama.
 
 ## Jenis lokasi deklarasi
 
-| Lokasi | Cakupan / lifetime secara umum |
-|---|---|
-| Di dalam function atau block | Lokal pada scope tersebut |
-| File scope | Namespace-level, global lifetime |
-| Di dalam `struct`/container | Namespace-level milik container |
-| Namespace di dalam function | Dapat membuat variable dengan global lifetime |
-| `threadlocal var` | Instance terpisah untuk setiap thread |
+| Lokasi                       | Cakupan / lifetime secara umum                |
+| ---------------------------- | --------------------------------------------- |
+| Di dalam function atau block | Lokal pada scope tersebut                     |
+| File scope                   | Namespace-level, global lifetime              |
+| Di dalam `struct`/container  | Namespace-level milik container               |
+| Namespace di dalam function  | Dapat membuat variable dengan global lifetime |
+| `threadlocal var`            | Instance terpisah untuk setiap thread         |
 
 Jangan menyamakan global lifetime dengan akses global dari semua file. Akses tetap mengikuti aturan namespace dan visibility.

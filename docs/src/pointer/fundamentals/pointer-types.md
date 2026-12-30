@@ -6,18 +6,18 @@ Zig membedakan tipe pointer berdasarkan jumlah item yang ditunjuk, kemungkinan n
 
 ## Tipe utama
 
-| Tipe | Arti | Catatan |
-|---|---|---|
-| `*T` | Single-item pointer | Menunjuk tepat satu item; tidak null |
-| `*const T` | Single-item pointer read-only | Tidak dapat memutasi child melalui pointer ini |
-| `*[N]T` | Pointer ke array | Menunjuk satu objek array dengan panjang tetap `N` |
-| `[*]T` | Many-item pointer | Menunjuk urutan item tanpa membawa panjang |
-| `[*:s]T` | Sentinel-terminated many-item pointer | Menjamin sentinel `s` di akhir urutan |
-| `[]T` | Slice | Pointer many-item plus panjang runtime |
-| `[:s]T` | Sentinel-terminated slice | Slice dengan panjang dan sentinel |
-| `?*T` | Optional single-item pointer | Dapat bernilai `null` |
-| `?[*]T` | Optional many-item pointer | Dapat bernilai `null`; panjang tetap tidak disimpan |
-| `[*c]T` | C pointer | Tipe kompatibilitas hasil translasi header C |
+| Tipe       | Arti                                  | Catatan                                             |
+| ---------- | ------------------------------------- | --------------------------------------------------- |
+| `*T`       | Single-item pointer                   | Menunjuk tepat satu item; tidak null                |
+| `*const T` | Single-item pointer read-only         | Tidak dapat memutasi child melalui pointer ini      |
+| `*[N]T`    | Pointer ke array                      | Menunjuk satu objek array dengan panjang tetap `N`  |
+| `[*]T`     | Many-item pointer                     | Menunjuk urutan item tanpa membawa panjang          |
+| `[*:s]T`   | Sentinel-terminated many-item pointer | Menjamin sentinel `s` di akhir urutan               |
+| `[]T`      | Slice                                 | Pointer many-item plus panjang runtime              |
+| `[:s]T`    | Sentinel-terminated slice             | Slice dengan panjang dan sentinel                   |
+| `?*T`      | Optional single-item pointer          | Dapat bernilai `null`                               |
+| `?[*]T`    | Optional many-item pointer            | Dapat bernilai `null`; panjang tetap tidak disimpan |
+| `[*c]T`    | C pointer                             | Tipe kompatibilitas hasil translasi header C        |
 
 `[]T` dan `[:s]T` bukan pointer biasa. Keduanya adalah slice yang membawa informasi panjang.
 

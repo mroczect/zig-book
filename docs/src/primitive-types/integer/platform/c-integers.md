@@ -6,16 +6,16 @@ Zig menyediakan primitive type untuk ABI compatibility dengan tipe integer C.
 
 Contoh nama:
 
-| Zig type | C type |
-|---|---|
-| `c_char` | `char` |
-| `c_short` | `short` |
-| `c_ushort` | `unsigned short` |
-| `c_int` | `int` |
-| `c_uint` | `unsigned int` |
-| `c_long` | `long` |
-| `c_ulong` | `unsigned long` |
-| `c_longlong` | `long long` |
+| Zig type      | C type               |
+| ------------- | -------------------- |
+| `c_char`      | `char`               |
+| `c_short`     | `short`              |
+| `c_ushort`    | `unsigned short`     |
+| `c_int`       | `int`                |
+| `c_uint`      | `unsigned int`       |
+| `c_long`      | `long`               |
+| `c_ulong`     | `unsigned long`      |
+| `c_longlong`  | `long long`          |
 | `c_ulonglong` | `unsigned long long` |
 
 ## Mengapa tipe ini ada?

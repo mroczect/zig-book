@@ -4,10 +4,10 @@
 
 `usize` dan `isize` adalah integer yang ukurannya menyesuaikan target platform.
 
-| Tipe | Makna |
-|---|---|
+| Tipe    | Makna                          |
+| ------- | ------------------------------ |
 | `usize` | Unsigned pointer-sized integer |
-| `isize` | Signed pointer-sized integer |
+| `isize` | Signed pointer-sized integer   |
 
 Lebar bit keduanya tidak harus sama pada semua target.
 

@@ -37,11 +37,11 @@ round: 13
 
 Untuk nilai `-12.75`:
 
-| Operasi | Hasil |
-|---|---:|
+| Operasi  | Hasil |
+| -------- | ----: |
 | `@trunc` | `-12` |
 | `@floor` | `-13` |
-| `@ceil` | `-12` |
+| `@ceil`  | `-12` |
 | `@round` | `-13` |
 
 Aturan pembulatan dapat mengubah makna hasil. Pilih sesuai kebutuhan domain.

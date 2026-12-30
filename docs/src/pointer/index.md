@@ -84,17 +84,17 @@ Setelah mempelajari chapter ini, kamu diharapkan mampu:
 
 ## Ringkasan tipe penting
 
-| Bentuk | Makna utama | Informasi panjang |
-|---|---|---|
-| `*T` | Pointer ke satu item `T` | Tidak menyimpan panjang |
-| `*const T` | Pointer ke satu item yang tidak dapat dimutasi melalui pointer tersebut | Tidak menyimpan panjang |
-| `*[N]T` | Pointer ke satu array berisi `N` item | `N` ada di tipe array |
-| `[*]T` | Pointer ke banyak item `T` | Tidak menyimpan panjang |
-| `[*:0]T` | Many-item pointer dengan sentinel `0` | Tidak menyimpan panjang |
-| `[]T` | Slice: pointer dan panjang | Menyimpan panjang runtime |
-| `[:0]T` | Slice dengan panjang dan sentinel `0` | Menyimpan panjang dan sentinel |
-| `?*T` | Optional single-item pointer | Dapat bernilai `null` |
-| `[*c]T` | C pointer untuk interoperability | Mengikuti aturan C pointer |
+| Bentuk     | Makna utama                                                             | Informasi panjang              |
+| ---------- | ----------------------------------------------------------------------- | ------------------------------ |
+| `*T`       | Pointer ke satu item `T`                                                | Tidak menyimpan panjang        |
+| `*const T` | Pointer ke satu item yang tidak dapat dimutasi melalui pointer tersebut | Tidak menyimpan panjang        |
+| `*[N]T`    | Pointer ke satu array berisi `N` item                                   | `N` ada di tipe array          |
+| `[*]T`     | Pointer ke banyak item `T`                                              | Tidak menyimpan panjang        |
+| `[*:0]T`   | Many-item pointer dengan sentinel `0`                                   | Tidak menyimpan panjang        |
+| `[]T`      | Slice: pointer dan panjang                                              | Menyimpan panjang runtime      |
+| `[:0]T`    | Slice dengan panjang dan sentinel `0`                                   | Menyimpan panjang dan sentinel |
+| `?*T`      | Optional single-item pointer                                            | Dapat bernilai `null`          |
+| `[*c]T`    | C pointer untuk interoperability                                        | Mengikuti aturan C pointer     |
 
 ## Catatan versi
 

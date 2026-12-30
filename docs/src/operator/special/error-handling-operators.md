@@ -83,11 +83,11 @@ const CombinedError = ReadError || ParseError;
 
 ## Ringkasan
 
-| Bentuk | Digunakan untuk | Tujuan |
-|---|---|---|
-| `try expr` | Error union | Meneruskan error |
-| `expr catch fallback` | Error union | Memberi nilai pengganti |
-| `expr catch |err| ...` | Error union | Menangani error secara eksplisit |
-| `catch unreachable` | Error union | Menyatakan error mustahil |
-| `optional orelse fallback` | Optional | Mengatasi `null` |
-| `ErrorA || ErrorB` | Error set | Menggabungkan error set |
+| Bentuk                     | Digunakan untuk | Tujuan                    |
+| -------------------------- | --------------- | ------------------------- |
+| `try expr`                 | Error union     | Meneruskan error          |
+| `expr catch fallback`      | Error union     | Memberi nilai pengganti   |
+| `expr catch                | err             | ...`                      | Error union | Menangani error secara eksplisit |
+| `catch unreachable`        | Error union     | Menyatakan error mustahil |
+| `optional orelse fallback` | Optional        | Mengatasi `null`          |
+| `ErrorA                    |                 | ErrorB`                   | Error set   | Menggabungkan error set          |

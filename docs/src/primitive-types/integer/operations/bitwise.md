@@ -6,12 +6,12 @@ Bitwise operators bekerja pada bit-bit integer, bukan pada nilai boolean sebagai
 
 Operator utama:
 
-| Operator | Nama | Fungsi |
-|---|---|---|
-| `&` | AND | Bit hasil 1 jika kedua bit 1 |
-| `\|` | OR | Bit hasil 1 jika salah satu bit 1 |
-| `^` | XOR | Bit hasil 1 jika bit berbeda |
-| `~` | NOT | Membalik setiap bit |
+| Operator | Nama | Fungsi                            |
+| -------- | ---- | --------------------------------- |
+| `&`      | AND  | Bit hasil 1 jika kedua bit 1      |
+| `\|`     | OR   | Bit hasil 1 jika salah satu bit 1 |
+| `^`      | XOR  | Bit hasil 1 jika bit berbeda      |
+| `~`      | NOT  | Membalik setiap bit               |
 
 ## AND (`&`)
 

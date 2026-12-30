@@ -74,10 +74,10 @@ Sebelum memakai `@ptrCast`, periksa apakah coercion tipe, slice, pointer array, 
 
 ## Ringkasan builtin
 
-| Builtin | Tujuan | Risiko utama |
-|---|---|---|
-| `@ptrCast` | Mengubah tipe child pointer | Salah interpretasi tipe/layout |
-| `@alignCast` | Menegaskan alignment lebih ketat | Alignment aktual tidak terpenuhi |
-| `@constCast` | Menghapus qualifier const | Menulis ke storage immutable |
-| `@intFromPtr` | Pointer menjadi `usize` | Menyalahgunakan alamat numerik |
-| `@ptrFromInt` | Integer menjadi pointer | Alamat tidak valid atau tidak aligned |
+| Builtin       | Tujuan                           | Risiko utama                          |
+| ------------- | -------------------------------- | ------------------------------------- |
+| `@ptrCast`    | Mengubah tipe child pointer      | Salah interpretasi tipe/layout        |
+| `@alignCast`  | Menegaskan alignment lebih ketat | Alignment aktual tidak terpenuhi      |
+| `@constCast`  | Menghapus qualifier const        | Menulis ke storage immutable          |
+| `@intFromPtr` | Pointer menjadi `usize`          | Menyalahgunakan alamat numerik        |
+| `@ptrFromInt` | Integer menjadi pointer          | Alamat tidak valid atau tidak aligned |

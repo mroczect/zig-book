@@ -11,12 +11,12 @@ Zig menyediakan builtin untuk operasi matematika dan manipulasi nilai floating-p
 
 ## Kelompok builtin
 
-| Kelompok | Builtin |
-|---|---|
-| Akar dan trigonometri | `@sqrt`, `@sin`, `@cos`, `@tan` |
-| Eksponensial | `@exp`, `@exp2` |
-| Logaritma | `@log`, `@log2`, `@log10` |
-| Pembulatan | `@floor`, `@ceil`, `@trunc`, `@round` |
-| Nilai | `@abs`, `@min`, `@max` |
+| Kelompok              | Builtin                               |
+| --------------------- | ------------------------------------- |
+| Akar dan trigonometri | `@sqrt`, `@sin`, `@cos`, `@tan`       |
+| Eksponensial          | `@exp`, `@exp2`                       |
+| Logaritma             | `@log`, `@log2`, `@log10`             |
+| Pembulatan            | `@floor`, `@ceil`, `@trunc`, `@round` |
+| Nilai                 | `@abs`, `@min`, `@max`                |
 
 Builtin mendukung float dan, pada builtin yang didokumentasikan, vector float.

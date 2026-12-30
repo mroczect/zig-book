@@ -2,10 +2,10 @@
 
 Zig menggunakan dua keyword deklarasi variabel utama: `const` dan `var`.
 
-| Keyword | Aturan binding |
-|---|---|
+| Keyword | Aturan binding                                         |
+| ------- | ------------------------------------------------------ |
 | `const` | Nilai binding tidak dapat diganti setelah inisialisasi |
-| `var` | Nilai binding dapat dimutasi |
+| `var`   | Nilai binding dapat dimutasi                           |
 
 ## Contoh `const`
 

@@ -77,12 +77,12 @@ Keduanya memiliki makna berbeda. Untuk keadaan “tidak ada objek”, gunakan op
 
 ## Ringkasan
 
-| Tipe | Boleh `null`? | Penggunaan |
-|---|---:|---|
-| `*T` | Tidak | Pointer Zig ke satu item |
-| `?*T` | Ya | Pointer opsional ke satu item |
-| `[*]T` | Tidak | Many-item pointer |
-| `?[*]T` | Ya | Many-item pointer opsional |
-| `[*c]T` | Ya, sesuai aturan C | C interoperability |
+| Tipe    |       Boleh `null`? | Penggunaan                    |
+| ------- | ------------------: | ----------------------------- |
+| `*T`    |               Tidak | Pointer Zig ke satu item      |
+| `?*T`   |                  Ya | Pointer opsional ke satu item |
+| `[*]T`  |               Tidak | Many-item pointer             |
+| `?[*]T` |                  Ya | Many-item pointer opsional    |
+| `[*c]T` | Ya, sesuai aturan C | C interoperability            |
 
 Lihat juga [operator optional](../../operator/special/dereference-and-unwrap.md).

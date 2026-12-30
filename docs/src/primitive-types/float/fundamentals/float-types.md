@@ -6,14 +6,14 @@ Zig menyediakan beberapa tipe floating-point dengan precision dan range yang ber
 
 ## Tipe bawaan
 
-| Zig type | Format | Significand precision | Keterangan |
-|---|---|---:|---|
-| `f16` | IEEE 754 binary16 | 11 bit | 16-bit float |
-| `f32` | IEEE 754 binary32 | 24 bit | 32-bit float |
-| `f64` | IEEE 754 binary64 | 53 bit | 64-bit float |
-| `f80` | 80-bit extended precision | 64 bit | Extended precision |
-| `f128` | IEEE 754 binary128 | 113 bit | 128-bit float |
-| `c_longdouble` | Bergantung target | Bergantung target | Cocok dengan C ABI `long double` |
+| Zig type       | Format                    | Significand precision | Keterangan                       |
+| -------------- | ------------------------- | --------------------: | -------------------------------- |
+| `f16`          | IEEE 754 binary16         |                11 bit | 16-bit float                     |
+| `f32`          | IEEE 754 binary32         |                24 bit | 32-bit float                     |
+| `f64`          | IEEE 754 binary64         |                53 bit | 64-bit float                     |
+| `f80`          | 80-bit extended precision |                64 bit | Extended precision               |
+| `f128`         | IEEE 754 binary128        |               113 bit | 128-bit float                    |
+| `c_longdouble` | Bergantung target         |     Bergantung target | Cocok dengan C ABI `long double` |
 
 Angka precision pada tabel menghitung seluruh significand, termasuk leading bit yang tersirat pada format binary16, binary32, binary64, dan binary128. Untuk `f80`, format extended menyimpan significand 64-bit.
 

@@ -76,10 +76,10 @@ Tidak semua ekspresi sementara dapat diberi alamat. Jika alamat dibutuhkan, guna
 
 ## Ringkasan
 
-| Kebutuhan | Sintaks |
-|---|---|
-| Mengambil alamat | `&value` |
-| Membaca child single-item pointer | `pointer.*` |
-| Menulis child single-item pointer | `pointer.* = value` |
-| Mengakses elemen many-item pointer | `pointer[index]` |
-| Mengakses field struct melalui pointer | `pointer.field` |
+| Kebutuhan                              | Sintaks             |
+| -------------------------------------- | ------------------- |
+| Mengambil alamat                       | `&value`            |
+| Membaca child single-item pointer      | `pointer.*`         |
+| Menulis child single-item pointer      | `pointer.* = value` |
+| Mengakses elemen many-item pointer     | `pointer[index]`    |
+| Mengakses field struct melalui pointer | `pointer.field`     |

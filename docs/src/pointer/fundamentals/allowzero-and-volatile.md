@@ -55,9 +55,9 @@ Contoh ini menyatakan bahwa child tidak dimutasi melalui pointer dan aksesnya vo
 
 ## Ringkasan
 
-| Atribut | Makna |
-|---|---|
-| `allowzero` | Mengizinkan alamat nol sebagai nilai pointer |
-| `volatile` | Mempertahankan akses memori yang memiliki efek samping |
-| `const` | Melarang mutasi child melalui pointer tersebut |
-| `align(N)` | Menyatakan jaminan alignment pointer |
+| Atribut     | Makna                                                  |
+| ----------- | ------------------------------------------------------ |
+| `allowzero` | Mengizinkan alamat nol sebagai nilai pointer           |
+| `volatile`  | Mempertahankan akses memori yang memiliki efek samping |
+| `const`     | Melarang mutasi child melalui pointer tersebut         |
+| `align(N)`  | Menyatakan jaminan alignment pointer                   |

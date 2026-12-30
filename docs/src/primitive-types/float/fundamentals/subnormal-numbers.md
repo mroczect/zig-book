@@ -8,16 +8,16 @@ Subnormal memungkinkan representasi nilai yang lebih dekat ke nol daripada nilai
 
 ## Mengapa diperlukan?
 
-Tanpa subnormal, terdapat celah antara nol dan nilai normal terkecil. Subnormal menyediakan transisi bertahap menuju nol yang disebut *gradual underflow*.
+Tanpa subnormal, terdapat celah antara nol dan nilai normal terkecil. Subnormal menyediakan transisi bertahap menuju nol yang disebut _gradual underflow_.
 
 ## Normal vs subnormal
 
-| Normal number | Subnormal number |
-|---|---|
-| Exponent tidak berada pada pola khusus minimum | Exponent memakai pola minimum yang dicadangkan |
-| Memiliki implicit leading significand bit pada format yang relevan | Tidak memiliki implicit leading one |
-| Precision relatif penuh untuk format | Precision berkurang mendekati nol |
-| Mendukung nilai lebih besar dari batas normal minimum | Mengisi rentang di bawah batas normal minimum |
+| Normal number                                                      | Subnormal number                               |
+| ------------------------------------------------------------------ | ---------------------------------------------- |
+| Exponent tidak berada pada pola khusus minimum                     | Exponent memakai pola minimum yang dicadangkan |
+| Memiliki implicit leading significand bit pada format yang relevan | Tidak memiliki implicit leading one            |
+| Precision relatif penuh untuk format                               | Precision berkurang mendekati nol              |
+| Mendukung nilai lebih besar dari batas normal minimum              | Mengisi rentang di bawah batas normal minimum  |
 
 ## Dampak
 

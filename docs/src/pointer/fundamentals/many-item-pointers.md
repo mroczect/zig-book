@@ -30,12 +30,12 @@ Binding pointer boleh konstan sementara child tetap mutable.
 
 ## Perbedaan dengan `*T`
 
-| Tipe | Menunjuk | Akses umum |
-|---|---|---|
-| `*T` | Tepat satu item | `pointer.*` |
-| `[*]T` | Urutan item dengan panjang tidak diketahui | `pointer[index]` |
-| `*[N]T` | Satu array dengan N item | `pointer[index]`, `pointer.len` |
-| `[]T` | Urutan item dengan panjang runtime | `slice[index]`, `slice.len` |
+| Tipe    | Menunjuk                                   | Akses umum                      |
+| ------- | ------------------------------------------ | ------------------------------- |
+| `*T`    | Tepat satu item                            | `pointer.*`                     |
+| `[*]T`  | Urutan item dengan panjang tidak diketahui | `pointer[index]`                |
+| `*[N]T` | Satu array dengan N item                   | `pointer[index]`, `pointer.len` |
+| `[]T`   | Urutan item dengan panjang runtime         | `slice[index]`, `slice.len`     |
 
 ## Pointer dan panjang
 

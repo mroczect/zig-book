@@ -9,9 +9,9 @@ Builtin `@intFromBool` mengubah nilai boolean menjadi integer `u1`.
 Aturannya:
 
 | Boolean | Hasil `u1` |
-|---|---:|
-| `false` | `0` |
-| `true` | `1` |
+| ------- | ---------: |
+| `false` |        `0` |
+| `true`  |        `1` |
 
 ## Contoh
 

@@ -2,13 +2,13 @@
 
 Zig menyediakan operator logika yang bekerja pada nilai `bool`.
 
-| Operator | Nama | Makna |
-|---|---|---|
-| `!a` | NOT | Membalik nilai boolean |
-| `a and b` | AND | Benar jika kedua operand benar |
-| `a or b` | OR | Benar jika setidaknya satu operand benar |
-| `a == b` | Equality | Benar jika dua nilai sama |
-| `a != b` | Inequality | Benar jika dua nilai berbeda |
+| Operator  | Nama       | Makna                                    |
+| --------- | ---------- | ---------------------------------------- |
+| `!a`      | NOT        | Membalik nilai boolean                   |
+| `a and b` | AND        | Benar jika kedua operand benar           |
+| `a or b`  | OR         | Benar jika setidaknya satu operand benar |
+| `a == b`  | Equality   | Benar jika dua nilai sama                |
+| `a != b`  | Inequality | Benar jika dua nilai berbeda             |
 
 ## Daftar Materi
 

@@ -2,10 +2,10 @@
 
 Operator `!` membalik nilai boolean.
 
-| Input | Hasil `!` |
-|---|---|
-| `true` | `false` |
-| `false` | `true` |
+| Input   | Hasil `!` |
+| ------- | --------- |
+| `true`  | `false`   |
+| `false` | `true`    |
 
 Contoh:
 

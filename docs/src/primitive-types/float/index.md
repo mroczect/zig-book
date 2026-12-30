@@ -89,26 +89,26 @@ Setelah menyelesaikan bab ini, kamu diharapkan mampu:
 
 ## Ringkasan cepat
 
-| Syntax / konsep | Makna |
-|---|---|
-| `f16` | IEEE 754 binary16 |
-| `f32` | IEEE 754 binary32 |
-| `f64` | IEEE 754 binary64 |
-| `f80` | 80-bit extended precision |
-| `f128` | IEEE 754 binary128 |
-| `c_longdouble` | `long double` sesuai C ABI target |
-| `comptime_float` | Tipe float literal yang hanya boleh dipakai untuk nilai compile-time |
-| `@floatCast(x)` | Konversi antar tipe float |
-| `@floatFromInt(x)` | Konversi integer ke float terdekat |
-| `@trunc(x)` | Membulatkan ke arah nol |
-| `@floor(x)` | Membulatkan ke bawah |
-| `@ceil(x)` | Membulatkan ke atas |
-| `@round(x)` | Membulatkan ke integer terdekat; tie menjauh dari nol |
-| `@bitCast(x)` | Menafsirkan ulang pola bit dengan ukuran sumber dan tujuan sama |
-| `std.math.inf(T)` | Membuat infinity bertipe `T` |
-| `std.math.nan(T)` | Membuat NaN bertipe `T` |
-| `@setFloatMode(.strict)` | Floating-point strict mode |
-| `@setFloatMode(.optimized)` | Floating-point optimized mode |
+| Syntax / konsep             | Makna                                                                |
+| --------------------------- | -------------------------------------------------------------------- |
+| `f16`                       | IEEE 754 binary16                                                    |
+| `f32`                       | IEEE 754 binary32                                                    |
+| `f64`                       | IEEE 754 binary64                                                    |
+| `f80`                       | 80-bit extended precision                                            |
+| `f128`                      | IEEE 754 binary128                                                   |
+| `c_longdouble`              | `long double` sesuai C ABI target                                    |
+| `comptime_float`            | Tipe float literal yang hanya boleh dipakai untuk nilai compile-time |
+| `@floatCast(x)`             | Konversi antar tipe float                                            |
+| `@floatFromInt(x)`          | Konversi integer ke float terdekat                                   |
+| `@trunc(x)`                 | Membulatkan ke arah nol                                              |
+| `@floor(x)`                 | Membulatkan ke bawah                                                 |
+| `@ceil(x)`                  | Membulatkan ke atas                                                  |
+| `@round(x)`                 | Membulatkan ke integer terdekat; tie menjauh dari nol                |
+| `@bitCast(x)`               | Menafsirkan ulang pola bit dengan ukuran sumber dan tujuan sama      |
+| `std.math.inf(T)`           | Membuat infinity bertipe `T`                                         |
+| `std.math.nan(T)`           | Membuat NaN bertipe `T`                                              |
+| `@setFloatMode(.strict)`    | Floating-point strict mode                                           |
+| `@setFloatMode(.optimized)` | Floating-point optimized mode                                        |
 
 Untuk memahami perbedaan penggunaan bilangan bulat dan pecahan, lanjutkan juga ke bab [Integer](../integer/index.md).
 

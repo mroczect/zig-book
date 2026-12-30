@@ -2,12 +2,12 @@
 
 Ketiga kata ini sering tercampur dalam pembelajaran awal Zig. Mereka menjawab pertanyaan yang berbeda.
 
-| Bentuk | Binding mutable? | Compile-time guarantee? |
-|---|---:|---:|
-| `const x = expression` | Tidak | Tidak otomatis; bergantung pada initializer |
-| `var x: T = expression` | Ya | Tidak |
-| `comptime var x: T = expression` | Ya saat comptime | Ya |
-| variable di dalam `comptime {}` | Tergantung deklarasi, tetapi storage/operasi compile-time | Ya |
+| Bentuk                           |                                          Binding mutable? |                     Compile-time guarantee? |
+| -------------------------------- | --------------------------------------------------------: | ------------------------------------------: |
+| `const x = expression`           |                                                     Tidak | Tidak otomatis; bergantung pada initializer |
+| `var x: T = expression`          |                                                        Ya |                                       Tidak |
+| `comptime var x: T = expression` |                                          Ya saat comptime |                                          Ya |
+| variable di dalam `comptime {}`  | Tergantung deklarasi, tetapi storage/operasi compile-time |                                          Ya |
 
 ## Contoh berdampingan
 

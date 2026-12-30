@@ -50,11 +50,11 @@ Hasil wrapping tetap `-128`, karena nilai positif `128` tidak dapat direpresenta
 
 ## Assignment variants
 
-| Operasi | Assignment |
-|---|---|
-| `a +% b` | `a +%= b` |
-| `a -% b` | `a -%= b` |
-| `a *% b` | `a *%= b` |
+| Operasi  | Assignment |
+| -------- | ---------- |
+| `a +% b` | `a +%= b`  |
+| `a -% b` | `a -%= b`  |
+| `a *% b` | `a *%= b`  |
 
 ## Kapan wrapping berguna?
 

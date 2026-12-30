@@ -13,23 +13,23 @@ Perbedaan tersebut terlihat sederhana, tetapi Zig juga membedakan lokasi deklara
 
 ## Peta materi
 
-| Bagian | Fokus |
-|---|---|
-| [Fundamentals](fundamentals/index.md) | Bentuk deklarasi, nama, inisialisasi, dan inferensi tipe |
-| [`const`](const/index.md) | Binding immutable dan compile-time-known values |
-| [`var`](var/index.md) | Binding mutable, assignment, dan inisialisasi |
-| [Scope dan lifetime](scope/index.md) | Local, namespace-level, scope, dan masa hidup |
-| [Compile time](comptime/index.md) | `comptime`, `comptime var`, dan evaluasi saat kompilasi |
-| [Thread-local](threadlocal/index.md) | Variabel dengan instance terpisah per thread |
-| [Advanced declarations](advanced/index.md) | `extern`, `export`, dan destructuring |
-| [Practices](practices/index.md) | Pedoman dan kesalahan umum |
-| [Examples](examples.md) | Contoh program lengkap |
-| [Exercises](exercises.md) | Latihan bertahap |
-| [References](references.md) | Dokumentasi resmi dan bacaan lanjutan |
+| Bagian                                     | Fokus                                                    |
+| ------------------------------------------ | -------------------------------------------------------- |
+| [Fundamentals](fundamentals/index.md)      | Bentuk deklarasi, nama, inisialisasi, dan inferensi tipe |
+| [`const`](const/index.md)                  | Binding immutable dan compile-time-known values          |
+| [`var`](var/index.md)                      | Binding mutable, assignment, dan inisialisasi            |
+| [Scope dan lifetime](scope/index.md)       | Local, namespace-level, scope, dan masa hidup            |
+| [Compile time](comptime/index.md)          | `comptime`, `comptime var`, dan evaluasi saat kompilasi  |
+| [Thread-local](threadlocal/index.md)       | Variabel dengan instance terpisah per thread             |
+| [Advanced declarations](advanced/index.md) | `extern`, `export`, dan destructuring                    |
+| [Practices](practices/index.md)            | Pedoman dan kesalahan umum                               |
+| [Examples](examples.md)                    | Contoh program lengkap                                   |
+| [Exercises](exercises.md)                  | Latihan bertahap                                         |
+| [References](references.md)                | Dokumentasi resmi dan bacaan lanjutan                    |
 
 ## Apa yang dimaksud dengan variabel?
 
-Language Reference mendeskripsikan variabel sebagai satu unit penyimpanan memori (*a unit of memory storage*). Variabel memberikan identifier atau nama yang dapat digunakan untuk merujuk pada nilai tersebut.
+Language Reference mendeskripsikan variabel sebagai satu unit penyimpanan memori (_a unit of memory storage_). Variabel memberikan identifier atau nama yang dapat digunakan untuk merujuk pada nilai tersebut.
 
 Contoh:
 

@@ -52,11 +52,11 @@ Jika pembagian tidak tepat, jangan memakai `@divExact`.
 
 Untuk `-7 / 3`:
 
-| Operasi | Hasil | Aturan |
-|---|---:|---|
-| `@divTrunc(-7, 3)` | -2 | Menuju nol |
-| `@divFloor(-7, 3)` | -3 | Menuju negatif tak hingga |
-| `@divCeil(-7, 3)` | -2 | Menuju positif tak hingga |
+| Operasi            | Hasil | Aturan                    |
+| ------------------ | ----: | ------------------------- |
+| `@divTrunc(-7, 3)` |    -2 | Menuju nol                |
+| `@divFloor(-7, 3)` |    -3 | Menuju negatif tak hingga |
+| `@divCeil(-7, 3)`  |    -2 | Menuju positif tak hingga |
 
 ## Division by zero dan overflow
 

@@ -38,12 +38,12 @@ Hasilnya adalah `-128` sampai `127`.
 
 Signed 8-bit memiliki 256 pola bit. Rentangnya memerlukan satu nilai negatif lebih banyak daripada nilai positif karena representasi two's complement memasukkan nol pada sisi non-negatif.
 
-| Tipe | Nilai minimum | Nilai maksimum |
-|---|---:|---:|
-| `u8` | 0 | 255 |
-| `i8` | -128 | 127 |
-| `u16` | 0 | 65.535 |
-| `i16` | -32.768 | 32.767 |
+| Tipe  | Nilai minimum | Nilai maksimum |
+| ----- | ------------: | -------------: |
+| `u8`  |             0 |            255 |
+| `i8`  |          -128 |            127 |
+| `u16` |             0 |         65.535 |
+| `i16` |       -32.768 |         32.767 |
 
 ## `std.math.minInt` dan `std.math.maxInt`
 

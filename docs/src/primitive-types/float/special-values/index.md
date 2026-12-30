@@ -12,13 +12,13 @@ Floating-point dapat merepresentasikan nilai khusus selain bilangan finite biasa
 
 ## Nilai khusus
 
-| Nilai | Makna |
-|---|---|
-| NaN | Not a Number; hasil yang tidak merepresentasikan angka biasa |
-| `+Inf` | Positive infinity |
-| `-Inf` | Negative infinity |
-| `+0.0` | Positive zero |
-| `-0.0` | Negative zero |
+| Nilai  | Makna                                                        |
+| ------ | ------------------------------------------------------------ |
+| NaN    | Not a Number; hasil yang tidak merepresentasikan angka biasa |
+| `+Inf` | Positive infinity                                            |
+| `-Inf` | Negative infinity                                            |
+| `+0.0` | Positive zero                                                |
+| `-0.0` | Negative zero                                                |
 
 Zig tidak menyediakan literal khusus untuk NaN, infinity, dan negative infinity. Gunakan fasilitas standard library yang didokumentasikan, misalnya `std.math.nan(T)` dan `std.math.inf(T)`.
 

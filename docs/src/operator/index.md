@@ -41,64 +41,64 @@ Setelah mempelajari chapter ini, kamu diharapkan mampu:
 
 ### Arithmetic
 
-1. [Operator aritmetika dasar](arithmetic/basic.md)
-2. [Pembagian](arithmetic/division.md)
-3. [Remainder dan modulo](arithmetic/remainder-modulo.md)
-4. [Wrapping arithmetic](arithmetic/wrapping.md)
-5. [Saturating arithmetic](arithmetic/saturating.md)
-6. [Overflow](arithmetic/overflow.md)
+1. [Operator aritmetika dasar][1]
+2. [Pembagian][2]
+3. [Remainder dan modulo][3]
+4. [Wrapping arithmetic][4]
+5. [Saturating arithmetic][5]
+6. [Overflow][6]
 
 ### Comparison
 
-1. [Equality dan ordering](comparison/equality-and-ordering.md)
+1. [Equality dan ordering][7]
 
 ### Logical
 
-1. [`and`, `or`, dan `!`](logical/and-or-not.md)
-2. [Short-circuit](logical/short-circuit.md)
+1. [`and`, `or`, dan `!`][8]
+2. [Short-circuit][9]
 
 ### Bitwise
 
-1. [AND, OR, XOR, dan NOT](bitwise/and-or-xor-not.md)
-2. [Shift](bitwise/shifts.md)
+1. [AND, OR, XOR, dan NOT][10]
+2. [Shift][11]
 
 ### Assignment
 
-1. [Compound assignment](assignment/compound-assignment.md)
+1. [Compound assignment][12]
 
 ### Special
 
-1. [Array concatenation dan pola berulang](special/array-concat-repeat.md)
-2. [Dereference dan optional unwrap](special/dereference-and-unwrap.md)
-3. [Error handling expressions](special/error-handling-operators.md)
+1. [Array concatenation dan pola berulang][13]
+2. [Dereference dan optional unwrap][14]
+3. [Error handling expressions][15]
 
 ### Practices dan penerapan
 
-1. [Best practices](practices/best-practices.md)
-2. [Common mistakes](practices/common-mistakes.md)
-3. [Contoh penerapan](examples.md)
-4. [Latihan](exercises.md)
-5. [Referensi](references.md)
+1. [Best practices][16]
+2. [Common mistakes][17]
+3. [Contoh penerapan][18]
+4. [Latihan][19]
+5. [Referensi][20]
 
 ## Ringkasan operator
 
-| Kategori | Notasi utama |
-|---|---|
-| Aritmetika | `+`, `-`, `*`, `/` |
-| Wrapping | `+%`, `-%`, `*%`, `-%x` |
-| Saturating | `+|`, `-|`, `*|`, `<<|` |
+| Kategori            | Notasi utama                                      |
+| ------------------- | ------------------------------------------------- |
+| Aritmetika          | `+`, `-`, `*`, `/`                                |
+| Wrapping            | `+%`, `-%`, `*%`, `-%x`                           |
+| Saturating          | `+                                                | `,`-      | `,`* | `,`<< | `   |
 | Pembagian eksplisit | `@divTrunc`, `@divFloor`, `@divCeil`, `@divExact` |
-| Sisa pembagian | `%`, `@rem`, `@mod` |
-| Perbandingan | `==`, `!=`, `<`, `>`, `<=`, `>=` |
-| Logika | `and`, `or`, `!` |
-| Bitwise | `&`, `|`, `^`, `~` |
-| Shift | `<<`, `>>` |
-| Assignment | `=`, `+=`, `-=`, `*=`, dan bentuk terkait |
-| Array | `++` |
-| Optional | `orelse`, `.?` |
-| Error union | `try`, `catch` |
-| Error set | `||` |
-| Pointer | `&`, `.*` |
+| Sisa pembagian      | `%`, `@rem`, `@mod`                               |
+| Perbandingan        | `==`, `!=`, `<`, `>`, `<=`, `>=`                  |
+| Logika              | `and`, `or`, `!`                                  |
+| Bitwise             | `&`, `                                            | `,`^`,`~` |
+| Shift               | `<<`, `>>`                                        |
+| Assignment          | `=`, `+=`, `-=`, `*=`, dan bentuk terkait         |
+| Array               | `++`                                              |
+| Optional            | `orelse`, `.?`                                    |
+| Error union         | `try`, `catch`                                    |
+| Error set           | `                                                 |           | `    |
+| Pointer             | `&`, `.*`                                         |
 
 ## Precedence dan tanda kurung
 
@@ -115,4 +115,28 @@ Gunakan tanda kurung saat mencampur operator dari kategori berbeda atau ketika u
 
 ## Catatan versi
 
-Materi ini mengikuti [Zig Language Reference — Master](https://ziglang.org/documentation/master/). Master merupakan dokumentasi yang bergerak. Periksa kembali perilaku compiler yang digunakan proyek, khususnya fitur yang berubah antarversi.
+Materi ini mengikuti [Zig Language Reference — Master][21]. Master merupakan dokumentasi yang bergerak. Periksa kembali perilaku compiler yang digunakan proyek, khususnya fitur yang berubah antarversi.
+
+# References
+
+[1]: arithmetic/basic.md
+[2]: arithmetic/division.md
+[3]: arithmetic/remainder-modulo.md
+[4]: arithmetic/wrapping.md
+[5]: arithmetic/saturating.md
+[6]: arithmetic/overflow.md
+[7]: comparison/equality-and-ordering.md
+[8]: logical/and-or-not.md
+[9]: logical/short-circuit.md
+[10]: bitwise/and-or-xor-not.md
+[11]: bitwise/shifts.md
+[12]: assignment/compound-assignment.md
+[13]: special/array-concat-repeat.md
+[14]: special/dereference-and-unwrap.md
+[15]: special/error-handling-operators.md
+[16]: practices/best-practices.md
+[17]: practices/common-mistakes.md
+[18]: examples.md
+[19]: exercises.md
+[20]: references.md
+[21]: https://ziglang.org/documentation/master/

@@ -6,12 +6,12 @@ Operator bitwise memproses bit operand integer. Operasi ini lazim digunakan untu
 
 ## Tabel operator
 
-| Operator | Operasi | Aturan per bit |
-|---|---|---|
-| `&` | AND | 1 jika kedua bit 1 |
-| `|` | OR | 1 jika salah satu bit 1 |
-| `^` | XOR | 1 jika kedua bit berbeda |
-| `~` | NOT | Membalik semua bit |
+| Operator | Operasi | Aturan per bit           |
+| -------- | ------- | ------------------------ |
+| `&`      | AND     | 1 jika kedua bit 1       |
+| `        | `       | OR                       | 1 jika salah satu bit 1 |
+| `^`      | XOR     | 1 jika kedua bit berbeda |
+| `~`      | NOT     | Membalik semua bit       |
 
 ## Contoh
 

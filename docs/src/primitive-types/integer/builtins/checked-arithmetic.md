@@ -6,12 +6,12 @@ Ketika program perlu mengetahui apakah operasi aritmetika mengalami overflow, Zi
 
 ## Builtin yang tersedia
 
-| Builtin | Operasi |
-|---|---|
-| `@addWithOverflow(a, b)` | Penjumlahan |
-| `@subWithOverflow(a, b)` | Pengurangan |
-| `@mulWithOverflow(a, b)` | Perkalian |
-| `@shlWithOverflow(a, shift)` | Left shift |
+| Builtin                      | Operasi     |
+| ---------------------------- | ----------- |
+| `@addWithOverflow(a, b)`     | Penjumlahan |
+| `@subWithOverflow(a, b)`     | Pengurangan |
+| `@mulWithOverflow(a, b)`     | Perkalian   |
+| `@shlWithOverflow(a, shift)` | Left shift  |
 
 Hasilnya berupa tuple dengan dua elemen:
 

@@ -70,21 +70,21 @@ Setelah menyelesaikan bab ini, kamu diharapkan mampu:
 
 ## Ringkasan cepat
 
-| Tipe / konsep | Makna |
-|---|---|
-| `u8` | Unsigned integer 8-bit |
-| `i8` | Signed integer 8-bit |
-| `u32` | Unsigned integer 32-bit |
-| `i64` | Signed integer 64-bit |
-| `usize` | Unsigned integer berukuran pointer pada target |
-| `isize` | Signed integer berukuran pointer pada target |
-| `comptime_int` | Tipe integer untuk nilai yang diketahui saat compile time |
-| `+` | Penjumlahan biasa; dapat overflow |
-| `+%` | Penjumlahan wrapping |
-| `+|` | Penjumlahan saturating |
-| `@intCast` | Mengubah tipe sambil mempertahankan nilai numerik jika muat |
-| `@truncate` | Memotong bit signifikan ke tipe tujuan yang lebih kecil atau sama |
-| `@bitCast` | Menafsirkan ulang pola bit ke tipe lain dengan ukuran sama |
+| Tipe / konsep  | Makna                                                             |
+| -------------- | ----------------------------------------------------------------- |
+| `u8`           | Unsigned integer 8-bit                                            |
+| `i8`           | Signed integer 8-bit                                              |
+| `u32`          | Unsigned integer 32-bit                                           |
+| `i64`          | Signed integer 64-bit                                             |
+| `usize`        | Unsigned integer berukuran pointer pada target                    |
+| `isize`        | Signed integer berukuran pointer pada target                      |
+| `comptime_int` | Tipe integer untuk nilai yang diketahui saat compile time         |
+| `+`            | Penjumlahan biasa; dapat overflow                                 |
+| `+%`           | Penjumlahan wrapping                                              |
+| `+             | `                                                                 | Penjumlahan saturating |
+| `@intCast`     | Mengubah tipe sambil mempertahankan nilai numerik jika muat       |
+| `@truncate`    | Memotong bit signifikan ke tipe tujuan yang lebih kecil atau sama |
+| `@bitCast`     | Menafsirkan ulang pola bit ke tipe lain dengan ukuran sama        |
 
 ## Versi dan akurasi
 

@@ -12,13 +12,13 @@ Semakin banyak bit significand, semakin banyak digit biner signifikan yang dapat
 
 Perkiraan digit desimal signifikan:
 
-| Tipe | Significand precision | Perkiraan digit desimal |
-|---|---:|---:|
-| `f16` | 11 bit | sekitar 3 |
-| `f32` | 24 bit | sekitar 7 |
-| `f64` | 53 bit | sekitar 15–16 |
-| `f80` | 64 bit | sekitar 19 |
-| `f128` | 113 bit | sekitar 34 |
+| Tipe   | Significand precision | Perkiraan digit desimal |
+| ------ | --------------------: | ----------------------: |
+| `f16`  |                11 bit |               sekitar 3 |
+| `f32`  |                24 bit |               sekitar 7 |
+| `f64`  |                53 bit |           sekitar 15–16 |
+| `f80`  |                64 bit |              sekitar 19 |
+| `f128` |               113 bit |              sekitar 34 |
 
 Angka desimal tersebut adalah perkiraan umum, bukan jaminan bahwa setiap nilai dengan digit sebanyak itu dapat direpresentasikan tepat.
 

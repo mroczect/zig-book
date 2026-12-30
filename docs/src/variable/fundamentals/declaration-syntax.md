@@ -25,14 +25,14 @@ var temperature: f32 = 24.5;
 temperature += 0.5;
 ```
 
-| Bagian | Makna |
-|---|---|
-| `var` | Binding dapat dimutasi |
-| `temperature` | Identifier |
-| `: f32` | Anotasi tipe |
-| `=` | Operator inisialisasi |
-| `24.5` | Initializer |
-| `;` | Akhir deklarasi |
+| Bagian        | Makna                  |
+| ------------- | ---------------------- |
+| `var`         | Binding dapat dimutasi |
+| `temperature` | Identifier             |
+| `: f32`       | Anotasi tipe           |
+| `=`           | Operator inisialisasi  |
+| `24.5`        | Initializer            |
+| `;`           | Akhir deklarasi        |
 
 ## Tipe eksplisit
 

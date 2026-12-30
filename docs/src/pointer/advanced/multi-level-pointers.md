@@ -41,11 +41,11 @@ pointer_to_optional.* = null;
 
 Bandingkan:
 
-| Tipe | Makna |
-|---|---|
-| `?*T` | Mungkin tidak ada pointer ke `T` |
-| `*?T` | Pointer selalu menunjuk slot optional `T` |
-| `**T` | Pointer ke pointer ke `T` |
+| Tipe        | Makna                                             |
+| ----------- | ------------------------------------------------- |
+| `?*T`       | Mungkin tidak ada pointer ke `T`                  |
+| `*?T`       | Pointer selalu menunjuk slot optional `T`         |
+| `**T`       | Pointer ke pointer ke `T`                         |
 | `*const *T` | Pointer read-only ke child berupa pointer mutable |
 
 ## Struktur linked list

@@ -42,10 +42,10 @@ Penjelasan stack dan global data section adalah model penyimpanan yang dijelaska
 
 ## Ringkasan
 
-| Jenis | Lifetime secara umum |
-|---|---|
-| Local variable dalam function | Selama function/block yang menaunginya aktif |
-| Namespace-level variable | Global lifetime |
+| Jenis                             | Lifetime secara umum                                   |
+| --------------------------------- | ------------------------------------------------------ |
+| Local variable dalam function     | Selama function/block yang menaunginya aktif           |
+| Namespace-level variable          | Global lifetime                                        |
 | Locally-scoped namespace variable | Global lifetime meski namespace ditulis dalam function |
-| Allocator allocation | Sesuai aturan allocator dan waktu deallocation |
-| Thread-local variable | Instance per thread, sesuai lifetime storage thread |
+| Allocator allocation              | Sesuai aturan allocator dan waktu deallocation         |
+| Thread-local variable             | Instance per thread, sesuai lifetime storage thread    |

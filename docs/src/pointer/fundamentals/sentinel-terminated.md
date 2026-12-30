@@ -45,12 +45,12 @@ const text: [:0]const u8 = "hello";
 
 ## Perbandingan bentuk
 
-| Tipe | Menyimpan panjang? | Menjamin sentinel? |
-|---|---:|---:|
-| `[*]T` | Tidak | Tidak |
-| `[*:0]T` | Tidak | Ya, sentinel 0 |
-| `[]T` | Ya | Tidak |
-| `[:0]T` | Ya | Ya, sentinel 0 |
+| Tipe     | Menyimpan panjang? | Menjamin sentinel? |
+| -------- | -----------------: | -----------------: |
+| `[*]T`   |              Tidak |              Tidak |
+| `[*:0]T` |              Tidak |     Ya, sentinel 0 |
+| `[]T`    |                 Ya |              Tidak |
+| `[:0]T`  |                 Ya |     Ya, sentinel 0 |
 
 ## Sentinel adalah kontrak
 

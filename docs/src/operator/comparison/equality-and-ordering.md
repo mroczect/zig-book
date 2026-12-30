@@ -6,10 +6,10 @@ Operator perbandingan menghasilkan nilai `bool`. Pilih operator berdasarkan jeni
 
 ## Operator equality
 
-| Operator | Makna |
-|---|---|
-| `==` | Sama dengan |
-| `!=` | Tidak sama dengan |
+| Operator | Makna             |
+| -------- | ----------------- |
+| `==`     | Sama dengan       |
+| `!=`     | Tidak sama dengan |
 
 Contoh:
 
@@ -25,12 +25,12 @@ Equality juga tersedia untuk boolean dan beberapa tipe bahasa lainnya sesuai atu
 
 ## Operator ordering
 
-| Operator | Makna |
-|---|---|
-| `<` | Lebih kecil |
-| `>` | Lebih besar |
-| `<=` | Lebih kecil atau sama |
-| `>=` | Lebih besar atau sama |
+| Operator | Makna                 |
+| -------- | --------------------- |
+| `<`      | Lebih kecil           |
+| `>`      | Lebih besar           |
+| `<=`     | Lebih kecil atau sama |
+| `>=`     | Lebih besar atau sama |
 
 Ordering digunakan pada integer dan float.
 

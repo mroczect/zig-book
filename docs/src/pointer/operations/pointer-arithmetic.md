@@ -70,9 +70,9 @@ Gunakan slicing agar pointer dan panjang hasil tetap selaras.
 
 ## Pointer arithmetic vs indeks slice
 
-| Bentuk | Menyimpan panjang | Batas akses |
-|---|---:|---|
-| `[*]T` | Tidak | Tanggung jawab pemanggil |
-| `[]T` | Ya | Safety checks pada operasi slice |
+| Bentuk | Menyimpan panjang | Batas akses                      |
+| ------ | ----------------: | -------------------------------- |
+| `[*]T` |             Tidak | Tanggung jawab pemanggil         |
+| `[]T`  |                Ya | Safety checks pada operasi slice |
 
 Utamakan slice ketika panjang buffer tersedia. Pointer arithmetic cocok untuk implementasi low-level dan API yang memang mendefinisikan kontrak pointer mentah.

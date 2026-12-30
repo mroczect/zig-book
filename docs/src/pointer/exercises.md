@@ -14,43 +14,43 @@ Kerjakan latihan secara bertahap. Untuk setiap program, pastikan tipe pointer ya
 
 ## Level 2 — Tipe pointer
 
-6. Jelaskan perbedaan `*i32`, `*const i32`, `*[4]i32`, `[*]i32`, dan `[]i32`.
-7. Buat pointer ke array berisi empat elemen.
-8. Buat many-item pointer dari slice.
-9. Jelaskan kapan `?*T` lebih tepat daripada `*T`.
-10. Nyatakan sebuah string C dengan sentinel nol.
+1. Jelaskan perbedaan `*i32`, `*const i32`, `*[4]i32`, `[*]i32`, dan `[]i32`.
+2. Buat pointer ke array berisi empat elemen.
+3. Buat many-item pointer dari slice.
+4. Jelaskan kapan `?*T` lebih tepat daripada `*T`.
+5. Nyatakan sebuah string C dengan sentinel nol.
 
 ## Level 3 — Optional dan sentinel
 
-11. Buat fungsi pencarian yang mengembalikan `?*const u8`.
-12. Akses hasil pencarian menggunakan `if (result) |pointer|`.
-13. Ubah hasil optional menjadi nilai dengan `orelse`.
-14. Jelaskan risiko menggunakan `.?` tanpa jaminan non-null.
-15. Ubah sentinel pointer menjadi sentinel slice dan baca `.len`.
+1.  Buat fungsi pencarian yang mengembalikan `?*const u8`.
+2.  Akses hasil pencarian menggunakan `if (result) |pointer|`.
+3.  Ubah hasil optional menjadi nilai dengan `orelse`.
+4.  Jelaskan risiko menggunakan `.?` tanpa jaminan non-null.
+5.  Ubah sentinel pointer menjadi sentinel slice dan baca `.len`.
 
 ## Level 4 — Operasi pointer
 
-16. Index elemen ke-2 dari many-item pointer.
-17. Geser many-item pointer dua elemen, kemudian baca elemen yang ditunjuk.
-18. Buat slice dari pointer dan panjang yang diberikan terpisah.
-19. Hitung jarak dua pointer yang menunjuk elemen dalam array yang sama.
-20. Jelaskan mengapa mengubah `.ptr` tanpa `.len` dapat merusak makna slice.
+1.  Index elemen ke-2 dari many-item pointer.
+2.  Geser many-item pointer dua elemen, kemudian baca elemen yang ditunjuk.
+3.  Buat slice dari pointer dan panjang yang diberikan terpisah.
+4.  Hitung jarak dua pointer yang menunjuk elemen dalam array yang sama.
+5.  Jelaskan mengapa mengubah `.ptr` tanpa `.len` dapat merusak makna slice.
 
 ## Level 5 — Alignment dan casting
 
-21. Cetak nilai `@alignOf(u32)`.
-22. Jelaskan perbedaan `@ptrCast` dan `@bitCast`.
-23. Buat contoh konversi `*u32` ke `*anyopaque` dan kembali dengan alignment yang benar.
-24. Jelaskan kapan `@constCast` aman dan kapan tidak.
-25. Jelaskan mengapa `@ptrFromInt` tidak membuktikan alamat valid.
+1.  Cetak nilai `@alignOf(u32)`.
+2.  Jelaskan perbedaan `@ptrCast` dan `@bitCast`.
+3.  Buat contoh konversi `*u32` ke `*anyopaque` dan kembali dengan alignment yang benar.
+4.  Jelaskan kapan `@constCast` aman dan kapan tidak.
+5.  Jelaskan mengapa `@ptrFromInt` tidak membuktikan alamat valid.
 
 ## Level 6 — Safety
 
-26. Identifikasi masalah pada fungsi yang mengembalikan alamat variabel lokal.
-27. Buat contoh alokasi dengan allocator dan pastikan objek dibebaskan tepat sekali.
-28. Temukan risiko out-of-bounds ketika mengakses `[*]T`.
-29. Jelaskan perbedaan `volatile` dan atomic.
-30. Buat checklist validitas pointer sebelum dereference.
+1.  Identifikasi masalah pada fungsi yang mengembalikan alamat variabel lokal.
+2.  Buat contoh alokasi dengan allocator dan pastikan objek dibebaskan tepat sekali.
+3.  Temukan risiko out-of-bounds ketika mengakses `[*]T`.
+4.  Jelaskan perbedaan `volatile` dan atomic.
+5.  Buat checklist validitas pointer sebelum dereference.
 
 ## Challenge — Buffer dinamis
 

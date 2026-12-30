@@ -6,12 +6,12 @@ Wrapping arithmetic melakukan operasi integer dengan perilaku wrap-around dua ko
 
 ## Operator wrapping
 
-| Operator | Operasi | Assignment |
-|---|---|---|
-| `+%` | Penjumlahan wrapping | `+%=` |
-| `-%` | Pengurangan wrapping | `-%=` |
-| `*%` | Perkalian wrapping | `*%=` |
-| `-%x` | Negasi wrapping | N/A |
+| Operator | Operasi              | Assignment |
+| -------- | -------------------- | ---------- |
+| `+%`     | Penjumlahan wrapping | `+%=`      |
+| `-%`     | Pengurangan wrapping | `-%=`      |
+| `*%`     | Perkalian wrapping   | `*%=`      |
+| `-%x`    | Negasi wrapping      | N/A        |
 
 ## Penjumlahan unsigned
 

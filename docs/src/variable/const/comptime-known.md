@@ -32,12 +32,12 @@ Walaupun binding `value` tidak dapat diubah setelah inisialisasi, hasil pemanggi
 
 ## Perbandingan
 
-| Deklarasi | Binding dapat diubah? | Nilai pasti compile-time? |
-|---|---:|---:|
-| `const x: u32 = 10` | Tidak | Ya, pada contoh ini |
-| `const x: u32 = runtimeFunction()` | Tidak | Tidak otomatis |
-| `var x: u32 = 10` | Ya | Tidak dijamin |
-| `comptime var x: u32 = 10` | Ya saat comptime | Ya |
+| Deklarasi                          | Binding dapat diubah? | Nilai pasti compile-time? |
+| ---------------------------------- | --------------------: | ------------------------: |
+| `const x: u32 = 10`                |                 Tidak |       Ya, pada contoh ini |
+| `const x: u32 = runtimeFunction()` |                 Tidak |            Tidak otomatis |
+| `var x: u32 = 10`                  |                    Ya |             Tidak dijamin |
+| `comptime var x: u32 = 10`         |      Ya saat comptime |                        Ya |
 
 ## Inti konsep
 

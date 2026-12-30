@@ -75,11 +75,11 @@ const text: [:0]const u8 = "zig";
 
 ## Ringkasan
 
-| Operasi | Many-item pointer | Slice |
-|---|---|---|
-| `p[i]` | Ya, tanpa panjang tersimpan | Ya, panjang tersedia |
-| `p[start..end]` | Ya, panjang diberikan pada operasi | Ya |
-| `.ptr` | N/A | Ya |
-| `.len` | N/A | Ya |
+| Operasi         | Many-item pointer                  | Slice                |
+| --------------- | ---------------------------------- | -------------------- |
+| `p[i]`          | Ya, tanpa panjang tersimpan        | Ya, panjang tersedia |
+| `p[start..end]` | Ya, panjang diberikan pada operasi | Ya                   |
+| `.ptr`          | N/A                                | Ya                   |
+| `.len`          | N/A                                | Ya                   |
 
 Jika data memiliki panjang, gunakan slice sedapat mungkin.

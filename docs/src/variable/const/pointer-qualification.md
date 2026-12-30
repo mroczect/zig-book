@@ -28,12 +28,12 @@ const pointer: *const u8 = &number;
 
 ## Tabel perbandingan
 
-| Deklarasi | Binding pointer dapat diganti? | Data target dapat ditulis melalui pointer? |
-|---|---:|---:|
-| `const p: *u8` | Tidak | Ya |
-| `var p: *u8` | Ya | Ya |
-| `const p: *const u8` | Tidak | Tidak |
-| `var p: *const u8` | Ya | Tidak |
+| Deklarasi            | Binding pointer dapat diganti? | Data target dapat ditulis melalui pointer? |
+| -------------------- | -----------------------------: | -----------------------------------------: |
+| `const p: *u8`       |                          Tidak |                                         Ya |
+| `var p: *u8`         |                             Ya |                                         Ya |
+| `const p: *const u8` |                          Tidak |                                      Tidak |
+| `var p: *const u8`   |                             Ya |                                      Tidak |
 
 ## Jangan menyamakan dua lapisan
 

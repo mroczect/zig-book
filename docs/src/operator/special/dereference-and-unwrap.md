@@ -59,9 +59,9 @@ Pola `if (optional) |payload|` sering menjadi bentuk yang paling jelas karena pe
 
 ## Ringkasan
 
-| Bentuk | Tujuan | Jika optional null |
-|---|---|---|
-| `pointer.*` | Dereference single-item pointer | Bukan optional unwrap |
-| `maybe.?` | Ambil payload | `unreachable` / safety failure |
-| `maybe orelse fallback` | Ambil payload atau fallback | Gunakan fallback |
-| `if (maybe) |value|` | Unwrap dalam cabang | Cabang payload dilewati |
+| Bentuk                  | Tujuan                          | Jika optional null             |
+| ----------------------- | ------------------------------- | ------------------------------ |
+| `pointer.*`             | Dereference single-item pointer | Bukan optional unwrap          |
+| `maybe.?`               | Ambil payload                   | `unreachable` / safety failure |
+| `maybe orelse fallback` | Ambil payload atau fallback     | Gunakan fallback               |
+| `if (maybe)             | value                           | `                              | Unwrap dalam cabang | Cabang payload dilewati |

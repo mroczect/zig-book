@@ -42,14 +42,14 @@ Zig menggunakan representasi two's complement untuk signed integer.
 
 ## Perbandingan
 
-| Tipe | Jumlah bit | Rentang |
-|---|---:|---:|
-| `u8` | 8 | 0 sampai 255 |
-| `i8` | 8 | -128 sampai 127 |
-| `u16` | 16 | 0 sampai 65.535 |
-| `i16` | 16 | -32.768 sampai 32.767 |
-| `u32` | 32 | 0 sampai 4.294.967.295 |
-| `i32` | 32 | -2.147.483.648 sampai 2.147.483.647 |
+| Tipe  | Jumlah bit |                             Rentang |
+| ----- | ---------: | ----------------------------------: |
+| `u8`  |          8 |                        0 sampai 255 |
+| `i8`  |          8 |                     -128 sampai 127 |
+| `u16` |         16 |                     0 sampai 65.535 |
+| `i16` |         16 |               -32.768 sampai 32.767 |
+| `u32` |         32 |              0 sampai 4.294.967.295 |
+| `i32` |         32 | -2.147.483.648 sampai 2.147.483.647 |
 
 ## Kapan menggunakan unsigned?
 

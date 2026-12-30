@@ -68,13 +68,13 @@ Operator ini membatasi hasil sesuai aturan saturating shift Zig.
 
 ## Ringkasan
 
-| Bentuk | Makna |
-|---|---|
-| `a << b` | Left shift |
-| `a >> b` | Right shift |
-| `a <<| b` | Saturating left shift |
-| `@shlExact` | Left shift tanpa bit 1 yang hilang |
-| `@shrExact` | Right shift tanpa bit 1 yang hilang |
-| `@shlWithOverflow` | Left shift dengan flag overflow |
+| Bentuk             | Makna                               |
+| ------------------ | ----------------------------------- |
+| `a << b`           | Left shift                          |
+| `a >> b`           | Right shift                         |
+| `a <<              | b`                                  | Saturating left shift |
+| `@shlExact`        | Left shift tanpa bit 1 yang hilang  |
+| `@shrExact`        | Right shift tanpa bit 1 yang hilang |
+| `@shlWithOverflow` | Left shift dengan flag overflow     |
 
 Selalu periksa tipe shift amount dan lebar operand. Shift yang salah bukan sekadar hasil yang tidak sesuai harapan; ia dapat melanggar aturan keselamatan bahasa.
